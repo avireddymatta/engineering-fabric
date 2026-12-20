@@ -2,6 +2,8 @@
 
 Status: **not submitted, not listed, not endorsed by Anthropic.** This GitHub marketplace is the primary distribution and stays regardless of the outcome. Nothing is submitted without the owner's approval. Do not describe the project as official or approved until a listing exists.
 
+**Update 2026-12-20:** the portal refuses command hooks and executable files from a publisher that is not Verified, so `core` cannot be submitted as it is (the readiness table below predates that finding). The generated directory edition and the Verified route are in `DIRECTORY-EDITION.md`.
+
 Source: Claude Code's "publish" documentation and the directory submission pages, read on 2026-12-20. Details can change; check them before submitting.
 
 ## Process

@@ -45,13 +45,17 @@ Measured on small neutral scenarios (one run each, one model, so indicative only
 
 Skills and one agent, plus **two PreToolUse hooks**: a gate that pauses the first risky edit once, and a guard that stops subagents starting another Claude process (a tripwire, not a sandbox). Both can be switched off with an environment variable. No telemetry, no network calls, no permissions changed, nothing installed on your behalf. Details: [docs/ORCHESTRATION.md](docs/ORCHESTRATION.md).
 
+## Two editions
+
+This repository is the full edition. A generated, text-only edition for the Anthropic plugin directory (no hooks, no scripts) lives in `directory/engineering-fabric-skills/`; see [docs/DIRECTORY-EDITION.md](docs/DIRECTORY-EDITION.md) for what each includes. Not yet submitted.
+
 ## Status and portability
 
 Verified on Claude Code only. The skills are plain `SKILL.md` folders following the Agent Skills format, so other compatible agents may load them, but that is not tested here. Adapters for other agents are welcome contributions.
 
 ## Documents
 
-[Install and compatibility](docs/INSTALL.md) · [Orchestration](docs/ORCHESTRATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Extending and private overrides](docs/EXTENDING.md) · [Upstream updates](docs/UPSTREAM.md) · [Evidence](docs/EVIDENCE.md) · [Contributing](CONTRIBUTING.md) · [Releasing](docs/RELEASING.md) · [Directory submission](docs/DIRECTORY-SUBMISSION.md) · [Security](SECURITY.md) · [Notices](THIRD_PARTY_NOTICES.md)
+[Install and compatibility](docs/INSTALL.md) · [Orchestration](docs/ORCHESTRATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Extending and private overrides](docs/EXTENDING.md) · [Upstream updates](docs/UPSTREAM.md) · [Evidence](docs/EVIDENCE.md) · [Contributing](CONTRIBUTING.md) · [Releasing](docs/RELEASING.md) · [Directory edition](docs/DIRECTORY-EDITION.md) · [Directory submission](docs/DIRECTORY-SUBMISSION.md) · [Security](SECURITY.md) · [Notices](THIRD_PARTY_NOTICES.md)
 
 ## Licence
 

@@ -20,6 +20,7 @@ const results = [];
 results.push(run('lint skills', ['tools/lint-skills.mjs']));
 results.push(run('gate tests', ['tools/test-gate.mjs']));
 results.push(run('no dangling skill references', ['tools/check-references.mjs']));
+results.push(run('directory edition is up to date', ['tools/build-directory.mjs', '--check']));
 results.push(run('provenance parses', ['tools/build-provenance.mjs']));
 results.push(run('privacy scan (generic)', ['tools/scan-private.mjs', '--allow', 'tools/scan-allow.txt']));
 if (ti >= 0) {

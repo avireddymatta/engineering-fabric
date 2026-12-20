@@ -1,0 +1,247 @@
+{
+  "_comment": "Directory-edition rewrites applied by tools/build-directory.mjs to a copy of core/. kinds: sub (literal substring, exactly one match unless all:true), line (replace the whole line containing 'contains', exactly one), block (replace lines from the one containing 'from' through the one containing 'through'). The build fails if a rule no longer matches, so a source edit that moves a line is caught instead of silently shipping a dangling reference.",
+  "rules": [
+    {
+      "file": "skills/api-and-integration/references/idempotency-and-retries.md",
+      "kind": "sub",
+      "find": " and `scripts/concurrency-probe.mjs`.",
+      "to": ". That file lists the repeated-request check to write."
+    },
+    {
+      "file": "skills/database-change/references/postgres.md",
+      "kind": "sub",
+      "find": "Run with `psql -X -v ON_ERROR_STOP=1 -f <file>` against a disposable database;",
+      "to": "Save a block to a file and run it in `psql` with `ON_ERROR_STOP` on, against a disposable database;"
+    },
+    {
+      "file": "skills/delegate-and-gate/SKILL.md",
+      "kind": "sub",
+      "find": "For a committed range, `scripts/review-package` writes the commit list, stat and diff to one file the reviewer reads in one call (usage in `references/gating-a-report.md`).",
+      "to": "For a committed range, write the commit list, stat and diff to one file the reviewer reads in one call (how, in `references/gating-a-report.md`)."
+    },
+    {
+      "file": "skills/delegate-and-gate/references/gating-a-report.md",
+      "kind": "block",
+      "from": "For an independent reviewer, when the work is committed",
+      "through": "Behaviour of the copied script",
+      "to": "For an independent reviewer, when the work is committed (by the lead, or by a worker granted commits): write the commit list (`git log --oneline <BASE>..<HEAD>`), the stat (`git diff --stat <BASE> <HEAD>`) and the full diff (`git diff <BASE> <HEAD>`) into one file, put the brief at the top, and give the reviewer that one file.\n\n`<BASE>` is the commit recorded before dispatch, never `HEAD~1`, which drops all but the last commit. Refuse an empty range, and check that HEAD descends from BASE (`git merge-base --is-ancestor`) before sending. Uncommitted work has no range: write `git diff <BASE>` to a file instead. The full GitHub edition automates this with a script."
+    },
+    {
+      "file": "skills/docs-and-decisions/SKILL.md",
+      "kind": "sub",
+      "find": "`bash scripts/doc-drift.sh <code-path> <doc-path>` or `pwsh scripts/doc-drift.ps1 <code-path> <doc-path>`",
+      "to": "`git log -1 --format=%cI -- <code-path>` against the same for `<doc-path>`"
+    },
+    {
+      "file": "skills/docs-and-decisions/references/drift.md",
+      "kind": "line",
+      "contains": "`doc-drift.sh` and `doc-drift.ps1`",
+      "to": "For each pair, compare the committer date of the last commit that touched the code path with the last that touched the doc path (`git log -1 --format=%cI -- <path>`; the full GitHub edition automates this):"
+    },
+    {
+      "file": "skills/intelligence-native-engineering/references/deliverables.md",
+      "kind": "sub",
+      "find": ", checked by `scripts/metric-contract-lint.mjs`",
+      "to": ", checked field by field against the template"
+    },
+    {
+      "file": "skills/intelligence-native-engineering/references/examples.md",
+      "kind": "sub",
+      "find": " Check with `scripts/forecast-backtest.mjs`.",
+      "to": " Check with a rolling-origin backtest against the baseline."
+    },
+    {
+      "file": "skills/intelligence-native-engineering/references/metric-contracts.md",
+      "kind": "sub",
+      "find": "; check: `scripts/metric-contract-lint.mjs`)",
+      "to": "; check each field by hand)"
+    },
+    {
+      "file": "skills/intelligence-native-engineering/references/predictive-and-prescriptive.md",
+      "kind": "sub",
+      "find": "Check with `scripts/forecast-backtest.mjs` (baselines, bias, leakage, sample size).",
+      "to": "Check with a rolling-origin backtest written in the project's tests (baselines, bias, leakage, sample size)."
+    },
+    {
+      "file": "skills/root-cause-debugging/references/feedback-loops.md",
+      "kind": "sub",
+      "find": "a human-in-the-loop script (`scripts/hitl-loop.template.sh`)",
+      "to": "a human-in-the-loop checklist (numbered steps the person runs and reports back)"
+    },
+    {
+      "file": "skills/root-cause-debugging/references/flaky-and-pollution.md",
+      "kind": "line",
+      "contains": "find-polluter",
+      "to": "- When the symptom is a stray file or directory appearing during the run, run the test files one at a time with the project's single-file test command and stop at the first that creates it. The full GitHub edition has a script for this."
+    },
+    {
+      "file": "skills/root-cause-debugging/SKILL.md",
+      "kind": "sub",
+      "find": "A human step goes through `scripts/hitl-loop.template.sh`, so even manual steps are structured.",
+      "to": "A human step is written as a numbered checklist the person runs and reports back, so even manual steps are structured."
+    },
+    {
+      "file": "skills/root-cause-debugging/SKILL.md",
+      "kind": "sub",
+      "find": "`references/flaky-and-pollution.md` and `scripts/find-polluter.sh`.",
+      "to": "`references/flaky-and-pollution.md`."
+    },
+    {
+      "file": "skills/security/references/access-control-testing.md",
+      "kind": "line",
+      "contains": "refusal-compare",
+      "to": "Scenarios for the refusal pair: the `testing` skill's `references/patterns/tenant-isolation-and-refusals.md`."
+    },
+    {
+      "file": "skills/skill-authoring/SKILL.md",
+      "kind": "sub",
+      "find": "Scripts and templates go into `scripts/` and `templates/` and are invoked through their interpreter (`bash scripts/x.sh`, `node scripts/x.mjs`).",
+      "to": "Templates go into `templates/`. Executable scripts exist only in the full GitHub edition."
+    },
+    {
+      "file": "skills/skill-authoring/SKILL.md",
+      "kind": "sub",
+      "find": "`node <library>/scripts/lint-skills.mjs`; zero errors in your folders",
+      "to": "the library lint (full GitHub edition only); zero errors in your folders"
+    },
+    {
+      "file": "skills/skill-authoring/SKILL.md",
+      "kind": "sub",
+      "find": "build the candidate plugin (`node <library>/scripts/build-candidate.mjs`) and start",
+      "to": "build the candidate plugin and start"
+    },
+    {
+      "file": "skills/skill-authoring/references/testing-a-skill.md",
+      "kind": "sub",
+      "find": "`node tools/lint-skills.mjs` checks frontmatter keys",
+      "to": "The library lint (full GitHub edition) checks frontmatter keys"
+    },
+    {
+      "file": "skills/skill-authoring/references/testing-a-skill.md",
+      "kind": "sub",
+      "find": "missing `references/` and `scripts/` files named in the body",
+      "to": "missing `references/` files named in the body"
+    },
+    {
+      "file": "skills/testing/SKILL.md",
+      "kind": "sub",
+      "find": "| runnable check |",
+      "to": "| check to write |"
+    },
+    {
+      "file": "skills/testing/SKILL.md",
+      "kind": "sub",
+      "find": "`scripts/refusal-compare.mjs`",
+      "to": "paired requests, as in the pattern file"
+    },
+    {
+      "file": "skills/testing/SKILL.md",
+      "kind": "sub",
+      "find": "`scripts/transition-matrix.mjs`",
+      "to": "a from/to matrix, as in the pattern file"
+    },
+    {
+      "file": "skills/testing/SKILL.md",
+      "kind": "sub",
+      "find": "`scripts/money-check.mjs`",
+      "to": "hand-worked vectors, as in the pattern file"
+    },
+    {
+      "file": "skills/testing/SKILL.md",
+      "kind": "sub",
+      "find": "`scripts/concurrency-probe.mjs`",
+      "to": "a repeated or concurrent request, as in the pattern file",
+      "all": true
+    },
+    {
+      "file": "skills/testing/SKILL.md",
+      "kind": "sub",
+      "find": "`intelligence-native-engineering/scripts/*`, project tests",
+      "to": "the metric-contract template, project tests"
+    },
+    {
+      "file": "skills/testing/SKILL.md",
+      "kind": "line",
+      "contains": "The scripts are plain Node 18+",
+      "to": "The full GitHub edition ships runnable probes for these rows; here the same scenarios are written checklists. Write each check in the project's own test runner and run it against the real code, pointed at a local or granted sandbox only."
+    },
+    {
+      "file": "skills/testing/references/patterns/approval-transitions.md",
+      "kind": "line",
+      "contains": "transition-matrix",
+      "to": "Write it in the project's test runner against a resettable fixture: for every from/to pair, make the call; also try from = to, and read the state back to catch a 2xx that changed nothing. For concurrent approval, send two at once and assert on the history length."
+    },
+    {
+      "file": "skills/testing/references/patterns/concurrency-and-races.md",
+      "kind": "line",
+      "contains": "concurrency-probe",
+      "to": "Write it in the project's test runner: fire the same operation concurrently over several rounds and assert on the effect read back (a duplicate effect is above the expected count; a lost update is below)."
+    },
+    {
+      "file": "skills/testing/references/patterns/idempotency-and-duplicates.md",
+      "kind": "line",
+      "contains": "concurrency-probe",
+      "to": "Write it in the project's test runner: send the same request with the same key several times and count the effect with a read. A consumer is tested in-process: call the handler twice with the same message id inside the test runner."
+    },
+    {
+      "file": "skills/testing/references/patterns/tenant-isolation-and-refusals.md",
+      "kind": "line",
+      "contains": "refusal-compare",
+      "to": "Write it in the project's test runner: send each pair of requests (a foreign resource, a missing one) and compare status, body and, where it matters, timing. In-process, compare the two thrown errors by message, type, code and status, as one test."
+    },
+    {
+      "file": "skills/testing/references/patterns/money-and-transactions.md",
+      "kind": "line",
+      "contains": "money-check",
+      "to": "Write the vectors as a table in the project's tests: rounding modes, scales 0/2/3, float traps, splits, amount parsing. Show which vectors a plain float implementation fails."
+    },
+    {
+      "file": "skills/testing/references/patterns/intelligence-and-ai.md",
+      "kind": "sub",
+      "find": "`scripts/metric-contract-lint.mjs` checks the contracts themselves.",
+      "to": "Check the contracts themselves field by field against the template."
+    },
+    {
+      "file": "skills/testing/references/patterns/intelligence-and-ai.md",
+      "kind": "sub",
+      "find": " (`scripts/forecast-backtest.mjs`)",
+      "to": ""
+    },
+    {
+      "file": "skills/ui-engineering/SKILL.md",
+      "kind": "sub",
+      "find": "The audit script `scripts/audit-a11y.sh` runs two pinned engines and refuses to report a total when either fails; it downloads them with `npx` on first run, so use it only where the card or the user allows network package fetches.",
+      "to": "Run an automated engine (axe-core or pa11y, version-pinned) through the project's own tooling, only where the card or the user allows network package fetches, and never report a total when a run failed."
+    },
+    {
+      "file": "skills/ui-engineering/references/accessibility.md",
+      "kind": "line",
+      "contains": "audit-a11y",
+      "to": "Automated engines (axe-core, pa11y) can be run through the project's own tooling, pinned to a version, only where fetching packages is allowed and against a page you are allowed to load, never against production with a signed-in account. A run that failed or produced an invalid report is not a clean result. The full GitHub edition has a wrapper script."
+    },
+    {
+      "file": "skills/setup/references/orchestration.md",
+      "kind": "sub",
+      "find": "re-run the setup script to update or remove it",
+      "to": "run the setup skill again to update or remove it"
+    },
+    {
+      "file": "skills/skill-authoring/references/sources-and-licences.md",
+      "kind": "sub",
+      "find": "(for example `scripts/LICENSE-<source>`)",
+      "to": "(for example a `LICENSE-<source>` file)"
+    },
+    {
+      "file": "skills/worker-contract/SKILL.md",
+      "kind": "line",
+      "contains": "| the worker guard hook |",
+      "to": "| the worker guard hook (full GitHub edition only) | not present in this edition | none here: the rule against starting agents is policy only |"
+    },
+    {
+      "file": "skills/worker-contract/SKILL.md",
+      "kind": "line",
+      "contains": "| the pre-edit gate hook |",
+      "to": "| the pre-edit gate hook (full GitHub edition only) | not present in this edition | none here: the levels line is an instruction only |"
+    }
+  ]
+}
