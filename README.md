@@ -23,12 +23,12 @@ Engineering Fabric is a coherent set of skills with one coordinator, not a catal
 ## Install (Claude Code)
 
 ```
-/plugin marketplace add avireddymatta/engineering-fabric
-/plugin install engineering-fabric@engineering-fabric
+claude plugin install engineering-fabric --marketplace avireddymatta/engineering-fabric
+# then, once, inside a Claude Code session:
 /engineering-fabric:setup
 ```
 
-`/engineering-fabric:setup` is read-only until you say yes: it reports conflicts with what you already have and offers one short block for your `CLAUDE.md` that lets the main agent choose skills by itself. Optional packs: `/plugin install engineering-fabric-design@engineering-fabric` (and `-docs`, `-domain`, `-learning`, `-style`). Project-only, single-skill and manual installs: [docs/INSTALL.md](docs/INSTALL.md).
+`/engineering-fabric:setup` is read-only until you say yes: it reports conflicts with what you already have and offers one short block for your `CLAUDE.md` that lets the main agent choose skills by itself. Optional packs: `/plugin install engineering-fabric-design@engineering-fabric` (and `-docs`, `-learning`, `-style`). Project-only, single-skill and manual installs: [docs/INSTALL.md](docs/INSTALL.md).
 
 Then use your agent normally. Name no skill.
 
@@ -51,7 +51,7 @@ Verified on Claude Code only. The skills are plain `SKILL.md` folders following 
 
 ## Documents
 
-[Install and compatibility](docs/INSTALL.md) · [Orchestration](docs/ORCHESTRATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Extending and private overrides](docs/EXTENDING.md) · [Upstream updates](docs/UPSTREAM.md) · [Evidence](docs/EVIDENCE.md) · [Contributing](CONTRIBUTING.md) · [Releasing](docs/RELEASING.md) · [Security](SECURITY.md) · [Notices](THIRD_PARTY_NOTICES.md)
+[Install and compatibility](docs/INSTALL.md) · [Orchestration](docs/ORCHESTRATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Extending and private overrides](docs/EXTENDING.md) · [Upstream updates](docs/UPSTREAM.md) · [Evidence](docs/EVIDENCE.md) · [Contributing](CONTRIBUTING.md) · [Releasing](docs/RELEASING.md) · [Directory submission](docs/DIRECTORY-SUBMISSION.md) · [Security](SECURITY.md) · [Notices](THIRD_PARTY_NOTICES.md)
 
 ## Licence
 
