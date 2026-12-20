@@ -17,7 +17,7 @@ The portal takes one plugin folder per submission, so five plugins means five su
 | requirement | state |
 |---|---|
 | `.claude-plugin/plugin.json` with name, description, version, author, license, homepage, repository | present in all five |
-| `claude plugin validate <plugin> --strict` | passes for all five (the only warning: no listing icon; add a square PNG, 512 to 2048 px, before the first submission)
+| `claude plugin validate <plugin> --strict` | passes for all five (core now has a 512 px listing icon, `core/.claude-plugin/icon.png`, made by `tools/make-icon.mjs`; the packs have none and show one warning each)
 | README of at least 40 words, in each plugin folder | present in all five |
 | `LICENSE` in the plugin folder, or `license` field | done: `license: Apache-2.0` in every plugin.json and a LICENSE copy in each plugin folder |
 | Name unique, not "official"-sounding, no look-alike of another brand | `engineering-fabric` is not a reserved word; Microsoft Fabric is a different product: the README says so |
@@ -36,3 +36,22 @@ Open questions the documentation does not answer: whether a privacy-policy docum
 
 ## After listing
 Users who add it on claude.ai receive it in Claude Code through account sync. Future versions flow from the tracked branch or tag as described above. Keep the install instructions for the GitHub marketplace in the README either way.
+
+## Terms and Policy review (2026-12-20, from a summarised read; re-read the full pages before submitting)
+Sources: the Anthropic Software Directory Terms (support.claude.com, dated 2026-03-16) and Directory Policy.
+
+What the submitter agrees to, in plain words:
+- A non-exclusive, worldwide, royalty-free licence for Anthropic to show your listing text, name and logo and to use functional metadata. It reads as a licence over listing material, not your code (the code stays Apache-2.0). Confirm in the full text.
+- You warrant you have the rights to what you submit, that it follows the Policy, and that what you tell them is accurate.
+- **You agree to indemnify Anthropic against claims.** No cap was visible in the summary. This is the heaviest term for an individual: read the full clause and decide before accepting.
+- Anthropic may remove a listing at any time, for any reason, and may change the Terms without notice. Continued submission or maintenance counts as accepting the changes.
+- No implying endorsement without Anthropic's prior written approval.
+
+Policy points that touch this project:
+- No privacy-policy document is needed for a plugin that collects no user data and calls no remote service; Engineering Fabric core does neither. The design pack's optional paid-service helpers are the exception; that is another reason to submit core alone first.
+- Descriptions must match what the plugin does; no hidden or encoded instructions (none; text is plain).
+- Needed from the publisher: verified contact information and a support channel (GitHub Issues), at least three example prompts (the README and `examples/validation/scenarios.json` supply them), and notification of material changes.
+- "Instructional software must not coerce Claude into calling other tools unless asked": the gate asks the model to load a skill before a risky edit; mention this plainly in the listing.
+- Publisher verification: not described in the Policy. An organization can ask for "Verified" separately through the portal.
+
+Acceptance happens in the portal (four acknowledgements and "Submit for review"). **Nothing has been submitted or accepted.** That needs the owner's separate approval.

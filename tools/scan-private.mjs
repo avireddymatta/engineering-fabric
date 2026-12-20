@@ -52,7 +52,7 @@ function walk(d) {
     if (e.isDirectory()) { walk(p); continue; }
     const rel = path.relative(root, p).split(path.sep).join('/');
     const buf = fs.readFileSync(p);
-    if (isBinary(buf)) { findings.push(`${rel}:0 [binary file] review by hand`); continue; }
+    if (isBinary(buf)) { record(rel, 0, "binary file", "review by hand"); continue; }
     if (termRe && termRe.test(rel)) record(rel, 0, 'private term in file name', rel);
     buf.toString('utf8').split(/\r?\n/).forEach((l, i) => check(rel, l, i + 1, l));
   }
