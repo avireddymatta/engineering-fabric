@@ -110,10 +110,11 @@ for (const f of files) {
   }
 }
 if (existsSync(join(out, 'hooks'))) flag('hooks/', 'must not exist');
-// images and fonts the automated review cannot check: only the plugin icon may exist, and no text may name or point to an image or font file or the icon
+// images and fonts the automated review cannot check: no image or font may exist (the icon was refused too), and no text may name or point to an image or font file or the icon
 for (const f of files) {
   const r = rel(out, f);
   if (/\.(png|jpe?g|gif|webp|ico|svg|woff2?|ttf|otf|eot)$/i.test(r) && r !== '.claude-plugin/icon.png') flag(r, 'image or font other than the plugin icon');
+  if (r === '.claude-plugin/icon.png') flag(r, 'the portal refused this icon as an image it cannot check (2026-12-21); the directory edition ships no image');
 }
 for (const f of files.filter((p) => /\.(md|json)$/i.test(p))) {
   const r = rel(out, f);

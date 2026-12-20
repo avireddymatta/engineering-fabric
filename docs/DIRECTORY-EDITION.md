@@ -75,3 +75,7 @@ Review of the whole generated edition against the policy's areas (done by patter
 New guard: `tools/build-directory.mjs` now fails the build if the generated Markdown contains a download piped to a shell, a package install, clone or package-manager config command, a package launcher, a plugin or MCP install command, or `--omit=dev` or `--production`. Prohibitions in prose are not matched. Checked with a deliberately bad line (the build failed), then reverted.
 
 Not verified: the portal re-run on the corrected folder. The resubmission has not been made.
+
+### Images (2026-12-21, second and third scans)
+
+After the policy fixes above, the "needs a person's approval" blocker no longer appeared. The portal then refused `2d13f5d` and `7447273` for "images or fonts that can't be checked". Its rule: in a new plugin, remove every image and font other than the icon, and the icon too if text names or points to it. Removing the README's "one icon" wording (`7447273`) was not enough, so the directory edition now ships no image: `.claude-plugin/icon.png` is in the `exclude` list of `directory/rewrites.json`, and the build fails on any image or font. The full GitHub edition keeps its icon. The listing icon, if wanted, is set in the portal's Listing tab, not in the repository.

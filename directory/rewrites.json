@@ -316,6 +316,7 @@
     "skills/database-change/references/sqlserver-efcore.md",
     "skills/ui-engineering/references/react-vite-tailwind.md",
     "skills/refactor-and-design/references/stack-notes.md",
-    "skills/database-change/references/postgres.md"
+    "skills/database-change/references/postgres.md",
+    ".claude-plugin/icon.png"
   ]
 }
