@@ -1,6 +1,6 @@
 # AI features and agents: security review
 
-Restated from established guidance (sources in `intelligence-native-engineering/SOURCES.md`). A prompt is not a security boundary; the controls below live in code.
+Restated from established guidance. A prompt is not a security boundary; the controls below live in code.
 
 1. **Authority.** The AI acts with the caller's authority and no more. Scope every retrieval, tool call and cache by the caller's tenant and role. A tool the model can call is a capability an attacker who controls any text the model reads can use.
 2. **Least privilege tools.** Few tools, narrow inputs, read-only by default. Writes, money, external messages and deletions are separate tools behind a gate.

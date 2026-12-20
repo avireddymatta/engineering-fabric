@@ -1,6 +1,6 @@
 # AI components and governed agents
 
-Use only where the opportunity scoring justified it. Restated and consolidated from established guidance (sources in `../SOURCES.md`); verify current model and platform facts with `research-and-sources`.
+Use only where the opportunity scoring justified it. Restated and consolidated from established guidance; verify current model and platform facts with `research-and-sources`.
 
 ## An AI feature, the minimum design
 

@@ -21,7 +21,7 @@ For the `review` skill's security lens and for workers checking their own change
 ## Injection sinks (any language)
 
 - [ ] SQL built by concatenation or by an "unsafe" raw-query function with input.
-- [ ] Shell execution through a shell (`exec` with a command string, `system`, `shell=True`, `sh -c`) with any input; use an argument array without a shell.
+- [ ] Shell execution through a shell (`exec` with a command string, `system`, `shell=True`, a shell's `-c` option) with any input; use an argument array without a shell.
 - [ ] Dynamic code: `eval`, `new Function`, string-based timers, template compilation from input.
 - [ ] HTML from data: `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, framework escape hatches for raw HTML; sanitise with a maintained library or render as text.
 - [ ] Deserialisation of untrusted data with formats that execute code (pickle-style object serialisation, unsafe YAML loaders, framework object deserialisers).

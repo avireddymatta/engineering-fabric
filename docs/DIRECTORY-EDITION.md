@@ -10,13 +10,13 @@ The portal's validation of `core` on 2026-12-20 (branch `main`, commit `635ceaa`
 
 | | Directory edition | Full GitHub edition |
 |---|---|---|
-| 25 skills, the worker agent, references, templates | kept, generated from `core/` | yes |
+| 24 of the 25 skills, the worker agent, references, templates | kept, generated from `core/` | yes |
 | Automatic skill choice | from each skill's description; optional written block via the `setup` skill | same, plus the optional block |
 | Context-aware sizing, discovery, requirements, security, testing guidance, delegation guidance, intelligence-native engineering | kept in full | yes |
 | Levels line before the first edit | **instruction only** | instruction plus a pre-edit hook that can block |
 | Worker may not start agents | **instruction only** (worker contract) | instruction plus a guard hook (a tripwire, not a sandbox) |
 | Runnable checks: money, concurrency, refusal, transition matrix, forecast backtest, metric lint, doc drift, accessibility audit, polluter search, review package | **replaced by written checks** to put in the project's own tests, or by plain `git` steps | scripts |
-| SQL health queries and lock proofs | kept as fenced text in `references/sql/` | runnable `.sql` files |
+| Provenance tables (`SOURCES.md` per skill), the skill-writing skill (`skill-authoring`), SQL files, and the references for Prisma, SQL Server with EF Core, PostgreSQL engine facts and React/Vite/Tailwind | **left out** to stay under the directory's 500 KiB text limit; one root `SOURCES.md` points to the GitHub repository | included |
 | Setup doctor and block installer | the `setup` skill reads, then makes one edit with a yes | scripts with dry run and backup |
 | Optional packs | not part of this edition | separate plugins |
 
@@ -24,7 +24,7 @@ Written alternatives do not enforce anything and are not equivalent to the hooks
 
 ## How it is built
 
-`node tools/build-directory.mjs` copies `core/`, drops `hooks/` and every `scripts/` folder, writes each `.sql` file as fenced Markdown, applies `directory/rewrites.json`, adds `directory/overrides/setup/SKILL.md` (the one skill that cannot work without its scripts), writes the manifest and README, and then checks its own output: allowed file types, no `#!` file, no text outside code fences naming a removed script, no dangling `references/` pointer.
+`node tools/build-directory.mjs` copies `core/`, drops `hooks/` and every `scripts/` folder, leaves out the paths under `exclude` in `directory/rewrites.json`, applies its rewrite rules, adds `directory/overrides/setup/SKILL.md` (the one skill that cannot work without its scripts), writes the manifest and README, and then checks its own output: allowed file types, total text under the limit with 8 KiB of room, no `#!` file, no text outside code fences naming a removed script, no dangling `references/` pointer.
 
 - Every rewrite is a find-and-replace on a line of the source. If a source edit moves that line, the build fails and says which rule to update, so a change in `core/` either flows through unchanged or is caught.
 - `node tools/build-directory.mjs --check` fails when the committed `directory/engineering-fabric-skills/` differs from a fresh build. `tools/validate-release.mjs` runs it, so CI and the release routine catch a stale copy.
@@ -42,7 +42,8 @@ Install one, not both: the skills are the same.
 
 - The portal's checks could not be run from here. Run **Validate** on the plugin folder `directory/engineering-fabric-skills` (the Plugin path field; it is deliberately not listed in `marketplace.json`, so GitHub users are not offered it) and read the findings before submitting.
 - `LICENSE` has no extension. If the validator refuses it as an unknown file type, rename it to `LICENSE.txt` in `core/` too or in the build.
-- Hook-free does not mean warning-free: expect the 10 warnings seen for `core` to include listing items that this edition inherits.
+- The portal's validation of `d774813` found one blocker for this folder: over 500 KiB of text (it was 674 KiB). That is why the exclusions above exist; the build now fails if text exceeds 492 KiB (it is about 487 KiB). Its remaining findings were warnings: a credential-use notice (2 findings, from security prose that names tokens and keys; not changed) and a download-and-run pattern in `skills/security/references/review-checklist.md` (location not given; one possible phrase reworded, unconfirmed).
+- If more room is needed, the lowest-value remaining candidates are `testing/references/e2e.md` and `browser-verification.md`; or split the plugin in two.
 - Whether the portal can read a plugin from a subfolder of a branch it tracks is stated in its documentation (one submission per plugin folder). Confirm when selecting the folder.
 
 ## Verified organization (investigated separately)

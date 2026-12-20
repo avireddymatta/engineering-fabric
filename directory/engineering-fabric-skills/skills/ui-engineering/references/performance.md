@@ -7,7 +7,7 @@ Read when a change could make a screen slower, or when the task is to make one f
 1. **Waterfalls.** Requests that wait for each other (a parent fetches, renders, then a child fetches). Start independent requests together, prefetch on route intent, load data in the route rather than deep in the tree.
 2. **Bundle size.** Split by route; load heavy, rarely used parts (editors, charts, export) on demand; import the specific module rather than a whole library's barrel; check the build's bundle report before and after.
 3. **Long lists and tables.** Render only the visible rows (virtualisation) once a list reaches a few hundred rows; paginate or window on the server for thousands.
-4. **Re-renders.** Only after a profiler shows a costly component re-rendering without need: move state down, split a context that changes often, then memoise (see the React Compiler note in `react-vite-tailwind.md`).
+4. **Re-renders.** Only after a profiler shows a costly component re-rendering without need: move state down, split a context that changes often, then memoise.
 5. **Micro-optimisations** (caching array length, hoisting tiny objects) are not worth review time on modern engines.
 
 ## Thresholds

@@ -1,6 +1,6 @@
 # Predictive, diagnostic and prescriptive work
 
-Method notes restated from established practice (sources in `../SOURCES.md`). Pick only what the decision needs.
+Method notes restated from established practice. Pick only what the decision needs.
 
 ## Diagnostic: explain a change
 

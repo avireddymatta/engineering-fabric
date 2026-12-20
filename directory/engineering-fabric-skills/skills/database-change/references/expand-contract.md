@@ -8,7 +8,7 @@ Old and new application versions run at the same time during a deploy, and eithe
 |---|---|---|---|
 | 1 Expand | add `b`, nullable | unchanged, reads and writes `a` | migration applied; nothing reads `b` |
 | 2 Dual write | unchanged | reads `a`; every insert and update writes **both**, atomically, on every path: requests, jobs, imports, admin tools | old-only writers and their open transactions drained |
-| 3 Backfill | unchanged | unchanged | separate batched job copies `a` to `b` where they differ (`postgres.md`, Backfills) |
+| 3 Backfill | unchanged | unchanged | separate batched job copies `a` to `b` where they differ |
 | 4 Verify parity | unchanged | unchanged | `count(*) WHERE b IS DISTINCT FROM a` = 0 |
 | 5 Switch reads | unchanged | reads `b`, still writes both | bake for the rollback window the user sets |
 | 6 Stop old writes | move constraints, indexes and dependants to `b` | writes only `b` | non-application readers of `a` (reports, exports, other services) moved |
@@ -18,7 +18,7 @@ Each step until 6 is reversible by rolling the application back. From step 6 on,
 
 ## Why the order matters
 
-- Backfilling **before** dual writes are complete leaves stale values that a "fill where NULL" re-run cannot repair. `sql/postgres-column-rename.md` reproduces this failure and the repair.
+- Backfilling **before** dual writes are complete leaves stale values that a "fill where NULL" re-run cannot repair. Reproduce the failure and the repair on a disposable table; the full GitHub edition has a SQL script for it.
 - Dual writes do not repair drift that happened before they started; only the parity check proves the columns agree.
 - A drop shipped with the code that stops using the column breaks the instances still running the old code. Drops go last and alone.
 

@@ -8,12 +8,12 @@ This folder is **generated** from the full edition's `core/` by the build tool i
 
 | | Directory edition (this plugin) | Full GitHub edition |
 |---|---|---|
-| Skills, worker agent, references, templates | all 25 skills and the worker agent | same |
+| Skills, worker agent, references, templates | 24 of the 25 skills and the worker agent | same |
 | Automatic skill choice | from each skill's description; optional written block via `/engineering-fabric-skills:setup` | same |
 | "Levels line before the first edit" | an instruction the model follows | instruction, plus a pre-edit hook that can block an edit |
 | Worker stays in its file set and never starts agents | written rules in the worker contract | written rules, plus a hook that can refuse the action |
 | Runnable checks (money, concurrency, refusals, transitions, forecast backtest, metric lint, doc drift, accessibility, polluter search) | written checklists that you turn into the project's own tests | scripts you can run |
-| SQL health queries and lock proofs | shipped as fenced code in `references/sql/` | runnable files |
+| Provenance tables, the skill-writing skill, SQL files, four version-specific references (Prisma, SQL Server and EF Core, PostgreSQL facts, React/Vite/Tailwind) | left out to stay under the directory's 500 KiB text limit | included |
 | Setup doctor and block installer | the setup skill reads and, with your yes, makes one edit | scripts with dry run and backup |
 | Optional packs (design, documents, learning, style) | not included | separate plugins |
 

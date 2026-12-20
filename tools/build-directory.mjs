@@ -4,7 +4,7 @@
 //   node tools/build-directory.mjs --check    rebuild in a temp folder and fail if the committed output differs
 // The directory accepts only Markdown, text, JSON, YAML and a few image types from unverified publishers, no hooks,
 // no #! files and no command that names a plugin file. This tool copies core/, drops what the directory refuses,
-// turns .sql files into fenced Markdown, applies directory/rewrites.json, and then verifies its own output.
+// drops the files listed in directory/rewrites.json under "exclude", applies directory/rewrites.json, and then verifies its own output.
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
@@ -22,46 +22,21 @@ const fail = (m) => { console.error('FAIL  ' + m); process.exit(1); };
 const walk = (d, o = []) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); e.isDirectory() ? walk(p, o) : o.push(p); } return o; };
 const rel = (base, p) => relative(base, p).split('\\').join('/');
 
-// 1. copy core, dropping hooks and scripts
+// 1. copy core, dropping hooks, scripts and the excluded paths
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const src = join(root, 'core');
-let sqlCount = 0;
+const { rules, exclude } = JSON.parse(readFileSync(join(root, 'directory', 'rewrites.json'), 'utf8'));
+for (const e of exclude) if (!existsSync(join(src, e))) fail(`exclude: ${e} does not exist in core`);
+const excluded = (r) => exclude.some((e) => r === e || r.startsWith(e + '/'));
 for (const f of walk(src)) {
   const r = rel(src, f);
-  if (r.startsWith('hooks/')) continue;
-  if (r.split('/').includes('scripts')) {
-    // SQL becomes fenced Markdown and its licence notice travels as text; everything else in scripts/ stays in the full edition.
-    const skillDir = r.split('/scripts/')[0];
-    if (extname(f) === '.sql') {
-      const body = nl(readFileSync(f, 'utf8')).replace(/\s+$/, '');
-      const fence = body.includes('```') ? '````' : '```';
-      const name = basename(f, '.sql');
-      const p = join(out, skillDir, 'references', 'sql', name + '.md');
-      mkdirSync(dirname(p), { recursive: true });
-      writeFileSync(p, `# ${name}\n\nFrom the full edition's SQL scripts, shipped here as text. Run it only against a disposable database.\n\n${fence}sql\n${body}\n${fence}\n`);
-      sqlCount++;
-    } else if (basename(f) === 'LICENSE-ecc') {
-      const p = join(out, skillDir, 'references', 'sql', 'LICENSE-ecc.txt');
-      mkdirSync(dirname(p), { recursive: true });
-      cpSync(f, p);
-    }
-    continue;
-  }
+  if (r.startsWith('hooks/') || r.split('/').includes('scripts') || excluded(r) || basename(f) === 'SOURCES.md') continue;
   mkdirSync(dirname(join(out, r)), { recursive: true });
   cpSync(f, join(out, r));
 }
 
-// 2. SQL pointers: scripts/x.sql or ../scripts/x.sql -> sql/x.md (from references/) or references/sql/x.md (from SKILL.md)
-for (const f of walk(out).filter((p) => p.endsWith('.md'))) {
-  const t = nl(readFileSync(f, 'utf8'));
-  const inRefs = f.split('\\').join('/').includes('/references/');
-  const n = t.replace(/(?:\.\.\/)?scripts\/([a-z0-9-]+)\.sql/g, (_, name) => (inRefs ? `sql/${name}.md` : `references/sql/${name}.md`));
-  if (n !== t) writeFileSync(f, n);
-}
-
 // 3. rewrite rules
-const { rules } = JSON.parse(readFileSync(join(root, 'directory', 'rewrites.json'), 'utf8'));
 const cache = new Map();
 for (const [i, r] of rules.entries()) {
   const tag = `rewrites.json rule ${i + 1} (${r.file})`;
@@ -89,17 +64,25 @@ for (const [i, r] of rules.entries()) {
 }
 for (const [f, t] of cache) writeFileSync(join(out, f), t);
 
+// 3b. quote frontmatter text the directory could misread (an unquoted value holding ': ' or ' #')
+for (const f of walk(out).filter((p) => basename(p) === 'SKILL.md')) {
+  const t = nl(readFileSync(f, 'utf8'));
+  const m = t.match(/^---\n([\s\S]*?)\n---\n/);
+  if (!m) continue;
+  const fm = m[1].split('\n').map((l) => {
+    const kv = l.match(/^([a-z-]+): (.*)$/);
+    if (!kv || /^["'>|\[]/.test(kv[2]) || !/: | #/.test(kv[2])) return l;
+    return `${kv[1]}: "${kv[2].replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
+  }).join('\n');
+  writeFileSync(f, t.replace(m[1], fm));
+}
+
 // 4. overrides: whole-file replacements, only for a skill that cannot work without scripts (setup)
 const ov = join(root, 'directory', 'overrides');
 for (const f of walk(ov)) cpSync(f, join(out, 'skills', rel(ov, f)));
 
-// 5. provenance note, manifest, README
-const note = 'Directory edition: files this table lists under `scripts/` (and any hooks) ship only in the full GitHub edition. SQL files appear as text under `references/sql/`.\n\n';
-for (const f of walk(out).filter((p) => basename(p) === 'SOURCES.md')) {
-  const t = nl(readFileSync(f, 'utf8'));
-  const m = t.match(/^# .*\n+/);
-  writeFileSync(f, m ? t.replace(m[0], m[0].replace(/\n*$/, '\n\n') + note) : note + t);
-}
+// 5. provenance (one root file), manifest, README
+writeFileSync(join(out, 'SOURCES.md'), nl(readFileSync(join(root, 'directory', 'SOURCES.template.md'), 'utf8')));
 const pj = join(out, '.claude-plugin', 'plugin.json');
 const j = JSON.parse(readFileSync(pj, 'utf8'));
 j.name = NAME;
@@ -138,6 +121,9 @@ for (const f of files.filter((p) => p.endsWith('.md') && basename(p) !== 'SOURCE
     if (!cands.some(existsSync)) flag(rel(out, f), `dangling reference ${p}`);
   }
 }
+const textBytes = files.filter((f) => extname(f).toLowerCase() !== '.png').reduce((s, f) => s + readFileSync(f).length, 0);
+const LIMIT = 500 * 1024;
+if (textBytes > LIMIT - 8 * 1024) flag('(size)', `text is ${textBytes} bytes; the directory refuses over ${LIMIT} for unverified publishers and this build keeps 8 KiB of room`);
 if (bad) { console.error(`\n${bad} problem(s) in the generated edition`); process.exit(1); }
 
 // 7. --check: compare with the committed output
@@ -148,4 +134,4 @@ if (check) {
   rmSync(dirname(out), { recursive: true, force: true });
   if (diff.length) fail(`directory/${NAME} is out of date (${diff.length} file(s), first: ${diff[0]}). Run: node tools/build-directory.mjs`);
 }
-console.log(`${check ? 'PASS  up to date:' : 'built'} directory/${NAME}: ${files.length} files, ${sqlCount} SQL files as text, ${rules.length} rewrite rules`);
+console.log(`${check ? 'PASS  up to date:' : 'built'} directory/${NAME}: ${files.length} files, ${rules.length} rewrite rules, ${(textBytes / 1024).toFixed(1)} KiB of text`);

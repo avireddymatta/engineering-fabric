@@ -44,7 +44,7 @@ For live stance, or any populated shared table, write one line each:
    - *code-only*: roll the application back while the schema stays expanded;
    - *irreversible*: drops, lossy conversions, data already written in the new shape. Say so. The mitigation (a restore point, a copy of what is dropped) is the user's decision.
 
-Engine facts: `references/postgres.md`, `references/prisma.md`, `references/sqlserver-efcore.md`. Each carries a version line; re-check a fact against current documentation before it decides a production step.
+Engine facts (PostgreSQL, Prisma, SQL Server with EF Core) are in the full GitHub edition. Here, read the current documentation for the installed engine and version before a fact decides a production step.
 
 ## 4. Rules that do not bend
 
@@ -59,12 +59,12 @@ Engine facts: `references/postgres.md`, `references/prisma.md`, `references/sqls
 
 - Apply the full migration history to a disposable database, not just the current schema file. Then run the card's targeted checks.
 - Constraint proof: insert one row that violates each new constraint and see it refused.
-- Volume proof, live stance: run on realistic or production-sized copied data and record duration and the locks held (queries in `references/postgres.md`). Without such a copy, write "not tested at volume" under Not run.
+- Volume proof, live stance: run on realistic or production-sized copied data and record duration and the locks held. Without such a copy, write "not tested at volume" under Not run.
 - Expand/contract: the parity query returns 0 mismatches before reads switch.
 - Every reader and writer of each changed column found with a parser or language server: "N of M sites (tool)". Every field read somewhere is written somewhere. Locate them with the `code-exploration` skill's method, or the best search tool available.
 - A claimed down step or restore was executed on the copy.
 
-Self-checking examples of the lock and stale-backfill facts: `references/sql/postgres-add-column.md`, `references/sql/postgres-column-rename.md` (temporary tables only, rolled back). Health queries: `references/sql/unindexed-foreign-keys.md`, `references/sql/lock-watch.md`.
+The full GitHub edition ships self-checking SQL examples of the lock and stale-backfill facts and health queries; here, test those facts on a disposable copy of the target engine.
 
 ## Lead vs worker
 

@@ -1,17 +1,11 @@
 {
-  "_comment": "Directory-edition rewrites applied by tools/build-directory.mjs to a copy of core/. kinds: sub (literal substring, exactly one match unless all:true), line (replace the whole line containing 'contains', exactly one), block (replace lines from the one containing 'from' through the one containing 'through'). The build fails if a rule no longer matches, so a source edit that moves a line is caught instead of silently shipping a dangling reference.",
+  "_comment": "Directory-edition rewrites applied by tools/build-directory.mjs to a copy of core/. kinds: sub (literal substring, exactly one match unless all:true), line (replace the whole line containing 'contains', exactly one), block (replace lines from the one containing 'from' through the one containing 'through'). The build fails if a rule no longer matches, so a source edit that moves a line is caught instead of silently shipping a dangling reference. 'exclude' lists paths left out to stay under the directory's 500 KiB text limit.",
   "rules": [
     {
       "file": "skills/api-and-integration/references/idempotency-and-retries.md",
       "kind": "sub",
       "find": " and `scripts/concurrency-probe.mjs`.",
       "to": ". That file lists the repeated-request check to write."
-    },
-    {
-      "file": "skills/database-change/references/postgres.md",
-      "kind": "sub",
-      "find": "Run with `psql -X -v ON_ERROR_STOP=1 -f <file>` against a disposable database;",
-      "to": "Save a block to a file and run it in `psql` with `ON_ERROR_STOP` on, against a disposable database;"
     },
     {
       "file": "skills/delegate-and-gate/SKILL.md",
@@ -91,36 +85,6 @@
       "kind": "line",
       "contains": "refusal-compare",
       "to": "Scenarios for the refusal pair: the `testing` skill's `references/patterns/tenant-isolation-and-refusals.md`."
-    },
-    {
-      "file": "skills/skill-authoring/SKILL.md",
-      "kind": "sub",
-      "find": "Scripts and templates go into `scripts/` and `templates/` and are invoked through their interpreter (`bash scripts/x.sh`, `node scripts/x.mjs`).",
-      "to": "Templates go into `templates/`. Executable scripts exist only in the full GitHub edition."
-    },
-    {
-      "file": "skills/skill-authoring/SKILL.md",
-      "kind": "sub",
-      "find": "`node <library>/scripts/lint-skills.mjs`; zero errors in your folders",
-      "to": "the library lint (full GitHub edition only); zero errors in your folders"
-    },
-    {
-      "file": "skills/skill-authoring/SKILL.md",
-      "kind": "sub",
-      "find": "build the candidate plugin (`node <library>/scripts/build-candidate.mjs`) and start",
-      "to": "build the candidate plugin and start"
-    },
-    {
-      "file": "skills/skill-authoring/references/testing-a-skill.md",
-      "kind": "sub",
-      "find": "`node tools/lint-skills.mjs` checks frontmatter keys",
-      "to": "The library lint (full GitHub edition) checks frontmatter keys"
-    },
-    {
-      "file": "skills/skill-authoring/references/testing-a-skill.md",
-      "kind": "sub",
-      "find": "missing `references/` and `scripts/` files named in the body",
-      "to": "missing `references/` files named in the body"
     },
     {
       "file": "skills/testing/SKILL.md",
@@ -226,12 +190,6 @@
       "to": "run the setup skill again to update or remove it"
     },
     {
-      "file": "skills/skill-authoring/references/sources-and-licences.md",
-      "kind": "sub",
-      "find": "(for example `scripts/LICENSE-<source>`)",
-      "to": "(for example a `LICENSE-<source>` file)"
-    },
-    {
       "file": "skills/worker-contract/SKILL.md",
       "kind": "line",
       "contains": "| the worker guard hook |",
@@ -242,6 +200,86 @@
       "kind": "line",
       "contains": "| the pre-edit gate hook |",
       "to": "| the pre-edit gate hook (full GitHub edition only) | not present in this edition | none here: the levels line is an instruction only |"
+    },
+    {
+      "file": "skills/database-change/SKILL.md",
+      "kind": "line",
+      "contains": "Engine facts: `references/postgres.md`",
+      "to": "Engine facts (PostgreSQL, Prisma, SQL Server with EF Core) are in the full GitHub edition. Here, read the current documentation for the installed engine and version before a fact decides a production step."
+    },
+    {
+      "file": "skills/database-change/SKILL.md",
+      "kind": "sub",
+      "find": " (queries in `references/postgres.md`)",
+      "to": ""
+    },
+    {
+      "file": "skills/database-change/SKILL.md",
+      "kind": "line",
+      "contains": "Self-checking examples of the lock and stale-backfill facts",
+      "to": "The full GitHub edition ships self-checking SQL examples of the lock and stale-backfill facts and health queries; here, test those facts on a disposable copy of the target engine."
+    },
+    {
+      "file": "skills/database-change/references/expand-contract.md",
+      "kind": "sub",
+      "find": " (`postgres.md`, Backfills)",
+      "to": ""
+    },
+    {
+      "file": "skills/database-change/references/expand-contract.md",
+      "kind": "sub",
+      "find": "`../scripts/postgres-column-rename.sql` reproduces this failure and the repair.",
+      "to": "Reproduce the failure and the repair on a disposable table; the full GitHub edition has a SQL script for it."
+    },
+    {
+      "file": "skills/refactor-and-design/SKILL.md",
+      "kind": "sub",
+      "find": "; stack-specific notes: `references/stack-notes.md`.",
+      "to": "."
+    },
+    {
+      "file": "skills/ui-engineering/SKILL.md",
+      "kind": "sub",
+      "find": "Version-sensitive guidance for React 19, Vite and Tailwind CSS v4, each with a \"verify against current docs\" line: `references/react-vite-tailwind.md`. When a version matters and the reference does not settle it, read",
+      "to": "Version-sensitive guidance for React 19, Vite and Tailwind CSS v4 is in the full GitHub edition. When a version matters, read"
+    },
+    {
+      "file": "skills/ui-engineering/references/performance.md",
+      "kind": "sub",
+      "find": " (see the React Compiler note in `react-vite-tailwind.md`)",
+      "to": ""
+    },
+    {
+      "file": "skills/intelligence-native-engineering/references/ai-and-agents.md",
+      "kind": "sub",
+      "find": " (sources in `../SOURCES.md`)",
+      "to": ""
+    },
+    {
+      "file": "skills/intelligence-native-engineering/references/predictive-and-prescriptive.md",
+      "kind": "sub",
+      "find": " (sources in `../SOURCES.md`)",
+      "to": ""
+    },
+    {
+      "file": "skills/security/references/ai-and-agent-security.md",
+      "kind": "sub",
+      "find": " (sources in `intelligence-native-engineering/SOURCES.md`)",
+      "to": ""
+    },
+    {
+      "file": "skills/security/references/review-checklist.md",
+      "kind": "sub",
+      "find": "`sh -c`) with any input",
+      "to": "a shell's `-c` option) with any input"
     }
+  ],
+  "exclude": [
+    "skills/skill-authoring",
+    "skills/database-change/references/prisma.md",
+    "skills/database-change/references/sqlserver-efcore.md",
+    "skills/ui-engineering/references/react-vite-tailwind.md",
+    "skills/refactor-and-design/references/stack-notes.md",
+    "skills/database-change/references/postgres.md"
   ]
 }

@@ -58,7 +58,7 @@ An automated checker finds only part of the failures. "No automated violations" 
 
 ## 6. Stack and performance
 
-Read the installed versions from the lock file, not the manifest's range, before using any framework API. Version-sensitive guidance for React 19, Vite and Tailwind CSS v4, each with a "verify against current docs" line: `references/react-vite-tailwind.md`. When a version matters and the reference does not settle it, read the official docs (the `research-and-sources` skill).
+Read the installed versions from the lock file, not the manifest's range, before using any framework API. Version-sensitive guidance for React 19, Vite and Tailwind CSS v4 is in the full GitHub edition. When a version matters, read the official docs (the `research-and-sources` skill).
 
 Performance: measure before optimising; derive values in render instead of syncing state with effects; fetch through the product's data layer, not ad-hoc effects; virtualise long lists; split code by route. Detail and thresholds: `references/performance.md`.
 
