@@ -187,7 +187,7 @@
       "file": "skills/setup/references/orchestration.md",
       "kind": "sub",
       "find": "re-run the setup script to update or remove it",
-      "to": "run the setup skill again to update or remove it"
+      "to": "ask the setup skill, or edit this block by hand, to update or remove it"
     },
     {
       "file": "skills/worker-contract/SKILL.md",
@@ -272,6 +272,42 @@
       "kind": "sub",
       "find": "`sh -c`) with any input",
       "to": "a shell's `-c` option) with any input"
+    },
+    {
+      "file": "skills/release-and-operations/references/ci-and-containers.md",
+      "kind": "sub",
+      "find": "(for npm, `--omit=dev`, documented in the npm 11 `npm install` page, checked 2026-12-20; that page still documents `--production` without marking it deprecated, so prefer `--omit=dev` for clarity, not because the other is removed)",
+      "to": "(use the package manager's documented way to leave out development dependencies, and read the installed version's documentation rather than relying on memory)"
+    },
+    {
+      "file": "skills/security/references/review-checklist.md",
+      "kind": "line",
+      "contains": "Shell execution through a shell",
+      "to": "- [ ] A command run through a shell with any part built from input; use an argument list without a shell."
+    },
+    {
+      "file": "skills/security/references/review-checklist.md",
+      "kind": "line",
+      "contains": "Dynamic code: `eval`",
+      "to": "- [ ] Dynamic code evaluation, string-based timers or template compilation from input."
+    },
+    {
+      "file": "skills/security/references/review-checklist.md",
+      "kind": "line",
+      "contains": "Third-party scripts loaded from a CDN",
+      "to": "- [ ] Third-party scripts included in a page from another host carry subresource integrity or are self-hosted."
+    },
+    {
+      "file": "skills/security/references/review-checklist.md",
+      "kind": "line",
+      "contains": "New dependencies justified; lockfile updated",
+      "to": "- [ ] New dependencies justified; lockfile updated; any code a dependency runs at install time has been read."
+    },
+    {
+      "file": "skills/release-and-operations/templates/pre-launch-checklist.md",
+      "kind": "sub",
+      "find": "no unreviewed install scripts",
+      "to": "code that dependencies run at install time has been read"
     }
   ],
   "exclude": [

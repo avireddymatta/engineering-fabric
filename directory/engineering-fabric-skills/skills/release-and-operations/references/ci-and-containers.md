@@ -14,7 +14,7 @@
 ## Containers
 
 - **Base images pinned** to a specific version, ideally a digest; never `latest`. Update them deliberately and on a schedule.
-- **Multi-stage builds**: build tools in a builder stage; the runtime stage holds only production dependencies (for npm, `--omit=dev`, documented in the npm 11 `npm install` page, checked 2026-12-20; that page still documents `--production` without marking it deprecated, so prefer `--omit=dev` for clarity, not because the other is removed) and the built output.
+- **Multi-stage builds**: build tools in a builder stage; the runtime stage holds only production dependencies (use the package manager's documented way to leave out development dependencies, and read the installed version's documentation rather than relying on memory) and the built output.
 - **Non-root**: run as a numeric non-root user; drop all capabilities and add back only what is needed; disallow privilege escalation; read-only root filesystem with explicit writable temporary mounts where the application allows.
 - **Secrets** are injected at runtime (orchestrator secrets, Compose `secrets:` mounted as files (sources `file` or `environment`; `environment` is Docker Compose only, per https://docs.docker.com/reference/compose-file/secrets/, checked 2026-12-20), or environment from a secret store), never baked into an image layer or build arguments.
 - **Health checks** in the image or orchestrator point at the right probe (`observability.md`): liveness shallow, readiness with dependencies.

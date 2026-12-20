@@ -1,4 +1,4 @@
-<!-- engineering-fabric:orchestration v1. Managed block: run the setup skill again to update or remove it. -->
+<!-- engineering-fabric:orchestration v1. Managed block: ask the setup skill, or edit this block by hand, to update or remove it. -->
 ## Engineering orchestration (Engineering Fabric)
 
 You, the main agent, choose and load skills. The user does not need to know they exist.

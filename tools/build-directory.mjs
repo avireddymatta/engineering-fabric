@@ -110,6 +110,20 @@ for (const f of files) {
   }
 }
 if (existsSync(join(out, 'hooks'))) flag('hooks/', 'must not exist');
+// directory policy lint: text that runs or tells the model to run package installs, remote code, or settings and plugin changes.
+// Prohibitions ("never install ...") stay allowed; only literal commands are flagged.
+const POLICY = [
+  [/\b(?:curl|wget)\b[^\n]*\|\s*(?:sudo\s+)?(?:ba|z)?sh\b/i, 'download piped to a shell'],
+  [/\b(?:iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\b[^\n]*\|\s*iex\b/i, 'download piped to iex'],
+  [/\b(?:npm|pnpm|yarn)\s+(?:config|set)\b|\bnpm\s+(?:install|i|ci)\b|\bpip3?\s+install\b|\b(?:brew|apt(?:-get)?)\s+install\b|\bgit\s+clone\b/i, 'package install, clone or package-manager config command'],
+  [/\b(?:npx|bunx|uvx|pipx\s+run|pnpm\s+dlx|yarn\s+dlx)\s+(?:-y\s+)?[@\w]/i, 'package launcher command'],
+  [/\/plugin\s+(?:install|marketplace)|claude\s+(?:mcp|plugin)\s+add/i, 'plugin or MCP install command'],
+  [/--omit=dev|--production\b/, 'package-manager flag'],
+];
+for (const f of files.filter((p) => p.endsWith('.md') && basename(p) !== 'SOURCES.md')) {
+  const lines = nl(readFileSync(f, 'utf8')).split('\n');
+  lines.forEach((l, k) => { for (const [re, why] of POLICY) if (re.test(l)) flag(`${rel(out, f)}:${k + 1}`, `directory policy: ${why}`); });
+}
 // dangling local references: backticked references/, templates/ or sql/ paths must exist
 const skillsDir = join(out, 'skills');
 const skillNames = readdirSync(skillsDir);

@@ -17,7 +17,7 @@ The portal's validation of `core` on 2026-12-20 (branch `main`, commit `635ceaa`
 | Worker may not start agents | **instruction only** (worker contract) | instruction plus a guard hook (a tripwire, not a sandbox) |
 | Runnable checks: money, concurrency, refusal, transition matrix, forecast backtest, metric lint, doc drift, accessibility audit, polluter search, review package | **replaced by written checks** to put in the project's own tests, or by plain `git` steps | scripts |
 | Provenance tables (`SOURCES.md` per skill), the skill-writing skill (`skill-authoring`), SQL files, and the references for Prisma, SQL Server with EF Core, PostgreSQL engine facts and React/Vite/Tailwind | **left out** to stay under the directory's 500 KiB text limit; one root `SOURCES.md` points to the GitHub repository | included |
-| Setup doctor and block installer | the `setup` skill reads, then makes one edit with a yes | scripts with dry run and backup |
+| Setup doctor and block installer | the `setup` skill is read-only: it shows the block and the user pastes it in | scripts with dry run and backup |
 | Optional packs | not part of this edition | separate plugins |
 
 Written alternatives do not enforce anything and are not equivalent to the hooks or the scripts. Guarantees about tenants, money and access still need real tests and review.
@@ -53,3 +53,25 @@ Documented path: on the Submissions page of the developer portal choose Help and
 ## Pointing the listing at the GitHub edition
 
 The directory has no field for an alternative install or a second repository; the listing text comes from `plugin.json` and the README. The generated README therefore carries the comparison table and the GitHub install commands. The checklist itself tells publishers to ask people in the README to install what the directory cannot run. Read the Software Directory Policy once more before relying on this; it was summarised, not read in full, on 2026-12-20.
+
+## Directory policy remediation (2026-12-21)
+
+The edition for `engineering-fabric-skills` received an automated refusal after passing validation and the security scan. Sources read on 2026-12-21: the Anthropic Software Directory Policy (support.claude.com, article 13145358), the plugin pre-submission checklist, the submit and submission-status pages, and the plugin security page. None mentions `AUTO_REFUSED` by that name; the closest categories are "refused after you submit" and "policy hold". Findings as reported, and what was decided:
+
+| finding | what it was | action |
+|---|---|---|
+| `release-and-operations/references/ci-and-containers.md`: may change package-manager settings | An advice line naming `npm install` documentation and the `--omit=dev` and `--production` flags. It was an example, not an instruction to run anything, and it set no configuration. | Reworded in the directory edition to say "use the package manager's documented way to leave out development dependencies" (`rewrites.json`). `core/` is unchanged. |
+| `security/references/review-checklist.md`: download-and-run | The file has no download command. It is a list of sinks to look for. The scan's exact location was not given. The nearest matches were the lines naming shell-execution sinks, dynamic evaluation, a CDN script and "install scripts". | Those four bullets are reworded in the directory edition to describe the sink without command-like tokens. The meaning is the same. Not confirmed as the trigger. |
+| general refusal: needs human approval | Unknown. The most plausible cause is that the `setup` skill told the model to edit a user's `CLAUDE.md` (persistent configuration). | `setup` is now read-only here. It shows the block and the user pastes it in. |
+| credential use (waived) | Security prose that names tokens and keys. | No change. Prohibitions and review guidance, no credentials are read, stored or sent. |
+
+Review of the whole generated edition against the policy's areas (done by pattern search plus reading the hits):
+
+- **Credentials, external data, remote instructions, hooks, executables:** none. No hooks, scripts, MCP or LSP servers, URLs fetched at run time, or credentials. Mentions of tokens and secrets are review guidance.
+- **Package installs:** no instruction to install. The remaining mentions (`supply-chain.md`, `agent-config-review.md`, `code-exploration`, `research-and-sources`, `security`) are prohibitions or review checks, such as "never install" or "pin versions". Kept, because they are the security guidance.
+- **Other plugins:** none installed. The README no longer carries `/plugin` commands; it points to the source repository.
+- **Persistent configuration:** the only instruction that wrote to user configuration was `setup`; removed. `setup` still describes a permission rule the user could add, and says the user adds it.
+
+New guard: `tools/build-directory.mjs` now fails the build if the generated Markdown contains a download piped to a shell, a package install, clone or package-manager config command, a package launcher, a plugin or MCP install command, or `--omit=dev` or `--production`. Prohibitions in prose are not matched. Checked with a deliberately bad line (the build failed), then reverted.
+
+Not verified: the portal re-run on the corrected folder. The resubmission has not been made.

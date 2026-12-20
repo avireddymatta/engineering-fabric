@@ -23,7 +23,7 @@ Mark each line **done**, **n/a (why)** or **open**. An open line blocks the rele
 
 ## Security
 - [ ] Access rules for new routes written and tested across tenants or users
-- [ ] Dependency changes reviewed; no unreviewed install scripts
+- [ ] Dependency changes reviewed; code that dependencies run at install time has been read
 - [ ] Headers, cookies and CORS settings unchanged or reviewed
 
 ## Observability

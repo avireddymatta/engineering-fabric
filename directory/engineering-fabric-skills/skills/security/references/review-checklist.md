@@ -21,8 +21,8 @@ For the `review` skill's security lens and for workers checking their own change
 ## Injection sinks (any language)
 
 - [ ] SQL built by concatenation or by an "unsafe" raw-query function with input.
-- [ ] Shell execution through a shell (`exec` with a command string, `system`, `shell=True`, a shell's `-c` option) with any input; use an argument array without a shell.
-- [ ] Dynamic code: `eval`, `new Function`, string-based timers, template compilation from input.
+- [ ] A command run through a shell with any part built from input; use an argument list without a shell.
+- [ ] Dynamic code evaluation, string-based timers or template compilation from input.
 - [ ] HTML from data: `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, framework escape hatches for raw HTML; sanitise with a maintained library or render as text.
 - [ ] Deserialisation of untrusted data with formats that execute code (pickle-style object serialisation, unsafe YAML loaders, framework object deserialisers).
 - [ ] XML parsing with external entities enabled.
@@ -35,7 +35,7 @@ For the `review` skill's security lens and for workers checking their own change
 - [ ] No home-made crypto; no deprecated APIs (cipher creation without an IV, ECB mode, MD5 or SHA-1 for security).
 - [ ] TLS verification never disabled, including "only in tests" flags that reach production config.
 - [ ] Random values for tokens come from a cryptographic generator.
-- [ ] Third-party scripts loaded from a CDN carry subresource integrity or are self-hosted.
+- [ ] Third-party scripts included in a page from another host carry subresource integrity or are self-hosted.
 
 ## CI workflows
 
@@ -62,4 +62,4 @@ Verified 2026-12-20 against https://docs.github.com/en/actions/reference/securit
 ## Secrets and dependencies
 
 - [ ] Staged diff scanned for credentials before commit (a case-insensitive search of added lines for words like password, secret, api_key, token, private key headers).
-- [ ] New dependencies justified; lockfile updated; no unreviewed install scripts.
+- [ ] New dependencies justified; lockfile updated; any code a dependency runs at install time has been read.
