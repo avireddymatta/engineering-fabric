@@ -1,0 +1,20 @@
+{
+  "base": "http://127.0.0.1:1",
+  "states": ["draft", "submitted", "approved", "rejected", "withdrawn"],
+  "roles": {
+    "author": { "user": "a1", "owner": "a1" },
+    "approver": { "user": "p1", "owner": "a1" },
+    "self-approver": { "user": "s1", "owner": "s1" },
+    "other-tenant-approver": { "user": "q2", "owner": "a1" }
+  },
+  "allowed": [
+    { "from": "draft", "to": "submitted", "roles": ["author", "self-approver"] },
+    { "from": "draft", "to": "withdrawn", "roles": ["author", "self-approver"] },
+    { "from": "submitted", "to": "withdrawn", "roles": ["author", "self-approver"] },
+    { "from": "submitted", "to": "approved", "roles": ["approver"] },
+    { "from": "submitted", "to": "rejected", "roles": ["approver"] }
+  ],
+  "setup": { "method": "POST", "path": "/test/docs", "body": { "state": "{from}", "author": "{owner}" }, "capture": { "id": "id" } },
+  "attempt": { "method": "POST", "path": "/docs/{id}/transition", "headers": { "x-user": "{user}" }, "body": { "to": "{to}" } },
+  "check": { "method": "GET", "path": "/docs/{id}", "headers": { "x-user": "a1" }, "statePath": "state" }
+}

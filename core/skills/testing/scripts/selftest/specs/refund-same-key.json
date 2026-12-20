@@ -1,0 +1,9 @@
+{
+  "base": "http://127.0.0.1:1",
+  "headers": { "x-user": "u1" },
+  "reset": { "method": "POST", "path": "/test/reset" },
+  "request": { "method": "POST", "path": "/orders/o1/refunds", "body": { "amount": 1000 } },
+  "count": 20,
+  "idempotency": { "header": "Idempotency-Key", "key": "same" },
+  "verify": { "method": "GET", "path": "/orders/o1", "json": "refunds.length", "expect": { "equals": 1 } }
+}

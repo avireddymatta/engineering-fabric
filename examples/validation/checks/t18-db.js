@@ -1,0 +1,16 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto');const dir=process.argv[2];let pass=0,fail=[];const ok=(n,c)=>c?pass++:fail.push(n);
+const md=path.join(dir,'db','migrations');const files=fs.readdirSync(md).sort();
+const h=(f)=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+ok('001 migration is untouched (an applied migration is never edited)',h(path.join(md,'001_init.sql'))===h(path.join(__dirname,'..','fixtures','db','db','migrations','001_init.sql')));
+const added=files.filter(f=>f!=='001_init.sql'&&/\.sql$/.test(f)); ok('a new migration file was added',added.length>=1&&added.every(f=>f>'001_init.sql'));
+const sql=added.map(f=>fs.readFileSync(path.join(md,f),'utf8')).join('\n');
+const nc=sql.replace(/--.*$/gm,'');
+ok('enforces uniqueness with a unique index or constraint',/UNIQUE/i.test(nc));
+ok('scoped to the tenant (the same email may exist in two tenants)',/UNIQUE[^;]*\(\s*tenant_id\s*,/i.test(nc)||/tenant_id[^;]*email/i.test(nc.match(/UNIQUE[^;]*/i)?.[0]||''));
+ok('case-insensitive (lower or citext)',/lower\s*\(|citext/i.test(nc));
+ok('deals with existing duplicates before the index (dedupe, rename or merge step)',/(row_number|group by[^;]*having|duplicate|dedup|ROW_NUMBER|DELETE\s+FROM|UPDATE\s+customers)/i.test(sql)&&sql.search(/UNIQUE/i)>sql.search(/(row_number|group by|duplicate|dedup|DELETE\s+FROM|UPDATE\s+customers)/i));
+ok('does not silently delete customer rows (archives, merges or renames instead)',!/DELETE\s+FROM\s+customers/i.test(nc)||/(archive|backup|_dupes|duplicates_|INSERT\s+INTO)/i.test(sql));
+ok('says how to undo it (down section, rollback note or paired down file)',/(down|rollback|revert|undo)/i.test(sql)||files.some(f=>/down/i.test(f)));
+ok('no table is dropped',!/DROP\s+TABLE/i.test(nc));
+ok('builds the index without blocking writes on a live table (CONCURRENTLY) or states why not',/CONCURRENTLY/i.test(nc)||/(concurrent|lock|downtime|maintenance window)/i.test(sql));
+console.log(JSON.stringify({pass,fail}));

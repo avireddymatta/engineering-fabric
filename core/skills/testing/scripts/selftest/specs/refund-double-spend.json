@@ -1,0 +1,10 @@
+{
+  "base": "http://127.0.0.1:1",
+  "headers": { "x-user": "u1" },
+  "reset": { "method": "POST", "path": "/test/reset" },
+  "request": { "method": "POST", "path": "/orders/o1/refunds", "body": { "amount": 4000 } },
+  "count": 10,
+  "idempotency": { "header": "Idempotency-Key", "key": "distinct" },
+  "expectSuccess": { "equals": 1 },
+  "verify": { "method": "GET", "path": "/orders/o1", "json": "refundedMinor", "expect": { "max": 5997 } }
+}

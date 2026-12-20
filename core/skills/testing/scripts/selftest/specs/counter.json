@@ -1,0 +1,7 @@
+{
+  "base": "http://127.0.0.1:1",
+  "reset": { "method": "POST", "path": "/test/reset" },
+  "request": { "method": "POST", "path": "/counter/increment" },
+  "count": 25,
+  "verify": { "method": "GET", "path": "/counter", "json": "value", "expect": { "equals": 25 } }
+}

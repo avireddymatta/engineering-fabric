@@ -1,0 +1,16 @@
+{
+  "name": "engineering-fabric-learning",
+  "description": "Optional pack: study plans, explanations from zero, spaced review, interview preparation, personal planning.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "keywords": [
+    "learning",
+    "study",
+    "interview-prep"
+  ],
+  "author": {
+    "name": "Engineering Fabric contributors"
+  },
+  "repository": "https://github.com/avireddymatta/engineering-fabric",
+  "homepage": "https://github.com/avireddymatta/engineering-fabric"
+}

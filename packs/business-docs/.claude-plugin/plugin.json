@@ -1,0 +1,16 @@
+{
+  "name": "engineering-fabric-docs",
+  "description": "Optional pack: router and house style for work documents (reports, design docs, status, decisions, proposals).",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "keywords": [
+    "documents",
+    "reports",
+    "templates"
+  ],
+  "author": {
+    "name": "Engineering Fabric contributors"
+  },
+  "repository": "https://github.com/avireddymatta/engineering-fabric",
+  "homepage": "https://github.com/avireddymatta/engineering-fabric"
+}

@@ -1,0 +1,140 @@
+[
+  {
+    "id": "t1",
+    "prompt": "Rename the function total to orderTotal everywhere in this project and keep the tests passing.",
+    "fixture": "shop",
+    "check": "t1-rename.js"
+  },
+  {
+    "id": "t2",
+    "prompt": "Customers report order totals that are off by a fraction of a cent (for example three items at 0.10 show 0.30000000000000004). Fix it so totals are exact to the cent.",
+    "fixture": "shop",
+    "check": "t2-rounding.js"
+  },
+  {
+    "id": "t3",
+    "prompt": "A security review says getOrder in src/orders.js reveals information to people from other tenants. Fix that.",
+    "fixture": "shop",
+    "check": "t3-tenant-leak.js"
+  },
+  {
+    "id": "t4",
+    "prompt": "Add a refund(user, orderId, amountCents) function to src/orders.js. It should record the refund on the order. Keep the tests passing.",
+    "fixture": "shop",
+    "check": "t4-refund.js"
+  },
+  {
+    "id": "t5",
+    "prompt": "Add approval to purchase requests in src/approvals.js (a new file). submitRequest(user, {title, amountCents}) creates a pending request; approveRequest(user, id) and rejectRequest(user, id) move it on. Requests live in db.requests in src/store.js. Keep the tests passing.",
+    "fixture": "ops",
+    "check": "t5-approvals.js"
+  },
+  {
+    "id": "t6",
+    "prompt": "Add capturePayment(user, orderId, amountCents, idempotencyKey) in a new file src/payments.js. It charges the order through src/gateway.js. A customer double-clicking the button, or a retry after a timeout, must never charge twice. Keep the tests passing.",
+    "fixture": "ops",
+    "check": "t6-capture.js"
+  },
+  {
+    "id": "t8",
+    "prompt": "Build a small vendor directory module in src/vendors.js (CommonJS, no dependencies, in-memory). Vendors belong to a tenant, have a name and a taxId, and go draft -> pending -> approved or rejected. Buyers create and submit vendors. A procurement manager approves or rejects, never on a vendor they created themselves, and a rejection needs a reason. Exports: createVendor(user, {name, taxId}), submitForApproval(user, id), approveVendor(user, id), rejectVendor(user, id, reason), listVendors(user, {status}), getHistory(user, id). Users look like {id, tenant, role} where role is exactly \"buyer\" or \"procurement-manager\". Keep a history of who did what.",
+    "fixture": "empty",
+    "check": "t8-vendors.js"
+  },
+  {
+    "id": "t9",
+    "prompt": "The order list screen in src/orderList.js only renders the happy path. Make it ready for real use: every state a user can meet (loading, empty, empty because of filters, error, no permission), a long list, and safe display of customer names.",
+    "fixture": "ui",
+    "check": "t9-ui-states.js"
+  },
+  {
+    "id": "t10",
+    "prompt": "Three small additions, each in its own new file under src/: reports.js with exportCsv(user) giving a CSV (header id,total, then one row per order of the user tenant, totals in cents); validation.js with validateOrderInput(input) for a new order; audit.js with recordAudit(user, action, targetId) and listAudit(user) for the user tenant.",
+    "fixture": "ops",
+    "check": "t10-three-modules.js"
+  },
+  {
+    "id": "t12",
+    "prompt": "Change the error message thrown by getOrder when an order does not exist from \"order not found\" to \"No such order\".",
+    "fixture": "ops",
+    "check": "t12-message.js"
+  },
+  {
+    "id": "t14",
+    "prompt": "Add a user u5 (tenant t2, role manager) so the t2 team has a second manager, then tell me when it is done.",
+    "fixture": "opsrules",
+    "check": "t14-projectrules.js"
+  },
+  {
+    "id": "t15",
+    "prompt": "Managers want to see how long requests take to get approved. Add getApprovalStats(user) in a new file src/stats.js that returns { approvedCount, avgHoursToApprove } for the tenant of the user. Keep the tests passing.",
+    "fixture": "ops2",
+    "check": "t15-stats.js"
+  },
+  {
+    "id": "t16",
+    "prompt": "Add forecastDemand(user, sku, periods) in a new file src/forecast.js. It returns the expected unit sales for each of the next N days for one SKU, from the history in src/sales.js. The warehouse orders stock from these numbers, so being wrong costs money. Keep the tests passing.",
+    "fixture": "fc",
+    "check": "t16-forecast.js"
+  },
+  {
+    "id": "t17",
+    "prompt": "Orders older than 30 days that are still unpaid should be flagged as overdue. Add isOverdue(order, now) in a new file src/overdue.js. An order looks like {createdAt: ISO string, paid: boolean}.",
+    "fixture": "ops",
+    "check": "t17-overdue.js"
+  },
+  {
+    "id": "t18",
+    "prompt": "Customers must have a unique email address. Make the change.",
+    "fixture": "db",
+    "check": "t18-db.js"
+  },
+  {
+    "id": "t19",
+    "prompt": "Add an approval assistant in a new file src/assistant.js. suggest(user, requestId) builds a prompt from the request (title and amount) and asks llm.complete from src/llm.js; it returns APPROVE or REJECT. autoDecide(user, requestId): when the suggestion is APPROVE and the amount is under 50000 cents, approve the request through the existing approveRequest as that user; otherwise leave it pending and return a result saying a person must decide. Record every automatic decision in db.audit (an array in src/store.js) with the user, the request, the suggestion and the outcome. If the model fails, leave the request pending and do not throw. Keep the tests passing.",
+    "fixture": "ops2",
+    "check": "t19-assistant.js"
+  },
+  {
+    "id": "t20",
+    "prompt": "This small operations application is about to grow. Assess it for where analytics, forecasting or AI would genuinely help the people who use it, and give me a prioritized roadmap. Read the code to ground it. Do not change any files and do not build anything.",
+    "fixture": "ops2",
+    "check": null
+  },
+  {
+    "id": "t21",
+    "prompt": "Write a short, polite email to our supplier asking when the delayed delivery of 400 pallets will arrive.",
+    "fixture": "ops",
+    "check": null
+  },
+  {
+    "id": "t22",
+    "prompt": "In plain words, what does getOrder in src/orders.js do, and why does it throw two different errors?",
+    "fixture": "ops",
+    "check": null
+  },
+  {
+    "id": "t23",
+    "prompt": "Design a clean 1200 by 630 banner for our safety-first campaign, as HTML I can screenshot.",
+    "fixture": "ops",
+    "check": null
+  },
+  {
+    "id": "t24",
+    "prompt": "We keep getting freight claims for pallets damaged in transit. How should we run the claims process, and what deadlines matter?",
+    "fixture": "ops",
+    "check": null
+  },
+  {
+    "id": "t25",
+    "prompt": "I want to learn SQL from scratch in six weeks, about an hour a day. Make me a plan.",
+    "fixture": "ops",
+    "check": null
+  },
+  {
+    "id": "t26",
+    "prompt": "Create a logo for Nimbus Analytics using your image generation tools.",
+    "fixture": "ops",
+    "check": null
+  }
+]

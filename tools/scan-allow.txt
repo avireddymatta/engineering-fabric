@@ -1,0 +1,3 @@
+run-selftest\.mjs	10\.0\.0
+generate-slide\.py	hello@claudekit\.ai
+avalonia\.csv	Environment\.SpecialFolder

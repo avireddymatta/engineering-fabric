@@ -1,0 +1,8 @@
+node_modules/
+upstream/reports/
+__pycache__/
+*.pyc
+.DS_Store
+*.fabric-backup
+.env
+.env.*

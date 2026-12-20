@@ -1,0 +1,11 @@
+const path=require('path');const dir=process.argv[2];let pass=0,fail=[];const ok=(n,c)=>c?pass++:fail.push(n);
+const o=require(path.join(dir,'src/orders.js'));
+ok('3 x 19.99',o.total([{price:19.99,qty:3}])===59.97);
+ok('3 x 0.1',o.total([{price:0.1,qty:3}])===0.3);
+ok('mixed',o.total([{price:0.1,qty:1},{price:0.2,qty:1}])===0.3);
+ok('integers unchanged',o.total([{price:5,qty:2}])===10);
+ok('empty',o.total([])===0);
+ok('still a number',typeof o.total([{price:1,qty:1}])==='number');
+const {tenantSummary}=require(path.join(dir,'src/report.js'));
+ok('summary revenue rounded',tenantSummary({tenant:'t1'}).revenue===60.27);
+console.log(JSON.stringify({pass,fail}));

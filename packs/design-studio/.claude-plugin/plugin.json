@@ -1,0 +1,17 @@
+{
+  "name": "engineering-fabric-design",
+  "description": "Optional pack: design direction, tokens, component styling, banners, slides and identity assets. Some members call paid external services and never run without an explicit command.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "keywords": [
+    "design",
+    "ui",
+    "branding",
+    "claude-code-plugin"
+  ],
+  "author": {
+    "name": "Engineering Fabric contributors"
+  },
+  "repository": "https://github.com/avireddymatta/engineering-fabric",
+  "homepage": "https://github.com/avireddymatta/engineering-fabric"
+}

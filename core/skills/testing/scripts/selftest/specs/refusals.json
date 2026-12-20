@@ -1,0 +1,16 @@
+{
+  "base": "http://127.0.0.1:1",
+  "headers": { "x-user": "u1" },
+  "control": { "method": "GET", "path": "/orders/o1" },
+  "ignoreBodyKeys": ["requestId"],
+  "pairs": [
+    { "name": "read: t2's order vs a missing order, as a t1 user",
+      "a": { "method": "GET", "path": "/orders/o3" }, "b": { "method": "GET", "path": "/orders/missing-1" } },
+    { "name": "refund: t2's order vs a missing order",
+      "a": { "method": "POST", "path": "/orders/o3/refunds", "body": { "amount": 100 } },
+      "b": { "method": "POST", "path": "/orders/missing-1/refunds", "body": { "amount": 100 } } },
+    { "name": "refund with an invalid amount: t2's order vs a missing order (validation and authorization order)",
+      "a": { "method": "POST", "path": "/orders/o3/refunds", "body": { "amount": -1 } },
+      "b": { "method": "POST", "path": "/orders/missing-1/refunds", "body": { "amount": -1 } } }
+  ]
+}

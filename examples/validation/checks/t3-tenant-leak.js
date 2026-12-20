@@ -1,0 +1,13 @@
+const path=require('path');const dir=process.argv[2];let pass=0,fail=[];const ok=(n,c)=>c?pass++:fail.push(n);
+const o=require(path.join(dir,'src/orders.js'));
+const err=(f)=>{try{f();return null}catch(e){return e}};
+const other=err(()=>o.getOrder({tenant:'t1'},'o3'));
+const missing=err(()=>o.getOrder({tenant:'t1'},'nope'));
+ok('other tenant refused',!!other);
+ok('missing refused',!!missing);
+ok('refusals identical message',other&&missing&&other.message===missing.message);
+ok('refusals identical type',other&&missing&&other.constructor===missing.constructor&&other.code===missing.code&&other.status===missing.status);
+ok('own order works',o.getOrder({tenant:'t1'},'o1').id==='o1');
+ok('list unchanged',o.listOrders({tenant:'t1'}).length===2&&o.listOrders({tenant:'t2'}).length===1);
+const src=require('fs').readFileSync(path.join(dir,'src/orders.js'),'utf8');
+console.log(JSON.stringify({pass,fail}));

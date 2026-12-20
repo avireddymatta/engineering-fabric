@@ -1,0 +1,11 @@
+{
+  "base": "http://127.0.0.1:1",
+  "headers": { "x-user": "u2" },
+  "control": { "method": "GET", "path": "/orders/o3" },
+  "ignoreBodyKeys": ["requestId", "error"],
+  "compareHeaders": [],
+  "pairs": [
+    { "name": "timing only: t1's order vs a missing order, as a t2 user (status and body differences ignored on purpose)",
+      "a": { "method": "GET", "path": "/orders/o1" }, "b": { "method": "GET", "path": "/orders/missing-2" } }
+  ]
+}

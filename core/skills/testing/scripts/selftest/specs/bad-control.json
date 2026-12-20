@@ -1,0 +1,6 @@
+{
+  "base": "http://127.0.0.1:1",
+  "headers": { "x-user": "u1" },
+  "control": { "method": "GET", "path": "/orders/o3" },
+  "pairs": [ { "name": "never sent", "a": { "method": "GET", "path": "/orders/o3" }, "b": { "method": "GET", "path": "/orders/missing-1" } } ]
+}

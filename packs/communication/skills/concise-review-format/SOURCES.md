@@ -1,0 +1,8 @@
+# Sources: concise-review-format
+
+Written new in the library's own words; ideas only, no text copied.
+
+| upstream path | commit | license | what was taken (ideas only) | what was changed and why |
+|---|---|---|---|---|
+| `juliusbrussee-caveman / skills/caveman-review/SKILL.md` (installed as `caveman-review`) | c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97 | Apache-2.0 from Caveman 3.0.0 (root `LICENSE`, `NOTICE`, Copyright 2026 Julius Brussee); pre-3.0.0 parts also MIT (`LICENSE-MIT`), per `LICENSING.md` | one line per finding with location, problem and fix; severity prefix; what to drop (openers, hedges, restating); full paragraph for security, architecture and onboarding cases; output only | Emoji severity markers replaced by words (owner and host style: no emoji). Persona dropped. Line format made general (code, documents, designs). Added: running numbering, merging findings with one cause, a fix must be concrete, an irreversible-consequence exception, no bare ids. Upstream auto-triggered on "review this PR"; this one is explicit-only and only formats |
+| `dietrichgebert-ponytail / skills/ponytail-review/SKILL.md` (installed as `ponytail-review`) | c01848810e995f356b91dfcf5d1d24fa8c5dda67 | MIT, Copyright (c) 2026 DietrichGebert | numbering across groups so the user can say "fix 2 and 5"; Must fix / Should fix / Nice to have grouping; the closing verdict and "not checked" lines; "no concrete case, no finding" | Its four-part prose per finding (which contradicted the one-line format) was not kept; the review method itself (what to look for) stays with the library's review skill. Persona not kept (user decision) |
