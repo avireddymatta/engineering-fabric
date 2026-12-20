@@ -26,7 +26,7 @@ const dupSets = [['user skills', path.join(cfg, 'skills')]];
 if (project) dupSets.push(['project skills', path.join(project, '.claude', 'skills')]);
 for (const [label, d] of dupSets) {
   const names = dirs(d); const dup = names.filter((n) => ownSkills.includes(n));
-  say(`${label}: ${names.length} found, ${dup.length} with the same name as a Engineering Fabric skill${dup.length ? ': ' + dup.join(', ') : ''}`);
+  say(`${label}: ${names.length} found, ${dup.length} with the same name as an Engineering Fabric skill${dup.length ? ': ' + dup.join(', ') : ''}`);
   if (dup.length) say('  Both exist side by side (Engineering Fabric skills are namespaced as engineering-fabric:<name>), so the model sees two similar descriptions. Keep the one you prefer and retire the other yourself; nothing was changed.');
   const routers = names.filter((n) => ROUTERS.includes(n)); if (routers.length) say(`  competing skill routers: ${routers.join(', ')}`);
 }
