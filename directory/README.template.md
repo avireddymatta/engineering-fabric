@@ -1,6 +1,6 @@
 # Engineering Fabric Skills (directory edition)
 
-Adaptive engineering skills for AI coding agents: an engineering coordinator that sizes each change, depth skills for requirements, architecture, security, data, APIs, UI, testing and debugging, intelligence-native application engineering, and a worker agent with a written contract. Plain text only: skills, one agent definition, one icon.
+Adaptive engineering skills for AI coding agents: an engineering coordinator that sizes each change, depth skills for requirements, architecture, security, data, APIs, UI, testing and debugging, intelligence-native application engineering, and a worker agent with a written contract. Plain text only: skills and one agent definition.
 
 This folder is **generated** from the full edition's `core/` by the build tool in the repository's `tools` folder. Do not edit it by hand; change `core/` or `directory/` in the repository and rebuild.
 

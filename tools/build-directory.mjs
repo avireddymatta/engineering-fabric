@@ -110,6 +110,18 @@ for (const f of files) {
   }
 }
 if (existsSync(join(out, 'hooks'))) flag('hooks/', 'must not exist');
+// images and fonts the automated review cannot check: only the plugin icon may exist, and no text may name or point to an image or font file or the icon
+for (const f of files) {
+  const r = rel(out, f);
+  if (/\.(png|jpe?g|gif|webp|ico|svg|woff2?|ttf|otf|eot)$/i.test(r) && r !== '.claude-plugin/icon.png') flag(r, 'image or font other than the plugin icon');
+}
+for (const f of files.filter((p) => /\.(md|json)$/i.test(p))) {
+  const r = rel(out, f);
+  nl(readFileSync(f, 'utf8')).split('\n').forEach((l, k) => {
+    if (/\.(png|jpe?g|gif|webp|ico|svg|woff2?|ttf|otf|eot)\b/i.test(l)) flag(`${r}:${k + 1}`, 'text names an image or font file');
+    if ((r === 'README.md' || r === '.claude-plugin/plugin.json') && /\bicon\b/i.test(l)) flag(`${r}:${k + 1}`, 'manifest or README points to the icon');
+  });
+}
 // directory policy lint: text that runs or tells the model to run package installs, remote code, or settings and plugin changes.
 // Prohibitions ("never install ...") stay allowed; only literal commands are flagged.
 const POLICY = [
