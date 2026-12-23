@@ -8,8 +8,6 @@ from urllib.parse import unquote, urlsplit
 
 SCRIPTS = Path(__file__).resolve().parent.parent
 SCRIPT = SCRIPTS / "generate-slide.py"
-# generate-slide.py looks for the tokens in <project>/assets/design-tokens.css
-TOKENS_CSS = SCRIPTS.parents[3] / "assets" / "design-tokens.css"
 
 
 def _href(html):
@@ -25,12 +23,12 @@ def test_link_resolves_from_a_custom_output_folder(tmp_path):
 
     result = subprocess.run(
         [sys.executable, str(SCRIPT), "--json", str(spec), "--output", str(out)],
-        capture_output=True, encoding="utf-8", errors="replace",
+        capture_output=True, encoding="utf-8", errors="replace", cwd=tmp_path,
     )
 
     assert result.returncode == 0, result.stderr
     href = _href(out.read_text(encoding="utf-8"))
-    assert (out.parent / unquote(urlsplit(href).path)).resolve() == TOKENS_CSS.resolve(), href
+    assert (out.parent / unquote(urlsplit(href).path)).resolve() == (tmp_path / "assets" / "design-tokens.css").resolve(), href
 
 
 def test_link_escapes_special_characters_in_folder_names():
@@ -53,4 +51,4 @@ def test_default_location_keeps_the_existing_link():
 
     assert module.tokens_css_href() == "../../../assets/design-tokens.css"
     default_dir = module.OUTPUT_DIR
-    assert (default_dir / module.tokens_css_href(default_dir / "demo.html")).resolve() == TOKENS_CSS.resolve()
+    assert (default_dir / module.tokens_css_href(default_dir / "demo.html")).resolve() == module.TOKENS_CSS.resolve()

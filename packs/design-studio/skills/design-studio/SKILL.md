@@ -13,7 +13,7 @@ This router is found from the request. Its members are explicit-only. Members ar
 | the user wants | skill | what it brings |
 |---|---|---|
 | a visual direction, review, critique, audit or polish of a website, app screen, dashboard or component | `impeccable` | design-director workflow, 24 commands, four surface modes, a craft floor, critique and audit rubrics |
-| a quick, data-backed pick of style, palette, font pairing, chart type or UX rule; tokens for a new product | `ui-ux-pro-max` | offline search over 36 CSV tables and 4 JSON files (styles, palettes, fonts, 141 UX rules, 25 chart types, 23 stacks) |
+| a quick, data-backed pick of style, palette, font pairing, chart type or UX rule; tokens for a new product | `ui-ux-pro-max` | offline search over 35 CSV tables and 2 JSON files (styles, palettes, fonts, 141 UX rules, 25 chart types, 23 stacks) |
 | a token system: primitive, semantic and component layers, CSS variables, a check for hard-coded values | `design-system` | token generator and validators, component state specs |
 | components and styling in shadcn/ui and Tailwind | `ui-styling` | component catalogue, theming, accessibility, responsive and Tailwind references, two helper scripts |
 | brand voice, visual identity, messaging, asset naming, guideline-to-token sync | `brand` | voice and messaging frameworks, starter guideline, four Node scripts |

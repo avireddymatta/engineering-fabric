@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import https from 'node:https';
+import net from 'node:net';
 import { spawnSync } from 'node:child_process';
 
 const HELP = `usage: node transition-matrix.mjs --spec <file.json> [--base URL] [--json] [--allow-host HOST]...
@@ -41,12 +42,23 @@ function args(argv) {
 function readSpec(p) {
   if (!p) usage('--spec is required');
   if (/^\.env/i.test(path.basename(p)) || /(credential|secret|\.pem$|\.key$)/i.test(path.basename(p))) usage('refusing to read what looks like an env or credentials file');
-  try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { usage(`cannot read spec: ${e.message}`); }
+  let spec;
+  try { spec = JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '')); } catch (e) { usage(`cannot read spec: ${e.message}`); }
+  if (!spec || typeof spec !== 'object' || Array.isArray(spec)) usage('the spec must be a JSON object');
+  return spec;
+}
+// A probe that would test nothing is a setup error, never a pass.
+function positive(v, name) { if (!Number.isInteger(v) || v < 1) usage(`${name} must be a whole number of 1 or more, got ${v}`); return v; }
+// A request path may be a full URL: it must still point at the host that was checked.
+function target(p, base) {
+  const u = new URL(p, base);
+  if (u.host !== new URL(base).host) throw new Error(`refusing to send to "${u.host}": the path leaves the base host`);
+  return u.toString();
 }
 function checkHost(base, allow) {
   let u; try { u = new URL(base); } catch { usage(`bad base URL ${base}`); }
   const h = u.hostname.replace(/^\[|\]$/g, '');
-  if (!(h === 'localhost' || h === '::1' || /^127\./.test(h) || allow.includes(h))) usage(`refusing non-loopback host "${h}"; pass --allow-host ${h} only for a target you are granted to probe`);
+  if (!(h === 'localhost' || h === '::1' || (net.isIPv4(h) && h.startsWith('127.')) || allow.includes(h))) usage(`refusing non-loopback host "${h}"; pass --allow-host ${h} only for a target you are granted to probe`);
 }
 const fill = (v, vars) => typeof v === 'string' ? v.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m))
   : Array.isArray(v) ? v.map(x => fill(x, vars)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x, vars)])) : v;
@@ -66,7 +78,7 @@ function request(url, method, headers, body) {
 }
 const warned = new Set();
 async function send(base, headers, r) {
-  const method = (r.method || 'GET').toUpperCase(), url = new URL(r.path, base).toString();
+  const method = (r.method || 'GET').toUpperCase(), url = target(r.path, base);
   const key = method + new URL(r.path, base).pathname.replace(/[^/]+$/, '*');
   if (method !== 'GET' && method !== 'HEAD' && !warned.has(key)) { warned.add(key); console.error(`WARNING: sending ${method} ${url} (non-GET, may change data; further similar requests not announced)`); }
   const h = { ...headers, ...(r.headers || {}) };
@@ -81,6 +93,7 @@ const spec = readSpec(o.spec);
 if (o.base) spec.base = o.base;
 if (!Array.isArray(spec.states) || spec.states.length < 2) usage('spec needs "states" (at least two)');
 const roles = spec.roles || { any: {} }, names = [...spec.states, ...Object.keys(roles)];
+if (typeof roles !== 'object' || Array.isArray(roles) || !Object.keys(roles).length) usage('"roles" must name at least one role (or leave it out)');
 if (names.some(n => !/^[\w.-]+$/.test(n))) usage('state and role names must match [A-Za-z0-9_.-]');
 if (!o.cmd) { if (!spec.base || !spec.setup || !spec.attempt) usage('HTTP mode needs "base", "setup" and "attempt" (or use --cmd)'); checkHost(spec.base, o.allow); }
 const allowed = (from, to, role) => (spec.allowed || []).some(e => e.from === from && e.to === to && (!e.roles || e.roles.includes(role)));

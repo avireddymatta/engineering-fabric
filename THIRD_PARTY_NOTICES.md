@@ -6,7 +6,7 @@ Engineering Fabric's own text is Apache-2.0 (see `LICENSE`). Some folders contai
 
 | Upstream | Licence | Where it is used | Licence text |
 |---|---|---|---|
-| addyosmani/agent-skills | MIT, Copyright (c) 2025 Addy Osmani | ideas restated across core skills; one script snippet copied (`core/skills/docs-and-decisions/scripts`, `core/skills/ui-engineering/scripts`) | `licenses/MIT-addyosmani-agent-skills.txt` |
+| addyosmani/agent-skills | MIT, Copyright (c) 2025 Addy Osmani | ideas restated across core skills; one script snippet copied (`packs/engineering-specialists/skills/docs-and-decisions/scripts`, `core/skills/ui-engineering/scripts`) | `licenses/MIT-addyosmani-agent-skills.txt` |
 | affaan-m/ECC | MIT, Copyright (c) 2026 Affaan Mustafa | SQL examples in `database-change` | `licenses/MIT-affaan-m-ecc.txt` |
 | qq15725/modern-screenshot | MIT, Copyright (c) 2021-present wxm | `scripts/modern-screenshot.umd.js` in the impeccable skill (byte-identical to npm 4.7.0 `dist/index.js`) | `licenses/MIT-modern-screenshot.txt` |
 | phosphor-icons/core | MIT, Copyright (c) 2023 Phosphor Icons | icon name metadata only, in `ui-ux-pro-max/data` | `licenses/MIT-phosphor-icons-core.txt` |

@@ -1,0 +1,105 @@
+// Regression tests for the setup skill's scripts (D1, D2, D24, D25, D27). CLAUDE_CONFIG_DIR is always a temp folder.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { at, node, tmp, write } from './helpers.mjs';
+
+const script = at('core', 'skills', 'setup', 'scripts', 'orchestration.mjs');
+const doctor = at('core', 'skills', 'setup', 'scripts', 'doctor.mjs');
+const BEGIN = '<!-- engineering-fabric:orchestration v1. -->';
+const END = '<!-- end engineering-fabric:orchestration -->';
+
+function setup(t, content) {
+  const cfg = tmp(t, 'cfg');
+  const file = path.join(cfg, 'CLAUDE.md');
+  if (content !== undefined) write(file, content);
+  const go = (...args) => node([script, ...args], { env: { ...process.env, CLAUDE_CONFIG_DIR: cfg }, cwd: cfg });
+  return { cfg, file, go, read: () => fs.readFileSync(file, 'utf8') };
+}
+
+test('D1: a marker quoted in prose never costs the user any text', (t) => {
+  const mine = 'Note: the block starts with <!-- engineering-fabric:orchestration\nKEEP-ME\n';
+  const s = setup(t, mine);
+  for (let i = 0; i < 2; i++) assert.equal(s.go('add', '--apply').status, 0);
+  assert.ok(s.read().startsWith(mine), s.read());
+  assert.equal(s.go('remove', '--apply').status, 0);
+  assert.equal(s.read(), mine);
+});
+
+for (const [name, content] of [
+  ['a begin marker without its end', `mine\n${BEGIN}\nKEEP-ME\n`],
+  ['an end marker without its begin', `mine\n${END}\nKEEP-ME\n`],
+  ['a duplicated block', `${BEGIN}\nold\n${END}\nKEEP-ME\n${BEGIN}\nold\n${END}\n`],
+  ['markers in a code block', `\`\`\`\n${BEGIN}\nKEEP-ME\n${END}\n\`\`\`\n`],
+  ['markers in the wrong order', `${END}\nKEEP-ME\n${BEGIN}\n`],
+]) {
+  test(`D1: ${name}: nothing changes, the reason is given, exit non-zero`, (t) => {
+    const s = setup(t, content);
+    for (const action of ['add', 'remove']) {
+      const r = s.go(action, '--apply');
+      assert.notEqual(r.status, 0, r.stdout);
+      assert.match(r.stderr, /Nothing was changed/);
+      assert.equal(s.read(), content);
+    }
+  });
+}
+
+test('D2: a read-only CLAUDE.md does not block later applies', (t) => {
+  const s = setup(t, 'mine\n');
+  write(s.file + '.fabric-backup', 'older');
+  fs.chmodSync(s.file, 0o444);
+  t.after(() => { try { fs.chmodSync(s.file, 0o644); } catch { /* gone */ } });
+  if (process.getuid?.() !== 0) {
+    const first = s.go('add', '--apply');
+    assert.notEqual(first.status, 0);
+    assert.doesNotMatch(first.stderr, /\n\s+at /, 'a message, not a stack trace');
+  }
+  fs.chmodSync(s.file, 0o644);
+  const again = s.go('add', '--apply');
+  assert.equal(again.status, 0, again.stderr);
+  assert.match(s.read(), /Engineering Fabric/);
+  assert.equal(s.go('remove', '--apply').status, 0);
+});
+
+test('D24: --config is honoured and unknown flags are refused', (t) => {
+  const s = setup(t);
+  const other = tmp(t, 'other');
+  assert.equal(s.go('add', '--config', other, '--apply').status, 0);
+  assert.ok(fs.existsSync(path.join(other, 'CLAUDE.md')));
+  assert.ok(!fs.existsSync(s.file));
+  assert.equal(s.go('add', '--aply').status, 2);
+  assert.equal(s.go('add', '--target', 'project', '--dir').status, 2);
+});
+
+test('D27: an update keeps the block where it is and leaves CRLF, LF and BOM bytes alone', (t) => {
+  const head = '\uFEFFtop\r\nlf-line\n';
+  const tail = '\r\nbelow the block\r\n';
+  const s = setup(t, `${head}${BEGIN}\r\nstale\r\n${END}\r\n${tail}`);
+  assert.equal(s.go('add', '--apply').status, 0);
+  assert.ok(s.read().startsWith(head), JSON.stringify(s.read().slice(0, 60)));
+  assert.ok(s.read().endsWith(tail), JSON.stringify(s.read().slice(-60)));
+  assert.match(s.go('add').stdout, /no change/);
+});
+
+test('a UTF-16 CLAUDE.md is left alone', (t) => {
+  const s = setup(t, Buffer.from('\uFEFFmine\n', 'utf16le'));
+  const before = fs.readFileSync(s.file);
+  assert.notEqual(s.go('add', '--apply').status, 0);
+  assert.deepEqual(fs.readFileSync(s.file), before);
+});
+
+test('D25: doctor reads settings.json with a BOM and warns about an invalid one', (t) => {
+  const cfg = tmp(t, 'doc');
+  const settings = path.join(cfg, 'settings.json');
+  write(settings, '\uFEFF{"enabledPlugins":{"other@x":true}}');
+  assert.match(node([doctor, '--config', cfg]).stdout, /other than Engineering Fabric: 1/);
+  write(settings, '{broken');
+  assert.match(node([doctor, '--config', cfg]).stdout, /WARNING: .*settings\.json is not readable JSON/);
+});
+
+test('doctor says when the CLAUDE.md block is from 0.1, and only then', (t) => {
+  const run = (body) => { const cfg = tmp(t, 'cfg'); write(path.join(cfg, 'CLAUDE.md'), body); return node([doctor], { env: { ...process.env, CLAUDE_CONFIG_DIR: cfg }, cwd: cfg }).stdout; };
+  assert.match(run(`${BEGIN}\ninvoke the \`engineering-workflow\` skill first\n${END}\n`), /user CLAUDE\.md: present but OUTDATED/);
+  assert.match(run(`I once used engineering-workflow.\n${BEGIN}\n- Load a skill only when needed\n${END}\n`), /user CLAUDE\.md: present\r?\n/);
+});

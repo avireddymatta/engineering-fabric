@@ -20,7 +20,7 @@ Components reference semantic or component tokens only. Raw values live only in 
 
 1. Look for existing tokens first (CSS variables, a Tailwind `@theme` block, a tokens JSON). Extend what exists; do not start a parallel set.
 2. New set: copy `templates/design-tokens-starter.json` into the project and edit it. Layer rules: `references/token-architecture.md`, `references/primitive-tokens.md`, `references/semantic-tokens.md`, `references/component-tokens.md`.
-3. Compile to CSS variables (writes only the output file you name):
+3. Compile to CSS variables (writes only the output file you name; replacing an existing one needs `--force` and the user's yes):
 
    ```bash
    node scripts/generate-tokens.cjs --config <tokens.json> -o <tokens.css>
@@ -32,7 +32,7 @@ Components reference semantic or component tokens only. Raw values live only in 
    node scripts/validate-tokens.cjs --dir src/
    ```
 
-   `--fix` rewrites files: only with the user's yes, and on a clean working tree.
+   It only reports: `--fix` changes no file, so make the replacements yourself.
 5. HTML assets (slides, infographics): `python scripts/html-token-validator.py <file.html>`.
 
 Script paths are relative to this skill's folder; run them with the project root as the working directory, because they read and write project files.

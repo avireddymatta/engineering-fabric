@@ -17,3 +17,5 @@ The methodology (modes, contextual lens, decision map to metric contract to oppo
 - `scripts/selftest.mjs`: 9 of 9 cases (contract lint flags missing owner, ratio without numerator and denominator, duplicate definitions; backtest flags leakage, too few points, a forecast worse than the seasonal baseline; passes an accurate forecast). Run during development.
 - The references state principles that are durable; no model name, SDK version, price or product availability is asserted. Current technology claims must go through `research-and-sources`.
 - Statistical and optimization method notes were not re-derived here; they restate widely taught practice and the sources above. They have not been tested against a real application.
+
+0.2.0: `SKILL.md` was rewritten as a short original text; the earlier text moved unchanged to `references/full-guide.md`, and the sources above apply to it.

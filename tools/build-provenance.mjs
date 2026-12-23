@@ -136,7 +136,12 @@ export function buildProvenance({ quiet = false, write = true } = {}) {
   const withSources = Object.values(skills).filter((s) => s.sources.length > 0).length;
   const originals = Object.values(skills).filter((s) => s.sources.length === 0 && (s.original || s.originalNote)).length;
   const parsed = withSources + originals;
-  if (write) fs.writeFileSync(path.join(LIB, 'upstream', 'PROVENANCE.json'), JSON.stringify(out, null, 2) + '\n');
+  // Rewrite only when something other than the timestamp changed.
+  const file = path.join(LIB, 'upstream', 'PROVENANCE.json');
+  let previous = null;
+  try { previous = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* absent or unreadable: write it */ }
+  const changed = !previous || JSON.stringify({ ...previous, generated: 0 }) !== JSON.stringify({ ...out, generated: 0 });
+  if (write && changed) fs.writeFileSync(file, JSON.stringify(out, null, 2) + '\n');
   if (!quiet) {
     const hows = {};
     for (const s of Object.values(skills)) for (const e of s.sources) hows[e.how] = (hows[e.how] || 0) + 1;
@@ -148,7 +153,7 @@ export function buildProvenance({ quiet = false, write = true } = {}) {
     console.log('rows by source: ' + JSON.stringify(bySrc));
     if (unparsedSkills.length) { console.log('NOT PARSED:'); for (const u of unparsedSkills) console.log(`  ${u.skill}: ${u.why}`); }
     if (oddRows.length) { console.log(`odd rows (${oddRows.length}):`); for (const o of oddRows.slice(0, 15)) console.log(`  ${o.skill}:${o.line} ${o.why}`); if (oddRows.length > 15) console.log('  ...'); }
-    console.log('wrote upstream/PROVENANCE.json');
+    console.log(write && changed ? 'wrote upstream/PROVENANCE.json' : 'upstream/PROVENANCE.json left as it is');
   }
   return out;
 }

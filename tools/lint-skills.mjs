@@ -1,10 +1,11 @@
 // Static lint for the skills in this repository. No dependencies. Usage: node tools/lint-skills.mjs [--warn-only] [--terms <file>]
-// Layout checked:  core/skills/<skill>/SKILL.md   packs/<pack>/skills/<skill>/SKILL.md   core/agents/*.md
+// Layout checked:  core/skills/<skill>/SKILL.md   packs/<pack>/skills/<skill>/SKILL.md   core/agents/*.md   packs/<pack>/agents/*.md
 // --terms <file>: one private term per line (a maintainer-local file, never committed); any match in core skills is an error.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const warnOnly = process.argv.includes('--warn-only');
 const errors = [], warns = [];
 const err = (f, m) => errors.push(`${path.relative(root, f)}: ${m}`);
@@ -81,12 +82,14 @@ for (const s of skills) {
 }
 function* walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) yield* walk(p); else yield p; } }
 
-const agents = path.join(root, 'core', 'agents');
-if (fs.existsSync(agents)) for (const a of fs.readdirSync(agents)) if (a.endsWith('.md')) {
+const packDirs = fs.existsSync(path.join(root, 'packs')) ? fs.readdirSync(path.join(root, 'packs')).map((p) => path.join(root, 'packs', p, 'agents')) : [];
+for (const agents of [path.join(root, 'core', 'agents'), ...packDirs]) if (fs.existsSync(agents)) for (const a of fs.readdirSync(agents)) if (a.endsWith('.md')) {
   const f = path.join(agents, a), p = frontmatter(fs.readFileSync(f, 'utf8'));
   if (!p) { err(f, 'no frontmatter'); continue; }
   if (!p.fm.name || !p.fm.description) err(f, 'agent needs name and description');
 }
+
+if (!count) err(root, 'no skills found, so nothing was checked');
 
 console.log(`skills checked: ${count}; model-visible description characters: ${desc}`);
 if (warns.length) { console.log(`\nWARNINGS (${warns.length}):`); warns.forEach(w => console.log('  ' + w)); }

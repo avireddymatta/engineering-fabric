@@ -13,16 +13,16 @@ Mode: lead only. This skill changes nothing by itself; the two scripts below def
 
 Run `node "<this skill's folder>/scripts/doctor.mjs"` (add `--project <dir>` to include a project). It reports, without changing anything:
 
-- skills in the user's setup whose names duplicate a Engineering Fabric skill, and other plugins that also route skills at session start (two routers compete);
+- skills in the user's setup whose names duplicate an Engineering Fabric skill, and other plugins that also route skills at session start (two routers compete);
 - whether the orchestration block is already present in the user and project `CLAUDE.md`;
-- hooks Engineering Fabric adds (a pre-edit gate and a worker guard) and how to switch each off;
+- hooks: the core plugin adds none; the optional specialists pack adds a worker guard and a pre-edit gate that is off unless `FABRIC_GATE=on`;
 - the exact read-only permission rule that lets skills read their own reference files, if it is missing.
 
 Summarise the report in plain words. Do not fix anything yet.
 
 ## 2. Offer the block
 
-The block (`references/orchestration.md`, 8 lines) makes the main agent choose skills itself and use the engineering coordinator for code changes. Show it, say where it would go (`~/.claude/CLAUDE.md` for every project, or the project's `CLAUDE.md`), and ask. If the user agrees, run `node "<folder>/scripts/orchestration.mjs" add --target user|project` (dry run, shows the diff), then again with `--apply`. `remove` takes it out. The script touches only its own marked block.
+The block (`references/orchestration.md`, about 320 tokens) tells the main agent when a skill is worth loading and when to stay out of the way. An older block is replaced by it. Show it, say where it would go (`~/.claude/CLAUDE.md` for every project, or the project's `CLAUDE.md`), and ask. If the user agrees, run `node "<folder>/scripts/orchestration.mjs" add --target user|project` (dry run, shows the diff), then again with `--apply`. `remove` takes it out. The script touches only its own marked block.
 
 ## 3. Never, without a separate yes
 

@@ -9,8 +9,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const ti = argv.indexOf('--terms');
 const ai = argv.indexOf('--allow-extra'); // private allow-list for your own terms (keep it outside the public repo)
-const run = (name, args) => {
-  const r = spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8' });
+const run = (name, args, program = process.execPath) => {
+  const r = spawnSync(program, args, { cwd: root, encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
   const ok = r.status === 0;
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`);
   if (!ok) console.log((r.stdout + r.stderr).split('\n').slice(-12).join('\n'));
@@ -19,8 +19,15 @@ const run = (name, args) => {
 const results = [];
 results.push(run('lint skills', ['tools/lint-skills.mjs']));
 results.push(run('gate tests', ['tools/test-gate.mjs']));
+results.push(run('regression tests (Node)', ['--test', ...readdirSync(join(root, 'tools/tests')).filter((f) => f.endsWith('.test.mjs')).map((f) => join('tools', 'tests', f))]));
+// Python regression tests sit beside the other tests of each skill and need only the standard library.
+const python = ['python3', 'python'].find((p) => spawnSync(p, ['--version']).status === 0);
+const pythonTests = readdirSync(join(root, 'packs'), { recursive: true }).map(String).filter((f) => /(^|[\\/])tests[\\/]test_fix_\w+\.py$/.test(f));
+if (!python) { console.log('FAIL  regression tests (Python): no python on PATH'); results.push(false); }
+else if (!pythonTests.length) { console.log('FAIL  regression tests (Python): none found'); results.push(false); }
+else for (const f of pythonTests) results.push(run(`regression tests (${f.split(/[\\/]/).pop()})`, [join('packs', f)], python));
 results.push(run('no dangling skill references', ['tools/check-references.mjs']));
-results.push(run('directory edition is up to date', ['tools/build-directory.mjs', '--check']));
+console.log('NOTE  directory edition not checked: frozen at 0.1.0 while the directory appeal is open; redo directory/rewrites.json for the 0.2 core before regenerating');
 results.push(run('provenance parses', ['tools/build-provenance.mjs']));
 results.push(run('privacy scan (generic)', ['tools/scan-private.mjs', '--allow', 'tools/scan-allow.txt']));
 if (ti >= 0) {

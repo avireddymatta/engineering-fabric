@@ -123,6 +123,10 @@ def _search_csv(filepath, search_cols, output_cols, query, max_results):
     bm25.fit(documents)
     ranked = bm25.score(query)
 
+    # A query that is a row's own name gets that row first
+    named = query.strip().lower()
+    ranked.sort(key=lambda item: str(data[item[0]].get(search_cols[0], "")).lower() != named)
+
     # Get top results with score > 0
     results = []
     for idx, score in ranked[:max_results]:

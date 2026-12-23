@@ -1,7 +1,7 @@
 {
   "name": "engineering-fabric-style",
   "description": "Optional pack: terse answer-first reply style and a one-line-per-finding review format (explicit-only).",
-  "version": "0.1.0",
+  "version": "0.2.0-rc.1",
   "license": "Apache-2.0",
   "keywords": [
     "concise",

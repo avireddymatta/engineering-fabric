@@ -179,7 +179,7 @@ python scripts/search.py "<keyword>" --domain <domain> [-n <max_results>]
 | App/native interface guidelines | `web` | `"accessibilityLabel touch safe-areas" --domain web` |
 | RTL compatibility | `style`, `product` | `"dashboard" --domain style --rtl=full` |
 
-Domain is auto-detected from the query if `--domain` is omitted — but auto-detection can misroute overlapping terms (e.g. "font" matches both `typography` and `google-fonts`). If results look off-topic, pass `--domain` explicitly.
+Domain is auto-detected from the query if `--domain` is omitted — but auto-detection can misroute overlapping terms (e.g. "dashboard" matches both `style` and `product`). If results look off-topic, pass `--domain` explicitly.
 
 ### Step 4: Stack Guidelines
 

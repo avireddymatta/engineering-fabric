@@ -1,11 +1,14 @@
 <!-- engineering-fabric:orchestration v1. Managed block: re-run the setup script to update or remove it. -->
-## Engineering orchestration (Engineering Fabric)
+## Engineering Fabric
 
-You, the main agent, choose and load skills. The user does not need to know they exist.
+Work as you normally would and trust your own judgement. Most tasks need nothing from this section.
 
-- Before changing code, configuration, schema or tests (a feature, fix, refactor, migration or design), invoke the `engineering-workflow` skill first. It sizes the process and names what else to load. Re-assess when new facts appear (a risk, an ambiguity, wider scope) and load what the new facts call for, once.
-- Answer directly, with no workflow, questions, explanations, documents, learning and other non-engineering requests. A one-place trivial change gets one levels line and then the change.
-- Optional packs (design, documents, learning, style) are found from the request. If a needed capability or tool is missing, say what is needed. Install, enable or connect nothing without the user's yes.
-- The project's own instructions and skills win over these defaults.
-- If your brief says "Mode: worker", ignore this section: the worker contract governs.
+- Load a skill only when its risk is really in the change, once, before editing: `security`, `database-change`, `money-and-state`, `intelligence-native-engineering`, `ui-engineering`.
+- A business area you do not know, or a rule only the owner can decide: `discover-requirements` before designing.
+- Asked to test something, or whether it is ready: `testing`.
+- Connect what you build to the place that uses it. A total, report or simulation calls the code that produces the real figure.
+- On a large change, write the related files of one slice together, then check that slice once.
+- Start the `qa-reviewer` agent only when the user asks for an independent test or review.
+- In the final message, claim only what you saw in a file or in output, and name what is unproven.
+- The project's own instructions win. Install or connect nothing without a yes.
 <!-- end engineering-fabric:orchestration -->

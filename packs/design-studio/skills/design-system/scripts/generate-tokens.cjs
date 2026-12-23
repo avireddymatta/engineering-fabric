@@ -18,7 +18,8 @@ function parseArgs() {
   const options = {
     config: null,
     output: null,
-    format: 'css' // css | tailwind
+    format: 'css', // css | tailwind
+    force: false
   };
 
   for (let i = 0; i < args.length; i++) {
@@ -26,6 +27,8 @@ function parseArgs() {
       options.config = args[++i];
     } else if (args[i] === '--output' || args[i] === '-o') {
       options.output = args[++i];
+    } else if (args[i] === '--force') {
+      options.force = true;
     } else if (args[i] === '--format' || args[i] === '-f') {
       options.format = args[++i];
     } else if (args[i] === '--help' || args[i] === '-h') {
@@ -36,6 +39,7 @@ Options:
   -c, --config <file>   Input JSON token file (required)
   -o, --output <file>   Output file (default: stdout)
   -f, --format <type>   Output format: css | tailwind (default: css)
+  --force               Overwrite an existing output file
   -h, --help            Show this help
       `);
       process.exit(0);
@@ -216,6 +220,10 @@ function main() {
   // Write output
   if (options.output) {
     const outputPath = path.resolve(process.cwd(), options.output);
+    if (fs.existsSync(outputPath) && !options.force) {
+      console.error(`Error: refusing to overwrite ${outputPath}: pass --force to replace it.`);
+      process.exit(1);
+    }
     fs.mkdirSync(path.dirname(outputPath), { recursive: true });
     fs.writeFileSync(outputPath, output);
     console.log(`Generated: ${outputPath}`);

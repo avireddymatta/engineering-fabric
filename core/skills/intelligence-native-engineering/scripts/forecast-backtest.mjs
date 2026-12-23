@@ -9,9 +9,11 @@
 import fs from 'node:fs';
 const argv = process.argv.slice(2);
 if (!argv.length || argv.includes('--help')) { console.error('usage: node forecast-backtest.mjs <file.json> [--season N]'); process.exit(2); }
-let data; try { data = JSON.parse(fs.readFileSync(argv[0], 'utf8')); } catch (e) { console.error('cannot read input: ' + e.message); process.exit(2); }
+let data; try { data = JSON.parse(fs.readFileSync(argv[0], 'utf8').replace(/^\uFEFF/, '')); } catch (e) { console.error('cannot read input: ' + e.message); process.exit(2); }
 const si = argv.indexOf('--season'); const season = si >= 0 ? +argv[si + 1] : data.seasonLength || 0;
-const pts = data.points || []; const findings = [];
+if (!Number.isInteger(season) || season < 0) { console.error('the season length must be a whole number of 0 or more'); process.exit(2); }
+if (!data || !Array.isArray(data.points)) { console.error('no points'); process.exit(2); }
+const pts = data.points; const findings = [];
 if (!pts.length) { console.error('no points'); process.exit(2); }
 for (let i = 1; i < pts.length; i++) if (new Date(pts[i].t) <= new Date(pts[i - 1].t)) { findings.push(`points are not in strictly increasing time order at index ${i}`); break; }
 let leaks = 0; for (const p of pts) if (p.issuedAt && new Date(p.issuedAt) >= new Date(p.t)) leaks++;
@@ -31,7 +33,14 @@ const res = { candidate: score('c'), naive: score('n'), seasonalNaive: score('s'
 const fmt = (o) => o ? `n=${o.n} MAE=${o.mae.toFixed(3)} bias=${o.bias.toFixed(3)} sMAPE=${(o.smape * 100).toFixed(1)}%` : 'n/a (not enough history)';
 console.log('candidate     ' + fmt(res.candidate)); console.log('naive         ' + fmt(res.naive)); console.log('seasonal naive ' + fmt(res.seasonalNaive));
 if (!res.candidate || res.candidate.n < 10) findings.push(`fewer than 10 scored points (${res.candidate ? res.candidate.n : 0}); the result is anecdote, not evidence`);
-const base = [res.naive, res.seasonalNaive].filter(Boolean); if (res.candidate && base.length) { const best = Math.min(...base.map((b) => b.mae)); if (res.candidate.mae >= best) findings.push(`candidate MAE ${res.candidate.mae.toFixed(3)} does not beat the best simple baseline ${best.toFixed(3)}: use the baseline`); }
+// The candidate and a baseline are compared only on the points both of them predict.
+for (const [key, label] of [['n', 'naive'], ['s', 'seasonal naive']]) {
+  const shared = rows.filter((x) => x[key] !== null); if (!shared.length) continue;
+  const mae = (k) => shared.reduce((s, x) => s + Math.abs(x[k] - x.a), 0) / shared.length;
+  const c = mae('c'), b = mae(key);
+  console.log(`candidate against ${label} on ${shared.length} shared points: MAE ${c.toFixed(3)} against ${b.toFixed(3)}`);
+  if (c >= b) findings.push(`candidate MAE ${c.toFixed(3)} does not beat the ${label} baseline ${b.toFixed(3)} on the same ${shared.length} points: use the baseline`);
+}
 if (res.candidate) { const scale = rows.reduce((s, x) => s + Math.abs(x.a), 0) / rows.length || 1; if (Math.abs(res.candidate.bias) > 0.1 * scale) findings.push(`bias ${res.candidate.bias.toFixed(3)} is more than 10% of the mean actual: systematically ${res.candidate.bias > 0 ? 'high' : 'low'}`); }
 if (rows.some((x) => x.a === 0)) findings.push('some actuals are zero: do not report MAPE; sMAPE and MAE only');
 for (const f of findings) console.log('FINDING ' + f);

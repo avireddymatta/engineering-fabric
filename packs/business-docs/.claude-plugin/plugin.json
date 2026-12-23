@@ -1,7 +1,7 @@
 {
   "name": "engineering-fabric-docs",
   "description": "Optional pack: router and house style for work documents (reports, design docs, status, decisions, proposals).",
-  "version": "0.1.0",
+  "version": "0.2.0-rc.1",
   "license": "Apache-2.0",
   "keywords": [
     "documents",

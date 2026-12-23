@@ -17,7 +17,7 @@ try { args.forEach(walk); } catch (e) { console.error(String(e.message)); proces
 
 const blocks = [];
 for (const f of files) {
-  const text = fs.readFileSync(f, 'utf8').replace(/\r/g, '');
+  const text = fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '').replace(/\r/g, '');
   const parts = text.split(/^# Metric:\s*/m).slice(1);
   for (const part of parts) {
     const lines = part.split('\n'); const name = lines[0].trim(); const fields = {};

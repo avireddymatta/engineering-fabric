@@ -1,7 +1,7 @@
 {
   "name": "engineering-fabric-design",
   "description": "Optional pack: design direction, tokens, component styling, banners, slides and identity assets. Some members call paid external services and never run without an explicit command.",
-  "version": "0.1.0",
+  "version": "0.2.0-rc.1",
   "license": "Apache-2.0",
   "keywords": [
     "design",

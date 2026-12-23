@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import https from 'node:https';
+import net from 'node:net';
 import { spawnSync } from 'node:child_process';
 
 const HELP = `usage: node concurrency-probe.mjs --spec <file.json> [--count N] [--rounds R] [--key same|distinct|none]
@@ -43,12 +44,23 @@ function args(argv) {
 function readSpec(p) {
   if (!p) usage('--spec is required');
   if (/^\.env/i.test(path.basename(p)) || /(credential|secret|\.pem$|\.key$)/i.test(path.basename(p))) usage('refusing to read what looks like an env or credentials file');
-  try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { usage(`cannot read spec: ${e.message}`); }
+  let spec;
+  try { spec = JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '')); } catch (e) { usage(`cannot read spec: ${e.message}`); }
+  if (!spec || typeof spec !== 'object' || Array.isArray(spec)) usage('the spec must be a JSON object');
+  return spec;
+}
+// A probe that would test nothing is a setup error, never a pass.
+function positive(v, name) { if (!Number.isInteger(v) || v < 1) usage(`${name} must be a whole number of 1 or more, got ${v}`); return v; }
+// A request path may be a full URL: it must still point at the host that was checked.
+function target(p, base) {
+  const u = new URL(p, base);
+  if (u.host !== new URL(base).host) throw new Error(`refusing to send to "${u.host}": the path leaves the base host`);
+  return u.toString();
 }
 function checkHost(base, allow) {
   let u; try { u = new URL(base); } catch { usage(`bad base URL ${base}`); }
   const h = u.hostname.replace(/^\[|\]$/g, '');
-  if (!(h === 'localhost' || h === '::1' || /^127\./.test(h) || allow.includes(h))) usage(`refusing non-loopback host "${h}"; pass --allow-host ${h} only for a target you are granted to probe`);
+  if (!(h === 'localhost' || h === '::1' || (net.isIPv4(h) && h.startsWith('127.')) || allow.includes(h))) usage(`refusing non-loopback host "${h}"; pass --allow-host ${h} only for a target you are granted to probe`);
 }
 // node:http with no keep-alive, so no pooled socket is still open at exit (with fetch, exiting while one was
 // open crashed Node on Windows in this script's selftest).
@@ -65,7 +77,7 @@ function request(url, method, headers, body) {
 }
 const warned = new Set();
 async function send(base, headers, r, extra = {}) {
-  const method = (r.method || 'GET').toUpperCase(), url = new URL(r.path, base).toString();
+  const method = (r.method || 'GET').toUpperCase(), url = target(r.path, base);
   if (method !== 'GET' && method !== 'HEAD' && !warned.has(method + url)) { warned.add(method + url); console.error(`WARNING: sending ${method} ${url} (non-GET, may change data)`); }
   const h = { ...headers, ...(r.headers || {}), ...extra };
   if (r.body !== undefined && !Object.keys(h).some(k => k.toLowerCase() === 'content-type')) h['content-type'] = 'application/json';
@@ -92,10 +104,12 @@ if (o.base) spec.base = o.base;
 if (!spec.base || !(spec.request || Array.isArray(spec.requests))) usage('spec needs "base" and "request" or "requests"');
 if (!spec.verify && !o.cmd && !spec.expectSuccess) usage('nothing to verify: give "verify", "expectSuccess" or --cmd');
 checkHost(spec.base, o.allow);
-const headers = spec.headers || {}, rounds = o.rounds || 1;
+const headers = spec.headers || {}, rounds = positive(o.rounds ?? 1, '--rounds');
+if (spec.requests !== undefined && (!Array.isArray(spec.requests) || !spec.requests.length)) usage('"requests" must be a non-empty array');
+for (const r of [spec.reset, spec.request, spec.verify, ...(spec.requests || [])]) if (r) { try { target(r.path, spec.base); } catch (e) { usage(e.message); } }
 const keyMode = o.key || spec.idempotency?.key || 'none', keyHeader = spec.idempotency?.header || 'Idempotency-Key';
 if (!['same', 'distinct', 'none'].includes(keyMode)) usage('--key must be same, distinct or none');
-const batch = spec.requests || Array.from({ length: o.count || spec.count || 10 }, () => spec.request);
+const batch = spec.requests || Array.from({ length: positive(o.count ?? spec.count ?? 10, 'count') }, () => spec.request);
 const report = { tool: 'concurrency-probe', base: spec.base, headers: Object.fromEntries(Object.entries(headers).map(([k, v]) => [k, REDACT.test(k) ? '<redacted>' : v])), requestsPerRound: batch.length, idempotencyKey: keyMode, rounds: [], findings: [] };
 try {
   for (let r = 1; r <= rounds; r++) {

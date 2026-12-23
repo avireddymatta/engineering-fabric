@@ -9,6 +9,7 @@ NO hardcoded colors, fonts, or spacing allowed
 import argparse
 import json
 import os
+import sys
 from html import escape
 from pathlib import Path
 from datetime import datetime
@@ -33,9 +34,30 @@ def _safe_url(url, default='#'):
 # Paths
 SCRIPT_DIR = Path(__file__).parent
 DATA_DIR = SCRIPT_DIR.parent / "data"
-TOKENS_CSS = Path(__file__).resolve().parents[4] / "assets" / "design-tokens.css"
-TOKENS_JSON = Path(__file__).resolve().parents[4] / "assets" / "design-tokens.json"
-OUTPUT_DIR = Path(__file__).resolve().parents[4] / "assets" / "designs" / "slides"
+
+
+def project_root():
+    """The project the script is run in: the nearest folder, from the working
+    directory up to the repository root, that holds assets/design-tokens.css;
+    else the working directory. Never the folder the skill is installed in."""
+    start = Path.cwd().resolve()
+    for folder in (start, *start.parents):
+        if (folder / "assets" / "design-tokens.css").is_file():
+            return folder
+        if (folder / ".git").exists():
+            break
+    return start
+
+
+TOKENS_CSS = project_root() / "assets" / "design-tokens.css"
+TOKENS_JSON = project_root() / "assets" / "design-tokens.json"
+OUTPUT_DIR = project_root() / "assets" / "designs" / "slides"
+
+# Printing a path or an emoji must not fail on a cp1252 pipe or file (Windows without PYTHONUTF8).
+for _stream in (sys.stdout, sys.stderr):
+    if (getattr(_stream, "encoding", None) or "utf-8").lower().replace("-", "") != "utf8" and hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors=_stream.errors)
+
 
 # ============ BRAND-COMPLIANT SLIDE TEMPLATE ============
 # ALL values reference CSS variables from design-tokens.css
@@ -679,8 +701,13 @@ def main():
     parser.add_argument("--json", "-j", help="JSON file with slide data")
     parser.add_argument("--output", "-o", help="Output HTML file path")
     parser.add_argument("--demo", action="store_true", help="Generate demo deck")
+    parser.add_argument("--force", action="store_true", help="Overwrite an existing output file")
 
     args = parser.parse_args()
+
+    def refuse_existing(path):
+        if path.exists() and not args.force:
+            sys.exit(f"Refusing to overwrite {path}: pass --force to replace it.")
 
     if args.demo:
         # Demo deck showcasing all slide types
@@ -763,8 +790,9 @@ def main():
             }
         ]
 
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        output_path = OUTPUT_DIR / f"demo-pitch-{datetime.now().strftime('%y%m%d')}.html"
+        output_path = Path(args.output) if args.output else OUTPUT_DIR / f"demo-pitch-{datetime.now().strftime('%y%m%d')}.html"
+        refuse_existing(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
         html = generate_deck(demo_slides, "ClaudeKit Marketing - Pitch Deck", output_path)
         output_path.write_text(html, encoding='utf-8')
         print(f"Demo deck generated: {output_path}")
@@ -774,6 +802,7 @@ def main():
             data = json.load(f)
 
         output_path = Path(args.output) if args.output else OUTPUT_DIR / f"deck-{datetime.now().strftime('%y%m%d-%H%M')}.html"
+        refuse_existing(output_path)
         html = generate_deck(data.get('slides', []), data.get('title', 'Presentation'), output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(html, encoding='utf-8')

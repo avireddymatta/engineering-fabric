@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Check whether the pinned upstream sources moved, and which custom skills depend on what changed.
-// Usage: node scripts/upstream-check.mjs [--source <id>] [--no-network]
+// Usage: node tools/upstream-check.mjs [--source <id>] [--no-network]
 // Network use: read-only git (ls-remote, blobless clone into the OS temp folder, deleted afterwards).
 // Always exits 0. Writes upstream/reports/<date>.md (git-ignored) (or <date>-offline.md).
 import fs from 'node:fs';
@@ -111,7 +111,7 @@ for (const id of ids) {
       }
     } else lines.push('- no custom skill depends on a changed file.');
     if (stale.length) lines.push(`- skills with rows pinned at an older commit than the snapshot: ${stale.join(', ')}`);
-    lines.push(`- to refresh the snapshot after review: \`node scripts/upstream-accept.mjs ${id} --to ${head.slice(0, 10)}\``, '');
+    lines.push(`- to refresh the snapshot after review: \`node tools/upstream-accept.mjs ${id} --to ${head.slice(0, 10)}\``, '');
     console.log(`  ${id}: MOVED ${pin.slice(0, 7)}..${head.slice(0, 7)} (${String(cnt.stdout).trim()} commits, ${harvested.length} harvested files, ${names.length} skills affected)`);
   } catch (e) {
     failed++; moved--; lines.push(`## ${id}`, `- FAILED: ${e.message}`, ''); console.log(`  ${id}: FAILED ${e.message}`);

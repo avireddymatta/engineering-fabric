@@ -24,3 +24,5 @@ Nothing in this folder is copied verbatim. All text is restated.
 ## Claims about agent-harness behaviour
 
 None made in this skill.
+
+0.2.0: `SKILL.md` was rewritten as a short original text; the earlier text moved unchanged to `references/full-guide.md`, and the sources above apply to it.

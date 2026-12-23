@@ -4,13 +4,18 @@
     "name": "Engineering Fabric contributors"
   },
   "metadata": {
-    "description": "Adaptive, orchestrated engineering skills for AI coding agents."
+    "description": "Short, risk-based engineering skills for AI coding agents, with optional packs."
   },
   "plugins": [
     {
       "name": "engineering-fabric",
       "source": "./core",
-      "description": "Core: engineering coordinator, depth skills, intelligence-native engineering, worker, safeguards."
+      "description": "Core: seven short risk-based skills and one independent QA reviewer. No hooks."
+    },
+    {
+      "name": "engineering-fabric-specialists",
+      "source": "./packs/engineering-specialists",
+      "description": "Optional pack: longer guides for planning, debugging, review, performance, releases, research and delegation, with the worker agent."
     },
     {
       "name": "engineering-fabric-design",

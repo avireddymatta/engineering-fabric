@@ -1,5 +1,7 @@
 # Directory edition
 
+> **Frozen at 0.1.0.** This page describes the 0.1 architecture. Version 0.2 has a different core, so `directory/rewrites.json` no longer fits and the build must be redone after appeal CASE-4ABD730C. A 0.2 text-only edition should be simpler: the core has no hooks and only a few scripts. Do not push to `main` while the appeal is open.
+
 Two editions come from one source. The **full GitHub edition** (`core/`, plus the packs) is the primary distribution and is unchanged. The **directory edition** (`directory/engineering-fabric-skills/`) is generated from `core/` for the Anthropic plugin directory, which accepts hooks and executable files only from Verified organizations. Status: **built, not submitted.** Submitting needs the owner's approval.
 
 ## Why a second edition

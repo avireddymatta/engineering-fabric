@@ -328,6 +328,12 @@ function updateDesignTokens(tokens, colors) {
  * Main
  */
 function main() {
+  const unknown = process.argv.slice(2).filter(a => !['--dry-run', '--force'].includes(a));
+  if (unknown.length) {
+    const help = unknown.every(a => a === '--help' || a === '-h');
+    (help ? console.log : console.error)('usage: node sync-brand-to-tokens.cjs [--dry-run] [--force]\nWrites assets/design-tokens.json and .css from docs/brand-guidelines.md.');
+    process.exit(help ? 0 : 2);
+  }
   const dryRun = process.argv.includes('--dry-run');
   const force = process.argv.includes('--force');
   const projectRoot = process.cwd();
@@ -389,7 +395,7 @@ function main() {
   const generateScript = GENERATE_TOKENS_SCRIPT;
   if (fs.existsSync(generateScript)) {
     try {
-      execFileSync('node', [generateScript, '--config', DESIGN_TOKENS_JSON, '-o', DESIGN_TOKENS_CSS], {
+      execFileSync('node', [generateScript, '--config', DESIGN_TOKENS_JSON, '-o', DESIGN_TOKENS_CSS, '--force'], {
         cwd: process.cwd(),
         stdio: 'inherit'
       });

@@ -44,3 +44,5 @@ Several techniques in this skill (scope each lookup by the caller in the query, 
 | the check as a type at the data function | "Parse, don't validate" (Alexis King, 2019); "make illegal states unrepresentable" (Yaron Minsky) |
 | prove the probe can succeed first | a negative result from an instrument that cannot give a positive proves nothing |
 | check every site of the same shape | root-cause analysis: treat a defect as a class |
+
+0.2.0: `SKILL.md` was rewritten as a short original text; the earlier text moved unchanged to `references/full-guide.md`, and the sources above apply to it.

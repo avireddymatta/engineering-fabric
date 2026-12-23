@@ -23,3 +23,5 @@ Nothing in this folder is copied verbatim. All text is restated in new words; ex
 None. The skill names no host tool.
 
 Everything else in this folder (the gate, the uncertainty table, the stop rules, the answers-that-are-not-decisions table, the intent template and both examples) is original.
+
+0.2.0: `SKILL.md` was rewritten as a short original text; the earlier text moved unchanged to `references/full-guide.md`, and the sources above apply to it.

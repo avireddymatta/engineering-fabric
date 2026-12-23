@@ -12,6 +12,8 @@ import json
 import os
 import sys
 import base64
+import re
+from html import escape
 from pathlib import Path
 from datetime import datetime
 
@@ -129,7 +131,7 @@ def get_deliverable_info(filename):
     }
 
 
-def generate_html(brand_name, industry, images_dir, output_path=None, style=None):
+def generate_html(brand_name, industry, images_dir, output_path=None, style=None, force=False):
     """Generate HTML presentation from CIP images"""
 
     images_dir = Path(images_dir)
@@ -147,6 +149,15 @@ def generate_html(brand_name, industry, images_dir, output_path=None, style=None
     brief = get_cip_brief(brand_name, industry, style)
     style_info = brief.get("style", {})
     industry_info = brief.get("industry", {})
+
+    # The default file name must not carry path or markup characters from the brand
+    slug = re.sub(r"[^\w.-]+", "-", brand_name.lower()).strip("-.") or "brand"
+    output_path = Path(output_path) if output_path else images_dir / f"{slug}-cip-presentation.html"
+    if output_path.exists() and not force:
+        print(f"Error: refusing to overwrite {output_path}: pass --force to replace it.", file=sys.stderr)
+        return None
+    brand_name = escape(brand_name)
+    industry_label = escape(industry.title())
 
     # Build HTML
     html_parts = [f'''<!DOCTYPE html>
@@ -322,7 +333,7 @@ def generate_html(brand_name, industry, images_dir, output_path=None, style=None
         <div class="meta">
             <div class="meta-item">
                 <div class="meta-label">Industry</div>
-                <div class="meta-value">{industry_info.get("Industry", industry.title())}</div>
+                <div class="meta-value">{industry_info.get("Industry", industry_label)}</div>
             </div>
             <div class="meta-item">
                 <div class="meta-label">Style</div>
@@ -360,10 +371,10 @@ def generate_html(brand_name, industry, images_dir, output_path=None, style=None
         html_parts.append(f'''
         <div class="deliverable">
             <div class="deliverable-image">
-                <img src="{img_src}" alt="{info['title']}" loading="lazy">
+                <img src="{escape(img_src)}" alt="{escape(info['title'])}" loading="lazy">
             </div>
             <div class="deliverable-content">
-                <h3 class="deliverable-title">{info['title']}</h3>
+                <h3 class="deliverable-title">{escape(info['title'])}</h3>
                 <p class="deliverable-concept">{info['concept']}</p>
                 <p class="deliverable-purpose">{info['purpose']}</p>
                 <span class="deliverable-specs">{info['specs']}</span>
@@ -387,9 +398,6 @@ def generate_html(brand_name, industry, images_dir, output_path=None, style=None
     html_content = "".join(html_parts)
 
     # Save HTML
-    output_path = output_path or images_dir / f"{brand_name.lower().replace(' ', '-')}-cip-presentation.html"
-    output_path = Path(output_path)
-
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(html_content)
 
@@ -417,15 +425,20 @@ Examples:
     parser.add_argument("--images", required=True, help="Directory containing CIP mockup images")
     parser.add_argument("--output", "-o", help="Output HTML file path")
 
+    parser.add_argument("--force", action="store_true", help="Overwrite an existing output file")
+
     args = parser.parse_args()
 
-    generate_html(
+    written = generate_html(
         brand_name=args.brand,
         industry=args.industry,
         images_dir=args.images,
         output_path=args.output,
-        style=args.style
+        style=args.style,
+        force=args.force
     )
+    if written is None:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

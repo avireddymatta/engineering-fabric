@@ -40,8 +40,10 @@ const FLOAT = {
 };
 
 const vecFile = o.vectors || path.join(path.dirname(fileURLToPath(import.meta.url)), 'money-vectors.json');
-let vectors; try { vectors = JSON.parse(fs.readFileSync(vecFile, 'utf8')).vectors; } catch (e) { usage(`cannot read vectors: ${e.message}`); }
+let vectors; try { vectors = JSON.parse(fs.readFileSync(vecFile, 'utf8').replace(/^\uFEFF/, '')).vectors; } catch (e) { usage(`cannot read vectors: ${e.message}`); }
+if (!Array.isArray(vectors)) usage('the vectors file needs a "vectors" array');
 if (o.only) vectors = vectors.filter(v => v.op === o.only);
+if (!vectors.length) usage('no vectors to run');
 
 let impl = null;
 if (o.demoFloat) impl = FLOAT;

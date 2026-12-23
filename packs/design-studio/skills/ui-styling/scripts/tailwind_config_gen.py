@@ -13,6 +13,11 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+# Printing a path or an emoji must not fail on a cp1252 pipe or file (Windows without PYTHONUTF8).
+for _stream in (sys.stdout, sys.stderr):
+    if (getattr(_stream, "encoding", None) or "utf-8").lower().replace("-", "") != "utf8" and hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors=_stream.errors)
+
 # Valid npm package name pattern: optional @scope/, then package name with
 # optional subpath. Only allows alphanumeric, hyphens, dots, underscores,
 # and forward slashes — no quotes, parens, or semicolons.

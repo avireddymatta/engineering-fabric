@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import https from 'node:https';
+import net from 'node:net';
 
 const HELP = `usage: node refusal-compare.mjs --spec <file.json> [--timing] [--repeat N] [--timing-ms MS] [--base URL] [--json] [--allow-host HOST]...
 
@@ -44,12 +45,23 @@ function args(argv) {
 function readSpec(p) {
   if (!p) usage('--spec is required');
   if (/^\.env/i.test(path.basename(p)) || /(credential|secret|\.pem$|\.key$)/i.test(path.basename(p))) usage('refusing to read what looks like an env or credentials file');
-  try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { usage(`cannot read spec: ${e.message}`); }
+  let spec;
+  try { spec = JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '')); } catch (e) { usage(`cannot read spec: ${e.message}`); }
+  if (!spec || typeof spec !== 'object' || Array.isArray(spec)) usage('the spec must be a JSON object');
+  return spec;
+}
+// A probe that would test nothing is a setup error, never a pass.
+function positive(v, name) { if (!Number.isInteger(v) || v < 1) usage(`${name} must be a whole number of 1 or more, got ${v}`); return v; }
+// A request path may be a full URL: it must still point at the host that was checked.
+function target(p, base) {
+  const u = new URL(p, base);
+  if (u.host !== new URL(base).host) throw new Error(`refusing to send to "${u.host}": the path leaves the base host`);
+  return u.toString();
 }
 function checkHost(base, allow) {
   let u; try { u = new URL(base); } catch { usage(`bad base URL ${base}`); }
   const h = u.hostname.replace(/^\[|\]$/g, '');
-  if (!(h === 'localhost' || h === '::1' || /^127\./.test(h) || allow.includes(h))) usage(`refusing non-loopback host "${h}"; pass --allow-host ${h} only for a target you are granted to probe`);
+  if (!(h === 'localhost' || h === '::1' || (net.isIPv4(h) && h.startsWith('127.')) || allow.includes(h))) usage(`refusing non-loopback host "${h}"; pass --allow-host ${h} only for a target you are granted to probe`);
 }
 // node:http with no keep-alive, so no pooled socket is still open at exit (with fetch, exiting while one was
 // open crashed Node on Windows in this script's selftest).
@@ -66,7 +78,7 @@ function request(url, method, headers, body) {
 }
 const warned = new Set();
 async function send(base, headers, r) {
-  const method = (r.method || 'GET').toUpperCase(), url = new URL(r.path, base).toString();
+  const method = (r.method || 'GET').toUpperCase(), url = target(r.path, base);
   if (method !== 'GET' && method !== 'HEAD' && !warned.has(method + url)) { warned.add(method + url); console.error(`WARNING: sending ${method} ${url} (non-GET, may change data)`); }
   const h = { ...headers, ...(r.headers || {}) };
   if (r.body !== undefined && !Object.keys(h).some(k => k.toLowerCase() === 'content-type')) h['content-type'] = 'application/json';
@@ -113,7 +125,8 @@ const spec = readSpec(o.spec);
 if (o.base) spec.base = o.base;
 if (!spec.base || !Array.isArray(spec.pairs) || !spec.pairs.length) usage('spec needs "base" and a non-empty "pairs" array');
 checkHost(spec.base, o.allow);
-const repeat = o.repeat || (o.timing ? 30 : 1), gapMs = o.timingMs ?? 5, headers = spec.headers || {};
+const repeat = positive(o.repeat ?? (o.timing ? 30 : 1), '--repeat'), gapMs = o.timingMs ?? 5, headers = spec.headers || {};
+if (!Number.isFinite(gapMs) || gapMs < 0) usage('--timing-ms must be a number of 0 or more');
 const report = { tool: 'refusal-compare', base: spec.base, headers: Object.fromEntries(Object.entries(headers).map(([k, v]) => [k, REDACT.test(k) ? '<redacted>' : v])), pairs: [], findings: 0 };
 try {
   if (spec.control) {

@@ -48,10 +48,8 @@ load_env()
 try:
     from google import genai
     from google.genai import types
-except ImportError:
-    print("Error: google-genai package not installed.")
-    print("Install with: pip install google-genai")
-    sys.exit(1)
+except ImportError:  # only generation needs it: help and the lists work without
+    genai = types = None
 
 
 # ============ CONFIGURATION ============
@@ -486,6 +484,11 @@ def main():
         for cat, desc in ICON_CATEGORIES.items():
             print(f"  {cat}: {desc}")
         return
+
+    if genai is None:
+        print("Error: google-genai package not installed.")
+        print("Install with: pip install google-genai")
+        sys.exit(1)
 
     if not args.prompt and not args.name:
         parser.error("Either --prompt or --name is required")

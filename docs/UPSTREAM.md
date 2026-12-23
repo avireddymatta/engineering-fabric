@@ -9,6 +9,6 @@
 | accept a reviewed new commit for one source | `node tools/upstream-accept.mjs <source-id> [--to <sha>] --apply` (dry run without `--apply`; updates the pin only) |
 | rebuild the provenance table | `node tools/build-provenance.mjs` |
 
-After any change to a skill, run `node tools/build-directory.mjs`; if it names a rewrite rule that no longer matches, update `directory/rewrites.json`. `validate-release` fails on a stale directory edition.
+Once the directory edition is unfrozen (see [DIRECTORY-EDITION](DIRECTORY-EDITION.md)): after any change to a core skill, run `node tools/build-directory.mjs`; if it names a rewrite rule that no longer matches, update `directory/rewrites.json`. 
 
 Process: run the check, read the upstream diff for the files we restated or copied, update the skill and its `SOURCES.md` by hand, then accept the pin. A licence change in an upstream repository is a release blocker until reviewed. Sources marked reference-only are never copied from.

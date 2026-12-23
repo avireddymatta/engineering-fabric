@@ -43,3 +43,5 @@ Supersedes the "not executed" notes above. Method: disposable Docker containers 
 - `sqlserver-efcore.md`: rewritten from "nothing verified". 20 statements; 16 verified on Microsoft Learn (pages listed in its version line); corrected 2 (metadata-only NOT NULL add is Enterprise 2012+ with runtime-constant default; online index operations Enterprise-only in SQL Server 2022); 4 left labelled unverified (`SET LOCK_TIMEOUT` syntax, `rowversion`, `HasData` in migrations, the concurrency exception name). Nothing executed (no SQL Server or .NET used).
 - `integrity-and-concurrency.md`: 3 PostgreSQL isolation claims verified (transaction-iso.html) and 2 executed (concurrent atomic decrement, concurrent guarded transition: second updater changed 0 rows).
 - `expand-contract.md`: no product-specific claim; its rename ordering is proved by the executed rename script.
+
+0.2.0: `SKILL.md` was rewritten as a short original text; the earlier text moved unchanged to `references/full-guide.md`, and the sources above apply to it.

@@ -35,7 +35,7 @@ python ../design-system/scripts/html-token-validator.py --type slides <path/deck
 ```
 
 - `--context` adds layout, type scale, colour treatment and background for a slide's position in the arc.
-- `generate-slide.py` builds a pitch-style deck from a JSON list of slides (types: `title`, `problem`, `solution`, `metrics`, `traction`, `chart`, `testimonial`, `cta`, `closing`). **Always pass `--output`**: its default folder is computed from where the skill is installed and can land outside the project. Its built-in fonts (Space Grotesk, Inter, JetBrains Mono, from Google Fonts) are defaults to replace with the brand's. `--demo` writes a sample deck with placeholder company content; do not ship it.
+- `generate-slide.py` builds a pitch-style deck from a JSON file shaped `{"title": "...", "slides": [{"type": "title", ...}]}` (types: `title`, `problem`, `solution`, `metrics`, `traction`, `chart`, `testimonial`, `cta`, `closing`). Pass `--output`; without it the deck goes to the assets/designs/slides folder of the project. Replacing an existing file needs `--force` and the user's yes. Its built-in fonts (Space Grotesk, Inter, JetBrains Mono, from Google Fonts) are defaults to replace with the brand's. `--demo` writes a sample deck with placeholder company content; do not ship it.
 - The deck links `./assets/design-tokens.css` in the project. Create it with the `design-system` skill first, or the deck renders unstyled.
 - A slide animation stylesheet named by older docs (`./assets/css/slide-animations.css`) is not shipped; animations come from the template's own CSS.
 
@@ -48,6 +48,7 @@ python ../design-system/scripts/html-token-validator.py --type slides <path/deck
 5. Colours and fonts through CSS variables (`var(--color-primary)`), never raw values in slide markup.
 6. Contrast and type size follow the `design-studio` house rules; projected text 24 px or larger.
 7. Claims are the user's: never invent metrics, testimonials or customer names. Placeholders are marked as placeholders.
+8. Print rules reset the on-screen scaling and offsets and put one slide on each page.
 
 ## Done means
 

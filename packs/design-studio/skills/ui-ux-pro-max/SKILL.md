@@ -1,6 +1,6 @@
 ---
 name: ui-ux-pro-max
-description: Offline UI/UX design intelligence. Searches local databases (80 styles, 194 product palettes and reasoning profiles, 74 font pairings, 1,934 Google Fonts, 141 UX rules, 105 icons, 20 motion presets, 25 chart types, 23 stacks) to recommend a design system, a palette, a font pairing, a chart type or a UX rule, and can export tokens. Type /ui-ux-pro-max when you want a data-backed pick for a new page or product, or a specific UX, accessibility, chart or stack rule looked up.
+description: Offline UI/UX design intelligence. Searches local databases (80 searchable styles, 194 product palettes and reasoning profiles, 74 font pairings, 141 UX rules, 105 icons, 20 motion presets, 25 chart types, 23 stacks) to recommend a design system, a palette, a font pairing, a chart type or a UX rule, and can export tokens. Type /ui-ux-pro-max when you want a data-backed pick for a new page or product, or a specific UX, accessibility, chart or stack rule looked up.
 disable-model-invocation: true
 argument-hint: "[product or concern] [--domain x | --stack y | --design-system]"
 license: MIT

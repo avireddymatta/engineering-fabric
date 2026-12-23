@@ -238,6 +238,10 @@ function main() {
   const brandFile =
     brandFileIdx !== -1 ? args[brandFileIdx + 1] : DEFAULT_GUIDELINES_PATH;
   const brandFileValue = brandFileIdx !== -1 ? args[brandFileIdx + 1] : null;
+  if (brandFileIdx !== -1 && (!brandFile || brandFile.startsWith("--"))) {
+    console.error("--brand-file needs a path");
+    process.exit(2);
+  }
   const imagePath = args.find(
     (a) => !a.startsWith("--") && a !== brandFileValue
   );

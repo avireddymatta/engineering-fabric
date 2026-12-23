@@ -5,7 +5,7 @@
 // The directory accepts only Markdown, text, JSON, YAML and a few image types from unverified publishers, no hooks,
 // no #! files and no command that names a plugin file. This tool copies core/, drops what the directory refuses,
 // drops the files listed in directory/rewrites.json under "exclude", applies directory/rewrites.json, and then verifies its own output.
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,7 +33,7 @@ for (const f of walk(src)) {
   const r = rel(src, f);
   if (r.startsWith('hooks/') || r.split('/').includes('scripts') || excluded(r) || basename(f) === 'SOURCES.md') continue;
   mkdirSync(dirname(join(out, r)), { recursive: true });
-  cpSync(f, join(out, r));
+  copyFileSync(f, join(out, r));
 }
 
 // 3. rewrite rules
@@ -79,7 +79,11 @@ for (const f of walk(out).filter((p) => basename(p) === 'SKILL.md')) {
 
 // 4. overrides: whole-file replacements, only for a skill that cannot work without scripts (setup)
 const ov = join(root, 'directory', 'overrides');
-for (const f of walk(ov)) cpSync(f, join(out, 'skills', rel(ov, f)));
+for (const f of walk(ov)) {
+  const to = join(out, 'skills', rel(ov, f));
+  mkdirSync(dirname(to), { recursive: true });
+  copyFileSync(f, to);
+}
 
 // 5. provenance (one root file), manifest, README
 writeFileSync(join(out, 'SOURCES.md'), nl(readFileSync(join(root, 'directory', 'SOURCES.template.md'), 'utf8')));

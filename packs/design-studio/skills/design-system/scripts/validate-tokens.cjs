@@ -235,6 +235,10 @@ function main() {
     console.error(`Error: Directory not found: ${dirPath}`);
     process.exit(1);
   }
+  if (!fs.statSync(dirPath).isDirectory()) {
+    console.error(`Error: --dir must be a folder, not a file: ${dirPath}`);
+    process.exit(1);
+  }
 
   console.log(`Scanning ${dirPath} for token violations...\n`);
 
