@@ -2,10 +2,10 @@
 
 **Name:** engineering-fabric
 
-**Description:** Short, risk-based engineering skills for Claude Code: access, data changes, money and approvals, AI features and unfamiliar business rules. Quiet on ordinary work. Optional packs.
+**Description:** Engineering judgement, where it matters. Lightweight, risk-aware guidance for Claude Code: access, stored data, money and approvals, AI features and unfamiliar business rules. Stays out of everyday work.
 
-**Tagline:** One ecosystem. Many capabilities. Intelligent orchestration.
+**Tagline:** Engineering judgement, where it matters.
 
-**Suggested topics:** claude-code, agent-skills, ai-agents, engineering, orchestration
+**Topics:** claude-code, claude-code-plugin, agent-skills, ai-coding-agents, software-engineering, secure-coding, apache-2
 
 Claims must follow `docs/EVIDENCE.md`.

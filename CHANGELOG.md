@@ -2,7 +2,7 @@
 
 All notable changes. Versions follow SemVer.
 
-## 0.2.0-rc.1 (release candidate, 2026-12-23)
+## 0.2.0-rc.1 (release candidate, 2026-12-23; see docs/RELEASE-NOTES-0.2.0-rc.1.md)
 
 A smaller core, after a long comparison with the plain model.
 

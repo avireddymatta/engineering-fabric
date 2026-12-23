@@ -25,7 +25,7 @@ Open a project, run `claude`, ask for what you want. Name no skill. You do not r
 | **Optional packs** | `claude plugin install engineering-fabric-design@engineering-fabric` (also `-specialists`, `-docs`, `-learning`, `-style`). `claude plugin disable <pack>@engineering-fabric` keeps one ready but off |
 | **One skill** | copy `core/skills/<name>` into `~/.claude/skills/` or `<project>/.claude/skills/`: no hooks, no namespace. Skills refer to each other by name; a missing one is skipped with a note. Installed plugin skills are called `/engineering-fabric:<skill>` |
 | **Try without installing** | `claude --plugin-dir ./core` from a clone; nothing is written to your config |
-| **Pinned to 0.1** | `claude plugin marketplace add avireddymatta/engineering-fabric#v0.1.0` |
+| **Pinned to a version** | `claude plugin marketplace add avireddymatta/engineering-fabric#v0.2.0-rc.1` (or `#v0.1.0`), then install as in the two-step form |
 
 Verified for 0.1 from the GitHub source in throwaway configurations: marketplace add, install of all five plugins, the pinned `#v0.1.0` form, the one-step form, uninstall and marketplace removal, the setup script round trip, and `claude plugin validate` on the marketplace and every plugin.
 
