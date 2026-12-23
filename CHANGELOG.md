@@ -13,6 +13,7 @@ A smaller core, after a long comparison with the plain model.
 
 - Documentation: new `USAGE`, `CAPABILITIES` and `MIGRATION`; architecture, evidence, install and security pages rewritten for 0.2. A test keeps the capability list equal to the source.
 - New README with original graphics, drawn by `tools/build-readme-assets.mjs`; the evidence page now has all three setups side by side.
+- Skill headers are valid YAML everywhere: descriptions containing a colon are now in quotes, and the lint rejects headers a strict parser would refuse.
 - `setup` reports a `CLAUDE.md` block that is still from 0.1.
 - `setup` replaces only a well-formed marked block and keeps every other byte; ambiguous markers change nothing. It accepts `--config` and refuses unknown flags.
 - Probes refuse hosts and paths that are not the checked loopback host, and no longer pass when they tested nothing. Backtest compares on shared points. `find-polluter.sh` says when it could not test.

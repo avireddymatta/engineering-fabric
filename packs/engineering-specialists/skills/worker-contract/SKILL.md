@@ -1,6 +1,6 @@
 ---
 name: worker-contract
-description: Use when your task arrived as a brief from another agent ("Mode: worker", a named file set, a report expected back) rather than from the person you work for. Sets your scope, git, run and decision rules and the exact final report. Not for the lead session that writes briefs and gates reports (that is delegate-and-gate).
+description: "Use when your task arrived as a brief from another agent (\"Mode: worker\", a named file set, a report expected back) rather than from the person you work for. Sets your scope, git, run and decision rules and the exact final report. Not for the lead session that writes briefs and gates reports (that is delegate-and-gate)."
 ---
 
 # Worker contract, version 2

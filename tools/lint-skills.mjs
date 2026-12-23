@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { frontmatterProblems } from './frontmatter-check.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const warnOnly = process.argv.includes('--warn-only');
@@ -54,6 +55,7 @@ for (const s of skills) {
   const text = fs.readFileSync(f, 'utf8');
   const p = frontmatter(text);
   if (!p) { err(f, 'no frontmatter'); continue; }
+  for (const m of frontmatterProblems(text)) err(f, m);
   const { fm, body } = p;
   for (const k of Object.keys(fm)) if (!ALLOWED_KEYS.has(k)) err(f, `unknown frontmatter key "${k}"`);
   if (fm.name !== name) err(f, `name "${fm.name}" must equal folder "${name}"`);
@@ -86,6 +88,7 @@ const packDirs = fs.existsSync(path.join(root, 'packs')) ? fs.readdirSync(path.j
 for (const agents of [path.join(root, 'core', 'agents'), ...packDirs]) if (fs.existsSync(agents)) for (const a of fs.readdirSync(agents)) if (a.endsWith('.md')) {
   const f = path.join(agents, a), p = frontmatter(fs.readFileSync(f, 'utf8'));
   if (!p) { err(f, 'no frontmatter'); continue; }
+  for (const m of frontmatterProblems(fs.readFileSync(f, 'utf8'))) err(f, m);
   if (!p.fm.name || !p.fm.description) err(f, 'agent needs name and description');
 }
 

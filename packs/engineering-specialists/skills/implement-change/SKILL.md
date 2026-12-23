@@ -1,6 +1,6 @@
 ---
 name: implement-change
-description: Use when writing or changing code to do a stated task: a feature, a fix whose cause is known, a refactor, a configuration or schema edit. The smallest complete change, every changed line traceable to the request, existing patterns before new code, thin verifiable slices when it spans files, no speculative code. Not for finding a cause that is not yet proven (the root-cause-debugging skill).
+description: "Use when writing or changing code to do a stated task: a feature, a fix whose cause is known, a refactor, a configuration or schema edit. The smallest complete change, every changed line traceable to the request, existing patterns before new code, thin verifiable slices when it spans files, no speculative code. Not for finding a cause that is not yet proven (the root-cause-debugging skill)."
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: performance
-description: Use when something is or may be slow or heavy: a page, query, endpoint, job, bundle or render; when a change adds a query per row, a large list, a cache or a hot loop; or when a budget is set or breached. Measure first, change one thing, keep or revert by the numbers, guard against regression. Not for schema migrations (the database-change skill) or capacity and rollout planning (the release-and-operations skill).
+description: "Use when something is or may be slow or heavy: a page, query, endpoint, job, bundle or render; when a change adds a query per row, a large list, a cache or a hot loop; or when a budget is set or breached. Measure first, change one thing, keep or revert by the numbers, guard against regression. Not for schema migrations (the database-change skill) or capacity and rollout planning (the release-and-operations skill)."
 ---
 
 # Performance: measure, change one thing, keep it only if the numbers say so

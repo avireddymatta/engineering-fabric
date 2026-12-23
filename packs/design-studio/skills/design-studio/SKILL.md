@@ -1,6 +1,6 @@
 ---
 name: design-studio
-description: Use when the task is visual or brand design: a UI direction, review or polish, design tokens, component styling, a banner or social image, a slide deck, a logo or icon set. Routes to the right design skill in the pack and names the scripts that call paid services, which never run without an explicit yes. Not for engineering changes to application logic.
+description: "Use when the task is visual or brand design: a UI direction, review or polish, design tokens, component styling, a banner or social image, a slide deck, a logo or icon set. Routes to the right design skill in the pack and names the scripts that call paid services, which never run without an explicit yes. Not for engineering changes to application logic."
 argument-hint: "[what you want designed]"
 ---
 

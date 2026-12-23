@@ -1,6 +1,6 @@
 ---
 name: business-docs
-description: Use when someone asks for a work document others will read, approve or act on: engineering report, design document, status report, decision memo, proposal or spec, as Word, PDF, PowerPoint, Excel or shared Docs. Picks the format and document skill, supplies a template and a quality check. Not for code changes or casual notes.
+description: "Use when someone asks for a work document others will read, approve or act on: engineering report, design document, status report, decision memo, proposal or spec, as Word, PDF, PowerPoint, Excel or shared Docs. Picks the format and document skill, supplies a template and a quality check. Not for code changes or casual notes."
 argument-hint: "[report | design-doc | status | decision | proposal] [topic]"
 ---
 

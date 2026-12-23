@@ -1,6 +1,6 @@
 ---
 name: worker
-description: Executes one written brief from a lead agent: implement, investigate, review or test, as the brief's Purpose line says. Use for delegated work that has a brief, a file set and short checks. It cannot spawn subagents; several can run in parallel on disjoint files.
+description: "Executes one written brief from a lead agent: implement, investigate, review or test, as the brief's Purpose line says. Use for delegated work that has a brief, a file set and short checks. It cannot spawn subagents; several can run in parallel on disjoint files."
 tools: Read, Grep, Glob, Edit, Write, Bash, PowerShell, Skill
 ---
 
