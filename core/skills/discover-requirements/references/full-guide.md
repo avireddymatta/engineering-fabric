@@ -1,14 +1,12 @@
-<!-- The complete guide of version 0.1.0, kept for depth. Paths are relative to the skill folder. Some skills it names are in the optional specialists pack. -->
+<!-- The longer guide, for depth. Paths are relative to the skill folder. -->
 
 # Discover requirements: find what is wanted, write it down, stop
 
-**Gate.** Run this only at discovery level 2 (the `engineering-workflow` skill), or when the user asks for an interview, a grilling or ideas. At level 1, write `Assumed: X, because Y; reversible by Z` and proceed. At level 0, skip it.
-
-**Mode.** Lead only. A worker never questions the user: it returns NEEDS-DECISION with options and a recommendation, as the `worker-contract` skill (W3) says, and finishes everything that does not depend on the answer. When to ask at all, and how a question is worded, is the `question-policy` skill. This skill adds how to run a discovery conversation and how to end it.
+Use this for an unfamiliar or dangerous business area, or when the user asks for an interview or ideas. Otherwise write `Assumed: X, because Y; reversible by Z` and proceed.
 
 ## 1. Facts are yours, decisions are theirs
 
-Before the first question, find out what can be found: the request, the project contract card, the code, the data, earlier decisions in the card's decision home. Do not re-explore what the card or this conversation already established. For the code, use the best tool available (a code index or language server if present, else search and reading; the `code-exploration` skill covers this). Never ask the user for something the repository answers, and never reopen what they already decided.
+Before the first question, find out what can be found: the request, the project's instructions, the code, the data, earlier recorded decisions. Do not re-explore what the project or this conversation already established. For the code, use the best tool available (a code index or language server if present, else search and reading). Never ask the user for something the repository answers, and never reopen what they already decided.
 
 Write one line first, for yourself: `Reading: <what you think they want and why>. Missing: <who | why | success | constraint | a named decision>.` Fill it in from what you found; only the gaps it names become questions.
 
@@ -19,9 +17,9 @@ Write one line first, for yourself: `Reading: <what you think they want and why>
 | the intent itself: who it serves, why now, what success means | **interview** | one question per message, your guess attached; the next question depends on this answer |
 | intent is clear; several decisions are open | **rounds** | every decision whose prerequisites are settled, numbered, in one message, each with a recommended answer; then the next round |
 | the idea is loose and the user asked for options | **ideate** | a few varied directions, then converge on one (`references/ideation.md`) |
-| a behaviour or a look must be felt before it can be judged | **prototype** | a throwaway build that answers one question (the `refactor-and-design` skill, its prototypes reference) |
+| a behaviour or a look must be felt before it can be judged | **prototype** | a throwaway build that answers one question |
 
-Switch form when the uncertainty changes: an interview that settles the why usually becomes one or two rounds. If the card records a user preference against blocking, use rounds even for intent, proceed on every reversible recommendation, and wait only on the irreversible ones. Wording, examples and the round format: `references/questioning.md`.
+Switch form when the uncertainty changes: an interview that settles the why usually becomes one or two rounds. If the project records a user preference against blocking, use rounds even for intent, proceed on every reversible recommendation, and wait only on the irreversible ones. Wording, examples and the round format: `references/questioning.md`.
 
 ## 3. How each question is asked
 
@@ -65,20 +63,12 @@ Discovery is not a place to stay. Do not start a new branch of questions the cha
 
 ## 7. Where the intent goes
 
-- In the reply, always. In the card's decision or plan home only when it must outlive the session; when the card is silent, recommend a place in one line and write a file only after the user agrees.
-- Next: the `spec-and-plan` skill when coordination is 1 or more, or the intent has more than three criteria; otherwise build it (the `implement-change` skill). If the user asked only for discovery, stop after the intent and offer those next steps.
-
-## Lead vs worker
-
-| lead | worker |
-|---|---|
-| Runs the conversation, decides the form, writes and records the intent | Never asks the user; returns NEEDS-DECISION with options and a recommendation |
-| May brief a worker to find facts (a count, a current behaviour) per the `delegate-and-gate` skill | Answers fact-finding briefs; states every guess under "Assumptions" |
-| Confirms or records delegation for each irreversible decision | Finishes all work that does not depend on the open decision |
+- In the reply, always. In the project's own place for decisions only when it must outlive the session; when it has none, recommend a place in one line and write a file only after the user agrees.
+- Next: a written plan when the intent has more than three criteria or several people build it; otherwise build it. If the user asked only for discovery, stop after the intent and offer those next steps.
 
 ## Done means
 
-- [ ] No question asked for a fact the code, data, card or conversation held.
+- [ ] No question asked for a fact the code, data, project documents or conversation held.
 - [ ] Every question carried a guess or recommendation and said what it changes.
 - [ ] The written intent has outcome, user, why, constraint, 2 to 7 checkable acceptance criteria, out of scope, and decisions marked theirs or delegated.
 - [ ] Every irreversible decision was confirmed by the user; reversible ones taken by delegation are labelled as your call.

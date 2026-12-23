@@ -1,6 +1,6 @@
 # Written intent: template and example
 
-The output of discovery. Short enough to read in a minute; precise enough that someone who missed the conversation could build from it. It becomes the first part of a spec when the `spec-and-plan` skill runs next.
+The output of discovery. Short enough to read in a minute; precise enough that someone who missed the conversation could build from it. It becomes the first part of a spec when a written plan follows.
 
 ## Template
 
@@ -25,7 +25,7 @@ Decisions:
 Open (assumed until answered):
 - <assumption> - reversible: yes | no - <what changes if wrong>
 
-Next: spec-and-plan | build | stop (discovery only was asked)
+Next: plan | build | stop (discovery only was asked)
 ```
 
 Rules:

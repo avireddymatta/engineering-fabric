@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: A skill, hook or tool behaved wrongly
+about: A skill, script or tool behaved wrongly
 ---
 **What happened, and what did you expect?**
 

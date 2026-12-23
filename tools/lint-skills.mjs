@@ -1,5 +1,5 @@
 // Static lint for the skills in this repository. No dependencies. Usage: node tools/lint-skills.mjs [--warn-only] [--terms <file>]
-// Layout checked:  core/skills/<skill>/SKILL.md   packs/<pack>/skills/<skill>/SKILL.md   core/agents/*.md   packs/<pack>/agents/*.md
+// Layout checked:  core/skills/<skill>/SKILL.md   core/agents/*.md
 // --terms <file>: one private term per line (a maintainer-local file, never committed); any match in core skills is an error.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,9 +22,6 @@ function listSkills() {
   const out = [];
   const core = path.join(root, 'core', 'skills');
   if (fs.existsSync(core)) for (const d of fs.readdirSync(core, { withFileTypes: true })) if (d.isDirectory()) out.push({ dir: path.join(core, d.name), kind: 'core' });
-  const packs = path.join(root, 'packs');
-  if (fs.existsSync(packs)) for (const p of fs.readdirSync(packs, { withFileTypes: true })) if (p.isDirectory() && fs.existsSync(path.join(packs, p.name, 'skills')))
-    for (const d of fs.readdirSync(path.join(packs, p.name, 'skills'), { withFileTypes: true })) if (d.isDirectory()) out.push({ dir: path.join(packs, p.name, 'skills', d.name), kind: 'pack' });
   return out;
 }
 
@@ -64,13 +61,13 @@ for (const s of skills) {
   if (!fm.description) err(f, 'no description');
   else {
     desc += fm.description.length;
-    const max = name === 'engineering-workflow' ? 350 : explicit ? 600 : 450;
+    const max = explicit ? 600 : 450;
     if (fm.description.length > max) err(f, `description ${fm.description.length} chars > ${max}`);
     if (!explicit && !/^Use when\b/.test(fm.description)) err(f, 'auto skill description must start with "Use when"');
-    if (!explicit && !/\bNot for\b/.test(fm.description) && name !== 'engineering-workflow') warn(f, 'description has no "Not for" clause');
+    if (!explicit && !/\bNot for\b/.test(fm.description)) warn(f, 'description has no "Not for" clause');
   }
   const lines = text.split(/\r?\n/).length, words = body.split(/\s+/).filter(Boolean).length;
-  const maxLines = name === 'engineering-workflow' ? 80 : 150, maxWords = name === 'engineering-workflow' ? 800 : 1800   // the coordinator carries the routing table (signal -> skill), so it gets a little more room than a normal skill;
+  const maxLines = 150, maxWords = 1800;
   if (lines > maxLines) err(f, `SKILL.md has ${lines} lines > ${maxLines}`);
   if (words > maxWords) err(f, `SKILL.md has ${words} words > ${maxWords}`);
   if (!fs.existsSync(path.join(s.dir, 'SOURCES.md'))) err(s.dir, 'no SOURCES.md (list upstream sources with commit and license, or "original")');
@@ -84,8 +81,7 @@ for (const s of skills) {
 }
 function* walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) yield* walk(p); else yield p; } }
 
-const packDirs = fs.existsSync(path.join(root, 'packs')) ? fs.readdirSync(path.join(root, 'packs')).map((p) => path.join(root, 'packs', p, 'agents')) : [];
-for (const agents of [path.join(root, 'core', 'agents'), ...packDirs]) if (fs.existsSync(agents)) for (const a of fs.readdirSync(agents)) if (a.endsWith('.md')) {
+for (const agents of [path.join(root, 'core', 'agents')]) if (fs.existsSync(agents)) for (const a of fs.readdirSync(agents)) if (a.endsWith('.md')) {
   const f = path.join(agents, a), p = frontmatter(fs.readFileSync(f, 'utf8'));
   if (!p) { err(f, 'no frontmatter'); continue; }
   for (const m of frontmatterProblems(fs.readFileSync(f, 'utf8'))) err(f, m);

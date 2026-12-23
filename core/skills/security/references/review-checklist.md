@@ -1,6 +1,6 @@
 # Security review checklist
 
-For the `review` skill's security lens and for workers checking their own change. Walk only the sections the diff touches. Each hit is a finding with file, line, the concrete input that exploits it, and the fix.
+For a security review and for checking your own change. Walk only the sections the diff touches. Each hit is a finding with file, line, the concrete input that exploits it, and the fix.
 
 ## Access
 

@@ -2,6 +2,21 @@
 
 All notable changes. Versions follow SemVer.
 
+## 0.3.0-rc.1 (release candidate, not yet released; see docs/RELEASE-NOTES-0.3.0-rc.1.md)
+
+One plugin, five skills. What had no shown benefit is gone.
+
+- **Fixed:** the database guidance said a column can be removed by "stop writing, then drop". When the column is required and has no default, every insert fails as soon as the code stops writing it. It now says to make the column nullable, or give it a default, first. The same step is explicit when renaming. Found through the same correction in addyosmani/agent-skills; a regression test covers it.
+- **Removed:** the five optional packs, the text-only directory edition, and the skills `ui-engineering` and `testing`. All stay available in the tag `v0.2.0-rc.1`; how: docs/MIGRATION.md.
+- `qa-reviewer` now carries the testing method itself. It still starts only when you ask.
+- The test probes moved to `tools/probes`: maintenance tools, not part of the installed plugin.
+- `setup` reports any `CLAUDE.md` block that is not the current one, and older Fabric plugins that are still enabled.
+- The longer guides no longer point to skills that do not exist; the release check now fails if they do.
+- Provenance no longer records a source from which nothing was copied as "copied".
+- `docs/UPSTREAM.md` lists sources, alternatives, how to install them one at a time, and known conflicts.
+- Always-on text: about 860 tokens (0.2: about 1,030, counted the same way).
+- **If you upgrade:** run `/engineering-fabric:setup` once, because the old `CLAUDE.md` block names two skills that are gone.
+
 ## 0.2.0-rc.1 (release candidate, 2026-12-23; see docs/RELEASE-NOTES-0.2.0-rc.1.md)
 
 A smaller core, after a long comparison with the plain model.

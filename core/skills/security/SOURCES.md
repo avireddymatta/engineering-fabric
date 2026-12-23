@@ -46,3 +46,5 @@ Several techniques in this skill (scope each lookup by the caller in the query, 
 | check every site of the same shape | root-cause analysis: treat a defect as a class |
 
 0.2.0: `SKILL.md` was rewritten as a short original text; the earlier text moved unchanged to `references/full-guide.md`, and the sources above apply to it.
+
+0.3.0: the longer guides no longer point to skills that left the project. Rows above that name such a skill are history.

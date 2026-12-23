@@ -11,7 +11,7 @@ in security, data integrity, business workflows and AI features, and stays out o
 
 <p align="center">
 <a href="https://github.com/avireddymatta/engineering-fabric/actions/workflows/validate.yml"><img src="https://github.com/avireddymatta/engineering-fabric/actions/workflows/validate.yml/badge.svg?branch=main" alt="Release checks on main"></a>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0--rc.1-C2410C" alt="Version 0.2.0-rc.1, a release candidate"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0--rc.1-C2410C" alt="Version 0.3.0-rc.1, a release candidate"></a>
 <a href="docs/INSTALL.md"><img src="https://img.shields.io/badge/for-Claude_Code-16202E" alt="For Claude Code"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-566375" alt="Licence: Apache 2.0"></a>
 </p>
@@ -29,7 +29,7 @@ in security, data integrity, business workflows and AI features, and stays out o
 
 You ask for a refund endpoint. The agent writes clean code, the tests pass, and it ships.
 
-But it answers one way for an order that does not exist and another way for an order that belongs to someone else. Anyone can now find out which order numbers are real. In our tests plain Claude left that gap in 3 of 3 refund runs. With Engineering Fabric it was closed in 8 of 8.
+But it answers one way for an order that does not exist and another way for an order that belongs to someone else. Anyone can now find out which order numbers are real. In our tests plain Claude left that gap in 3 of 3 refund runs. With Engineering Fabric 0.2 it was closed in 8 of 8.
 
 That is the kind of mistake this project is about: small, easy to miss in review, expensive later. For everything else, your agent is already good, and Fabric leaves it alone.
 
@@ -39,14 +39,14 @@ It is easy to keep adding skills to a coding agent. One plugin wants a plan befo
 
 Our first version made that mistake too. Version 0.1 had 25 core skills, a coordinator that ran before every change and a hook that paused risky edits. Then we measured it against Claude with nothing installed. It was good at a few specific things, made no established difference to the rest, and cost more.
 
-So we kept what had earned its place and moved the rest out of the way.
+So we kept what had earned its place. Version 0.3 finishes that: the optional packs, the screen skill and the testing skill are gone, because we could show no gain from them and good maintained alternatives exist.
 
-| | 0.1 | 0.2 |
-|---|---|---|
-| Core skills | 25, led by a coordinator | 7 that load on their risk, plus setup |
-| Hooks in the core | 2 | none |
-| Independent review | often started by itself | only when you ask |
-| Longer guides | always listed | an optional pack |
+| | 0.1 | 0.2 | 0.3 |
+|---|---|---|---|
+| Risk skills | 25, led by a coordinator | 7 | **5** |
+| Optional packs | 4 | 5 | none |
+| Hooks | 2 | none in the core | none |
+| Independent review | often started by itself | only when you ask | only when you ask |
 
 **The principle behind it:** a capable model already plans, codes, debugs and tests. A rule belongs here only if it prevents a costly mistake we saw the model make, or protects a decision that only you can take.
 
@@ -61,7 +61,7 @@ So we kept what had earned its place and moved the rest out of the way.
 
 There is no command to learn. A short block in your `CLAUDE.md` and one line per skill tell the model which risks have a skill. The model does the rest, and most of the time the right answer is to load nothing.
 
-## The seven skills
+## The five skills
 
 | Skill | The mistake it is there to prevent |
 |---|---|
@@ -70,14 +70,12 @@ There is no command to learn. A short block in your `CLAUDE.md` and one line per
 | **`database-change`** | A new constraint meets old duplicates; nobody wrote down the way back<br><sub>**Gain** on one task</sub> |
 | **`intelligence-native-engineering`** | The assistant invents a total, or the page breaks when the AI service does<br><sub>**Clear gain** for AI features; none shown for metrics</sub> |
 | **`discover-requirements`** | A tidy system built on a business rule nobody confirmed<br><sub>**Likely gain**, few runs</sub> |
-| **`ui-engineering`** | The empty, error and double-click cases; print that cuts off<br><sub>Not tested alone</sub> |
-| **`testing`** | Testing the happy path and calling it ready. Loads when you ask for testing<br><sub>**No gain** on small apps</sub> |
 
-Two more parts run only when you call them: **`setup`** reports conflicts with what you already have and installs the short block, and the **`qa-reviewer`** agent tests finished work independently.
+Two more parts run only when you call them: **`setup`** reports conflicts with what you already have and installs the short block, and the **`qa-reviewer`** agent tests finished work independently: good, bad, breaking and boundary cases, starting from your business rules.
 
 ## The evidence
 
-We ran the same tasks with plain Claude, with version 0.1 and with version 0.2, and scored them with checks the model could not see.
+We ran the same tasks with plain Claude, with version 0.1 and with version 0.2, and scored them with checks the model could not see. **Version 0.3 was not run again.** Its five skills are the same text as in 0.2, plus one corrected rule about database migrations.
 
 <p align="center">
 <picture>
@@ -90,6 +88,8 @@ We ran the same tasks with plain Claude, with version 0.1 and with version 0.2, 
 
 ### What it costs
 
+Measured on 0.2:
+
 | Work | Plain | 0.2 |
 |---|---|---|
 | Five ordinary tasks | baseline | **+4%**, same quality |
@@ -99,16 +99,7 @@ We ran the same tasks with plain Claude, with version 0.1 and with version 0.2, 
 
 <sub>Average cost per run at list prices, used as a yardstick, not a bill. The large workflow ran on an earlier 0.2 draft, and its quality was not compared.</sub>
 
-Do not install it to save money. What did shrink since 0.1 is the text your agent carries in every session:
-
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/context-dark.svg">
-  <img src="docs/assets/context-light.svg" width="100%" alt="Bar chart of always-on text. Version 0.1 with five plugins: 4,160 tokens. Version 0.2 core: 1,120 tokens.">
-</picture>
-</p>
-
-That is 73% less **always-on text** than 0.1, not 73% fewer tokens in total.
+Do not install it to save money. It adds about **860 tokens** of text to every session (0.2: about 1,030, counted the same way). A skill's own text is added only when it loads.
 
 <details>
 <summary><b>How we tested, and how far to trust it</b></summary>
@@ -130,9 +121,9 @@ Everything, including the tests that failed: [docs/EVIDENCE.md](docs/EVIDENCE.md
 
 - **It does not make Claude a better programmer.** On ordinary tasks, new features and finding defects in small apps we measured no gain.
 - **It guarantees nothing.** Skills are instructions, and a model can miss them. Keep your tests, permissions and code review.
-- **The optional packs have no shown benefit** over plain Claude, including the design pack.
+- **It was never compared with other skill collections**, only with plain Claude. For screens, debugging, documents and planning, use those: [a short list](docs/UPSTREAM.md#good-tools-for-what-fabric-does-not-do).
 - **Independent review is not free value.** On small work it found nothing extra. On two large builds it found five real faults and one, without a comparison. Ask for it when a mistake would be expensive.
-- **It is young.** Whole applications, teams and projects that run for weeks have not been tested with 0.2.
+- **It is young.** Whole applications, teams and projects that run for weeks have not been tested.
 
 If your work rarely touches access, money, stored data or AI features, you probably do not need it.
 
@@ -158,7 +149,7 @@ Setup only reads until you say yes. It then adds one marked block to your `CLAUD
 
 To check it, run `claude plugin list`, or ask in a session: *"Which Engineering Fabric skills do you have?"*
 
-This installs 0.2.0-rc.1, a release candidate. **Coming from 0.1?** The old block names a skill that has moved, so read [the upgrade steps](docs/MIGRATION.md) first. Also there: going back, and removing it completely. Something odd? See [troubleshooting](docs/INSTALL.md#troubleshooting).
+This installs 0.3.0-rc.1, a release candidate. **Coming from an earlier version?** The old block names skills that are gone, so read [the upgrade steps](docs/MIGRATION.md) first. Also there: going back, and removing it completely. Something odd? See [troubleshooting](docs/INSTALL.md#troubleshooting).
 
 ## What you would type
 
@@ -182,37 +173,18 @@ More, including existing applications and requirement documents: [docs/USAGE.md]
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/anatomy-dark.svg">
-  <img src="docs/assets/anatomy-light.svg" width="720" alt="Layers: your project comes first; then Claude Code, the agent; then the Engineering Fabric core with a short block, seven skills, setup and an on-request review; then five optional packs; then your other plugins, MCP servers and permissions, which are not changed.">
+  <img src="docs/assets/anatomy-light.svg" width="720" alt="Layers: your project comes first; then Claude Code, the agent; then the Engineering Fabric core with a short block, five skills, setup and an on-request review; then your other plugins, MCP servers and permissions, which are not changed.">
 </picture>
 </p>
 
-The core is text, a few check scripts that run only when started, and one agent definition. No hooks, no telemetry, no network connections of its own. What is only instruction and what is really enforced: [docs/ORCHESTRATION.md](docs/ORCHESTRATION.md#what-is-instruction-and-what-is-enforced).
-
-<details>
-<summary><b>Optional packs</b></summary>
-
-<br>
-
-Each is a separate plugin. Install one when a job needs it: `claude plugin install <name>@engineering-fabric`
-
-| Pack | Contents |
-|---|---|
-| `engineering-fabric-specialists` | Longer guides for planning, debugging, review, performance, releases and delegation, a worker agent and two hooks |
-| `engineering-fabric-design` | Visual direction, tokens, styling, slides, banners |
-| `engineering-fabric-docs` | Reports, proposals, decision memos |
-| `engineering-fabric-learning` | Study plans, interview practice, explanations |
-| `engineering-fabric-style` | Short replies and a compact review format |
-
-All 44 skills, with what each one runs: [docs/CAPABILITIES.md](docs/CAPABILITIES.md).
-
-</details>
+It is text, a few check scripts that run only when started, and one agent definition. No hooks, no telemetry, no network connections of its own. What is only instruction and what is really enforced: [docs/ORCHESTRATION.md](docs/ORCHESTRATION.md#what-is-instruction-and-what-is-enforced).
 
 <details>
 <summary><b>Other coding agents</b></summary>
 
 <br>
 
-Tested with Claude Code only. The skills are plain `SKILL.md` folders in the Agent Skills format, so Codex, GitHub Copilot and others may be able to read them, but we have not tried. Setup, the agent and the hooks are specific to Claude Code.
+Tested with Claude Code only. The skills are plain `SKILL.md` folders in the Agent Skills format, so Codex, GitHub Copilot and others may be able to read them, but we have not tried. Setup and the agent are specific to Claude Code.
 
 </details>
 
@@ -221,14 +193,14 @@ Tested with Claude Code only. The skills are plain `SKILL.md` folders in the Age
 | To | Read |
 |---|---|
 | Use it day to day | [Usage](docs/USAGE.md) · [All capabilities](docs/CAPABILITIES.md) |
-| Install, upgrade, go back | [Install](docs/INSTALL.md) · [From 0.1 to 0.2](docs/MIGRATION.md) · [Changelog](CHANGELOG.md) |
+| Install, upgrade, go back | [Install](docs/INSTALL.md) · [Upgrade and go back](docs/MIGRATION.md) · [Changelog](CHANGELOG.md) |
 | Check our claims | [Evidence](docs/EVIDENCE.md) · [Security](SECURITY.md) |
-| Understand or change it | [Architecture](docs/ARCHITECTURE.md) · [How skills are chosen](docs/ORCHESTRATION.md) · [Extending](docs/EXTENDING.md) · [Contributing](CONTRIBUTING.md) |
+| Understand or change it | [Architecture](docs/ARCHITECTURE.md) · [How skills are chosen](docs/ORCHESTRATION.md) · [Sources and alternatives](docs/UPSTREAM.md) · [Extending](docs/EXTENDING.md) · [Contributing](CONTRIBUTING.md) |
 
 **Want to help?** The most useful contribution is a real case: a costly mistake Fabric missed, or a moment it got in the way. [Open an issue](https://github.com/avireddymatta/engineering-fabric/issues) with what you asked, what happened and which skill loaded. To propose a rule, bring the failure it would have prevented.
 
 ## Acknowledgements
 
-Engineering Fabric builds on ideas, and in places on code, from [Superpowers](https://github.com/obra/superpowers), [Agent Skills by Addy Osmani](https://github.com/addyosmani/agent-skills), [Matt Pocock's skills](https://github.com/mattpocock/skills), [Everything Claude Code](https://github.com/affaan-m/ECC), [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [Impeccable](https://github.com/pbakaus/impeccable), [Caveman](https://github.com/JuliusBrussee/caveman) and others. Every source is pinned to a commit with its licence: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Engineering Fabric builds on ideas, and in two SQL examples on code, from [Agent Skills by Addy Osmani](https://github.com/addyosmani/agent-skills), [Everything Claude Code](https://github.com/affaan-m/ECC), [Matt Pocock's skills](https://github.com/mattpocock/skills), [Superpowers](https://github.com/obra/superpowers) and others. Every source is pinned to a commit with its licence: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Original material is under [Apache-2.0](LICENSE). Third-party material keeps its own licence. This is an independent project, not affiliated with Anthropic.

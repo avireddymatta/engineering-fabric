@@ -1,14 +1,60 @@
-# Keeping up with upstream sources
+# Sources, alternatives and updates
 
-`upstream/sources.json` pins every source repository by commit, with the licence files and their first lines.
+Fabric is small on purpose. This page says where its ideas come from, which outside tools do the jobs it does not do, and how to look for improvements. Nothing here is installed for you.
+
+## Where the five skills come from
+
+| source | licence | used in |
+|---|---|---|
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | ideas in `security`, `database-change`, `discover-requirements` |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | MIT | two SQL files copied in `database-change`; ideas there and in `security` |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | ideas in `discover-requirements` and the reviewer |
+| [obra/superpowers](https://github.com/obra/superpowers) | MIT | ideas in `discover-requirements` and the reviewer |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | one idea in `security` |
+| [link7373/agentic-bi-team](https://github.com/link7373/agentic-bi-team), [onewave-ai/claude-skills](https://github.com/onewave-ai/claude-skills) | MIT | ideas in `intelligence-native-engineering` |
+| [dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills), [mmccalla/coding-agent-skill-library](https://github.com/mmccalla/coding-agent-skill-library) | Apache-2.0 | ideas in `intelligence-native-engineering`, `security` |
+| [borghei/Claude-Skills](https://github.com/borghei/Claude-Skills) | MIT with Commons Clause | ideas only; nothing may be copied |
+
+Exact commits: `upstream/sources.json`. What was taken and changed, row by row: each skill's `SOURCES.md`. Licence texts: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+
+## Good tools for what Fabric does not do
+
+Read on 24 December 2026, in part, not compared with Fabric by a test. The install lines are from each project's own page; **we did not run them**. Read a skill before you install it, take one at a time, and prefer project level.
+
+| need | tool | install one skill | know before |
+|---|---|---|---|
+| code review, simplifying, security review, planning | built into Claude Code: `/code-review`, `/simplify`, `/security-review`, plan mode | nothing to install | |
+| a defect that survived an honest attempt | `diagnosing-bugs` from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) | `npx skills@latest add mattpocock/skills`, choose it | overlaps other debugging skills; keep one |
+| a new public API | `api-and-interface-design` from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT) | `npx skills add addyosmani/agent-skills --skill api-and-interface-design` | |
+| breaking a screen with long names, no data or many rows | `break-ui` from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) | `npx skills@latest add emilkowalski/skills`, choose it | reports before it fixes |
+| a new visual identity | `frontend-design` from [anthropics/skills](https://github.com/anthropics/skills) (licence in its folder) | as a Claude Code plugin | aims for a distinctive look; wrong where a design system exists |
+| a design critique | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) | `npx impeccable install` | downloads an engine and offers a hook; decline the hook |
+| Word, PowerPoint, PDF, Excel | Anthropic's document skills | in Claude's own skill settings | |
+| building a Claude feature | [claude-cookbooks](https://github.com/anthropics/claude-cookbooks) (MIT) | nothing; examples to read | |
+
+## Known overlaps and conflicts
+
+| if you use | then |
+|---|---|
+| **Superpowers** | use it *instead of* Fabric. It is a complete method, and at session start it tells the model to look for skills first; Fabric says the opposite |
+| **the whole Addy Osmani plugin** | 26 descriptions (about 2,700 tokens, estimated) are always listed, and its security skill overlaps ours. Choose single skills |
+| **two skills for one job** | keep one. Your project's own skill wins |
+| **UI UX Pro Max** | a catalogue of styles. Avoid it where a design system exists |
+
+## When to adopt something from outside
+
+When it is clearly better for a job you have, its licence allows it, you have read what it runs, and it does not fight what you already use. **No failure has to happen first**, and effort already spent on ours is not a reason to keep ours. If it replaces one of our skills, remove ours in the same change.
+
+## Checking for improvements, when you want to
+
+There is no schedule and nothing runs by itself.
 
 | task | command |
 |---|---|
-| see which sources have moved (needs network, read-only git) | `node tools/upstream-check.mjs` |
-| the same without network, from the pins only | `node tools/upstream-check.mjs --no-network` |
-| accept a reviewed new commit for one source | `node tools/upstream-accept.mjs <source-id> [--to <sha>] --apply` (dry run without `--apply`; updates the pin only) |
-| rebuild the provenance table | `node tools/build-provenance.mjs` |
+| which sources have moved, and which skills use the changed files (read-only) | `node tools/upstream-check.mjs` (add `--source <id>` for one) |
+| what an alternative changed | read its release notes or commits on GitHub |
+| accept a reviewed commit for one source | `node tools/upstream-accept.mjs <source-id> --apply` (dry run without `--apply`; changes the pin only) |
 
-Once the directory edition is unfrozen (see [DIRECTORY-EDITION](DIRECTORY-EDITION.md)): after any change to a core skill, run `node tools/build-directory.mjs`; if it names a rewrite rule that no longer matches, update `directory/rewrites.json`. 
+Or ask Claude: *"Check the sources in docs/UPSTREAM.md for changes that matter to our five skills. Report only."* Read the difference, restate what is useful in our own words, note it in `SOURCES.md`, then move the pin. A changed licence stops the update until it is reviewed. Never merge upstream text automatically.
 
-Process: run the check, read the upstream diff for the files we restated or copied, update the skill and its `SOURCES.md` by hand, then accept the pin. A licence change in an upstream repository is a release blocker until reviewed. Sources marked reference-only are never copied from.
+Example: the 0.3 correction to the column removal rule was found this way.

@@ -11,9 +11,9 @@ Produce only what changes a decision. A small module gets a half page; a new app
 | Technology decisions | choice, nearest alternative, why, what would change it | only for non-obvious choices |
 | Data readiness | have, missing, quality limits, history to start keeping | short table |
 | Architecture notes | operations, events, read models, boundaries, non-AI path (`architecture.md`) | diagram or list |
-| Governance and verification | permissions, policies, acceptance criteria, failure scenarios (`testing`) | checklist |
+| Governance and verification | permissions, policies, acceptance criteria, failure scenarios (`proving-ai-and-metrics.md`) | checklist |
 | Agent authority contracts | `templates/agent-authority.md` | one per autonomous capability |
 
-Where to put them: the project's own home for specs and decisions (`spec-and-plan`, `docs-and-decisions`); never invent a new documentation tree. In a plan, intelligence work appears as ordinary tasks with acceptance checks, not as a parallel track.
+Where to put them: the project's own home for specs and decisions; never invent a new documentation tree. In a plan, intelligence work appears as ordinary tasks with acceptance checks, not as a parallel track.
 
 For a conventional feature the whole output may be one line: "Contextual lens: no metric, history, event, AI or agent impact." For a feature that adds a number to a screen: one metric contract and the reconciliation test.

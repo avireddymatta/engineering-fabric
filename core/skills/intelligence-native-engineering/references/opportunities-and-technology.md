@@ -39,4 +39,4 @@ Output four buckets: **now**, **ready the architecture now** (keep the history, 
 
 ## Decision record
 
-For each chosen or rejected opportunity: the question, the option picked and the nearest alternative, the evidence for the choice, what would change the decision. Use `docs-and-decisions` for significant ones. Verify current product or model claims with `research-and-sources`; do not rely on memory for versions, prices or availability.
+For each chosen or rejected opportunity: the question, the option picked and the nearest alternative, the evidence for the choice, what would change the decision. Record significant ones where the project keeps its decisions. Verify current product or model claims against the official source; do not rely on memory for versions, prices or availability.

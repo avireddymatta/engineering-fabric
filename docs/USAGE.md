@@ -17,14 +17,14 @@
 | situation | what to write | what should happen |
 |---|---|---|
 | **New application, rough idea** | "We need an app for tool hire between branches. Ask first." | One short round of questions with recommendations, then the smallest whole path |
-| **Application from a BRD** | "Build phase 1 of docs/BRD.md. List contradictions and missing decisions first." | Conflicts and owner's decisions listed before code; work in slices. For a written plan, enable specialists |
+| **Application from a BRD** | "Build phase 1 of docs/BRD.md. List contradictions and missing decisions first." | Conflicts and owner's decisions listed before code; work in slices. For a written plan, use plan mode |
 | **Change in a mature application** | "Add a cost centre to purchase orders." | The repository's own rules lead; `database-change` for the column; every reader of it updated |
 | **Approvals and permissions** | "Orders above 5,000 need a second approver." | `security` and `money-and-state`. Say it yourself: "nobody may approve their own request" |
 | **Database change** | "Make supplier tax numbers unique." | Existing duplicates, locks and the way back are written down; not run on a shared database without a yes |
 | **AI or analytics** | "Add an assistant that answers questions about stock." | Figures come from code, the model only proposes, a time limit and a plain error message |
 | **Independent test** | "The permit module is finished. Have it independently tested against docs/permits.md." | `qa-reviewer` runs its own cases and returns defects with steps |
-| **Difficult defect** | "Totals are sometimes wrong after a cancel. Find the cause before changing anything." | Works without Fabric; `/engineering-fabric-specialists:root-cause-debugging` gives a method if it gets stuck |
-| **Design or documents** | "Make a one-page status report for the client." | Enable the pack for the job, then turn it off again |
+| **Difficult defect** | "Totals are sometimes wrong after a cancel. Find the cause before changing anything." | Works without Fabric. If it gets stuck, see [other tools](UPSTREAM.md#good-tools-for-what-fabric-does-not-do) |
+| **Screens or documents** | "Build the dispatch screen in our design system." | Works without Fabric: your design system and the project's rules lead |
 
 ## With a repository that has its own rules
 
@@ -61,8 +61,9 @@ One file per project, `FABRIC-LOG.md`. A line only when something happened; ask 
 
 **When to act**
 
-- Ordinary entries: when the same one appears **three times**.
-- **At once, after one confirmed case:** security, data loss, wrong money, or something that stops operations.
+- **At once, after one confirmed case:** security, data loss, wrong money, or anything else with serious consequences.
+- Routine wording and upkeep: when the same entry appears **three times**. This only orders maintenance work.
+- A clearly better outside skill or tool: adopt it when you see it. Nothing has to fail first.
 - Then: real failure, root cause, smallest correction, one targeted test that failed before, watch it in real use.
 - First question for ESCAPED: was the skill loaded? If not, the description or the place of the rule is wrong. If it was, make the rule shorter and more concrete.
 - For each line added, try to remove one.

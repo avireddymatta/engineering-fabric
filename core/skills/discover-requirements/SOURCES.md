@@ -25,3 +25,5 @@ None. The skill names no host tool.
 Everything else in this folder (the gate, the uncertainty table, the stop rules, the answers-that-are-not-decisions table, the intent template and both examples) is original.
 
 0.2.0: `SKILL.md` was rewritten as a short original text; the earlier text moved unchanged to `references/full-guide.md`, and the sources above apply to it.
+
+0.3.0: the longer guides no longer point to skills that left the project. Rows above that name such a skill are history.

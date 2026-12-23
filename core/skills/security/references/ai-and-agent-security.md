@@ -13,4 +13,4 @@ Restated from established guidance (sources in `intelligence-native-engineering/
 9. **Audit.** Record who or what acted, with which inputs, policy and result, without storing secrets.
 10. **Supply chain.** Pin models, prompts and tool servers; review third-party tool servers like any dependency (`supply-chain.md`).
 
-Review method: list every input that reaches the model, every tool it can call, and every place its output goes; for each pair of (untrusted input, powerful tool) write the test that shows the harm is blocked (`testing`, `intelligence-and-ai.md`). A scanner finding nothing does not show a system resists injection.
+Review method: list every input that reaches the model, every tool it can call, and every place its output goes; for each pair of (untrusted input, powerful tool) write the test that shows the harm is blocked (the `intelligence-native-engineering` skill, `references/proving-ai-and-metrics.md`). A scanner finding nothing does not show a system resists injection.

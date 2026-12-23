@@ -24,4 +24,4 @@ What happened or is predicted. Why it matters. The evidence (inputs, period, sou
 - Numbers match everywhere (one metric contract). Charts support a decision; no decoration, no unlabeled axes, no truncated baselines on bars.
 - Do not insert a chat box where a button or a filter is faster. Natural language is for questions that structured controls cannot express.
 
-States and accessibility follow `ui-engineering`; loading, empty, no-permission, error and stale states of every insight are designed, not defaulted.
+States and accessibility follow the application's own design system; loading, empty, no-permission, error and stale states of every insight are designed, not defaulted.

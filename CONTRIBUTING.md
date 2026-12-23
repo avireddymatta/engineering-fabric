@@ -4,7 +4,7 @@ Thank you for helping. Engineering Fabric is small on purpose: a skill earns its
 
 ## Before you open a pull request
 
-1. `node tools/validate-release.mjs` passes (lint, regression tests, gate tests, provenance, privacy scan). A new, moved or removed skill also changes `docs/CAPABILITIES.md`; a test checks it.
+1. `node tools/validate-release.mjs` passes (lint, regression tests, references, provenance, privacy scan). A new, moved or removed skill also changes `docs/CAPABILITIES.md`; a test checks it.
 2. `claude plugin validate .` passes.
 3. A new or changed skill has a `SOURCES.md`: what it is based on, at which commit, under which licence, and what you changed. "original" is a valid answer.
 4. No private names, paths, credentials, customer data or real incident details. Use neutral examples.

@@ -1,24 +1,45 @@
-# From 0.1 to 0.2, and back
+# Upgrade, go back, recover a removed part
 
-**Why it needs care:** the 0.1 block in your `CLAUDE.md` tells the model to start with `engineering-workflow`. That skill is no longer in the core. Change the plugin and the block together.
+**Why it needs care:** the block in your `CLAUDE.md` names skills. The 0.1 block names `engineering-workflow`; the 0.2 block names `ui-engineering` and `testing`. None of them exists in 0.3. Change the plugin and the block together.
 
-## Upgrade
+## Upgrade from 0.1 or 0.2
 
 1. Back up `~/.claude/settings.json`, `~/.claude/CLAUDE.md`, `~/.claude/plugins/installed_plugins.json` and `~/.claude/plugins/known_marketplaces.json`.
-2. Uninstall the 0.1 plugins (`claude plugin uninstall <name>@engineering-fabric` for each one in `claude plugin list`), then `claude plugin marketplace remove engineering-fabric`.
-3. `claude plugin marketplace add <source>` (the repository, a tag, or a local release folder), then `claude plugin install engineering-fabric@engineering-fabric`. Install a pack only if you want it; `claude plugin disable <pack>@engineering-fabric` keeps one ready but off.
+2. Uninstall every Fabric plugin in `claude plugin list`, packs included: `claude plugin uninstall <name>@engineering-fabric`. Then `claude plugin marketplace remove engineering-fabric`.
+3. `claude plugin marketplace add <source>` (the repository, a tag, or a local release folder), then `claude plugin install engineering-fabric@engineering-fabric`.
 4. In a new session run `/engineering-fabric:setup` and accept the new block. It replaces the old one and keeps every other line.
 5. Start a new session. Check with [USAGE.md](USAGE.md#did-it-load).
 
-Project `CLAUDE.md` files may hold the old block too: run setup there with `project`.
-
-## If you used a part that moved
-
-`review`, `root-cause-debugging`, `spec-and-plan`, `performance` and the others now need the specialists pack and are called `/engineering-fabric-specialists:<skill>`. Full list: [CAPABILITIES.md](CAPABILITIES.md#what-happened-to-the-version-01-parts).
+Project `CLAUDE.md` files may hold an old block too: run setup there with `project`.
 
 ## Go back
 
-Uninstall as in step 2, add the marketplace pinned with `#v0.1.0`, install the plugins you had, and put the old block back from your backup (setup keeps `CLAUDE.md.fabric-backup` next to the file).
+Uninstall as in step 2, add the marketplace with the tag you had, install, and restore the old block from your backup, or run that version's setup:
+
+```
+claude plugin marketplace add avireddymatta/engineering-fabric#v0.2.0-rc.1
+claude plugin install engineering-fabric@engineering-fabric
+```
+
+Setup keeps `CLAUDE.md.fabric-backup` next to the file.
+
+## What was removed in 0.3, and how to get it back
+
+Everything is unchanged in the tag `v0.2.0-rc.1`.
+
+| removed | why | instead |
+|---|---|---|
+| `engineering-fabric-specialists`, `-design`, `-docs`, `-learning`, `-style` | no gain shown over plain Claude | Claude itself, or [other tools](UPSTREAM.md#good-tools-for-what-fabric-does-not-do) |
+| `ui-engineering` | never shown to help on its own; a project's design system is the better guide | your project's design system |
+| `testing` | found no more defects than plain Claude (77 of 78 each) | ask for an independent test: the method is now in `qa-reviewer` |
+| the directory edition (`directory/`) | frozen at 0.1; the submission was withdrawn | none |
+| the test probes in `testing/scripts` | moved, not removed | `tools/probes` in this repository |
+
+**To use a pack again:** install 0.2 as above; its packs come from the same tag. Do not mix a 0.2 pack with 0.3.
+
+**To copy one skill:** `git clone --branch v0.2.0-rc.1 https://github.com/avireddymatta/engineering-fabric`, then copy the skill's folder, with its `SOURCES.md` and any licence file, into your project's `.claude/skills/`.
+
+**To bring a part back into this repository:** `git checkout v0.2.0-rc.1 -- packs/<name>`.
 
 ## Remove completely
 

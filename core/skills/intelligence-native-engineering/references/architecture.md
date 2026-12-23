@@ -6,7 +6,7 @@ Build business capabilities once, as validated operations, and let every caller 
 
 - **One operation, one set of checks.** Authorization, tenant scope, validation, state transitions, transactions, idempotency and audit live in the operation, not in the UI and not in the AI layer. An agent calls the same operation a user's request would.
 - **Separate proposing from executing.** Analysis, prediction and recommendation produce a *proposal* (data). A deterministic operation executes, under the identity and authority of a named principal. A proposal never becomes a transaction by being produced.
-- **Explicit contracts.** Typed inputs and outputs, documented errors, stable ids, versioned. They serve integrators and tool interfaces alike (`api-and-integration`).
+- **Explicit contracts.** Typed inputs and outputs, documented errors, stable ids, versioned. They serve integrators and tool interfaces alike.
 - **Events.** Meaningful business events with actor, time, entity, prior and new state; reliable delivery; replayable. Monitoring, process analysis and agents run on them.
 - **Policies as data.** Thresholds, approval limits, autonomy levels and per-client variants are configuration with defaults, validated and audited, not constants and not prompts.
 - **Read side.** Analytics reads from views or read models that carry the same scoping rules as writes.

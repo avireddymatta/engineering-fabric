@@ -4,6 +4,23 @@ What we tested, what came out, and what it does not show. Tests ran from 21 to 2
 
 **In short:** Engineering Fabric closed a few specific, costly gaps that plain Claude left open. It did not make Claude better at ordinary development. Samples are small, and the author of Fabric ran the tests.
 
+## What this says about 0.3
+
+**0.3 was not run through these tests again.** It has five of the seven skills. Four have the same `SKILL.md` text as in 0.2; `database-change` has one more rule. So the gains below should carry over, but that is a reasoned expectation, not a measurement. The reviewer now holds the testing method that was a separate skill; its new text has not been tried on a real build.
+
+What was checked on 0.3, without a model: [release notes](RELEASE-NOTES-0.3.0-rc.1.md#what-was-checked).
+
+**Always-on text**, measured on 24 December 2026 from the input size Claude Code reported for a one-word request (Sonnet 5.6, one run per row, the plain run repeated: 2 tokens apart):
+
+| | plugin | block | together |
+|---|---|---|---|
+| 0.2 | 671 | 356 | 1,027 |
+| 0.3 | 530 | 325 | 855 |
+
+The block was counted by its text. The figure of 1,120 for 0.2 further down was taken in another way, so compare only within a table.
+
+**No outside project was ever part of a comparison.** All runs compare Fabric with plain Claude. Nothing here says Fabric is better or worse than another skill collection.
+
 ## How it was tested
 
 | | |

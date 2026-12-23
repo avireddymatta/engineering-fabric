@@ -44,18 +44,22 @@ const competing = others.filter((k) => /superpowers/i.test(k));
 if (competing.length) say(`  ${competing.join(', ')} injects its own "invoke skills first" text at session start. Two routers can double the process. Choose one; Engineering Fabric does not disable it for you.`);
 const userHooks = Object.keys(settings.hooks || {});
 say(`user-level hook events in settings.json: ${userHooks.length ? userHooks.join(', ') : 'none'}`);
-say('The Engineering Fabric core plugin adds no hooks. The optional specialists pack adds two PreToolUse hooks (only while it is enabled):\n  - engineering-gate: OFF unless FABRIC_GATE=on. When on, it pauses the FIRST risky edit of a session once (access, money, approval, schema, AI or KPI code) until the matching skill is loaded.\n  - worker-guard: stops a subagent from starting another Claude process. A tripwire, not a sandbox. Off: set FABRIC_WORKER_GUARD=off.');
+say('Engineering Fabric adds no hooks.');
+const installed = readJson(path.join(cfg, 'plugins', 'installed_plugins.json'));
+const retired = [...new Set([...enabled, ...Object.keys((installed && installed.plugins) || {})])].filter((k) => /^engineering-fabric-/.test(k)).sort();
+if (retired.length) say(`older Engineering Fabric plugins still installed or enabled: ${retired.join(', ')}\n  They were removed in 0.3 and get no updates. Uninstall them yourself, or stay on 0.2.0-rc.1 if you use them.`);
 
 // 3. CLAUDE.md
 const has = (f) => fs.existsSync(f) && BLOCK.test(fs.readFileSync(f, 'utf8'));
-// A 0.1 block sends the model to engineering-workflow, which the core no longer has.
-const blockState = (f) => !has(f) ? 'absent' : /<!-- engineering-fabric:orchestration[^]*?engineering-workflow[^]*?<!-- end engineering-fabric:orchestration -->/.test(fs.readFileSync(f, 'utf8')) ? 'present but OUTDATED (version 0.1; it names a skill the core no longer has). Replace it: orchestration.mjs add --target user|project' : 'present';
+// Current means: the same text the installer would write. An older block names skills that no longer exist.
+const flat = (s) => (s.match(/<!-- engineering-fabric:orchestration[^]*?<!-- end engineering-fabric:orchestration -->/) || [''])[0].replace(/\r\n/g, '\n').trim();
+const current = flat(fs.readFileSync(path.join(here, '..', 'references', 'orchestration.md'), 'utf8'));
+const blockState = (f) => !has(f) ? 'absent' : flat(fs.readFileSync(f, 'utf8')) === current ? 'present' : 'present but OUTDATED (from another version, or edited by hand; it may name skills that no longer exist). Replace it: orchestration.mjs add --target user|project';
 say(`\norchestration block in user CLAUDE.md: ${blockState(path.join(cfg, 'CLAUDE.md'))}`);
 if (project) say(`orchestration block in project CLAUDE.md: ${blockState(path.join(project, 'CLAUDE.md'))} (project CLAUDE.md exists: ${fs.existsSync(path.join(project, 'CLAUDE.md'))})`);
 if (project && fs.existsSync(path.join(project, '.claude', 'settings.json'))) say('project has its own .claude/settings.json: its permissions and hooks are untouched and combine with user-level ones.');
 
 // 4. reference-read rule
-const installed = readJson(path.join(cfg, 'plugins', 'installed_plugins.json'));
 const mine = installed && Object.entries(installed.plugins || {}).filter(([k]) => /^engineering-fabric@/.test(k)).map(([, v]) => v[0] && v[0].installPath).filter(Boolean);
 const rules = (settings.permissions && settings.permissions.allow) || [];
 say('\nreference files: skills read their own references/ folder, which lies outside the project, so Claude Code may ask or refuse.');

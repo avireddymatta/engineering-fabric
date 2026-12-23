@@ -1,7 +1,7 @@
 {
   "name": "engineering-fabric",
-  "description": "Seven short engineering skills that load only on their risk (access, data changes, money and state, metrics and AI, screens, unfamiliar business areas, testing) and one independent QA reviewer. No hooks.",
-  "version": "0.2.0-rc.1",
+  "description": "Five short engineering skills that load only on their risk (access, data changes, money and state, metrics and AI, unfamiliar business areas) and one independent QA reviewer that starts only when asked. No hooks.",
+  "version": "0.3.0-rc.1",
   "license": "Apache-2.0",
   "keywords": [
     "agent-skills",

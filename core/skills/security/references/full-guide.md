@@ -1,11 +1,12 @@
-<!-- The complete guide of version 0.1.0, kept for depth. Paths are relative to the skill folder. Some skills it names are in the optional specialists pack. -->
+<!-- The longer guide, for depth. Paths are relative to the skill folder. -->
 
 # Security: find the boundary, prove the refusal, run the probe
 
-Axis gate: skip when the change touches no trust boundary: no input from outside, no access decision, no secret, no dependency, no file or URL from a user, no log of personal data. Anything on the high-risk list below is assurance 2.
-Mode: worker if this arrived as a brief. Then you never run a scanner or tool that installs or downloads anything, never send code or configuration to an outside service, and never probe a shared or production system; those are lead decisions with a user grant. Findings outside your files go under Noticed.
+Skip when the change touches no trust boundary: no input from outside, no access decision, no secret, no dependency, no file or URL from a user, no log of personal data.
 
-**High-risk paths** (assurance 2, a second reader, refusal tests): authentication and sessions; access checks and tenant scoping; anything that moves money or approves; file upload and download; server-side fetch of a URL; deletion or overwrite of a path built from data; secrets handling; CI, deploy and agent configuration; code that runs queries, shell commands or templates built from input.
+Never, without a yes from the user: run a scanner or tool that installs or downloads anything, send code or configuration to an outside service, or probe a shared or production system.
+
+**High-risk paths** (a second reader, refusal tests): authentication and sessions; access checks and tenant scoping; anything that moves money or approves; file upload and download; server-side fetch of a URL; deletion or overwrite of a path built from data; secrets handling; CI, deploy and agent configuration; code that runs queries, shell commands or templates built from input.
 
 ## 1. Model the threat at each boundary
 
@@ -15,7 +16,7 @@ List where data crosses trust: browser to API, API to database, service to servi
 
 - Authentication answers who; authorisation answers may this caller do this action on this object. Most real breaches here are the second.
 - **Scope every lookup by the caller's tenant or owner in the query itself**, not by a check after loading. A record loaded by id and checked afterwards is one forgotten check away from a leak.
-- **Make the check a type.** The access-checked identifier is a distinct type only the check can produce, and the data port demands it, so a missed check fails to compile. Brand the port parameter, not the handler input. Pattern: the `implement-change` skill's type-over-rule reference.
+- **Make the check a type.** The access-checked identifier is a distinct type only the check can produce, and the data port demands it, so a missed check fails to compile. Brand the port parameter, not the handler input.
 - Identifiers from the token, the path, the body and the query string are different trust levels. Never take a tenant or user id from the body when the token carries it.
 - Tokens: verify signature, algorithm (allowlisted), expiry, issuer and audience. A decoded-but-unverified token is a string the attacker wrote.
 - Every new route is denied by default until its rule is written.
@@ -41,7 +42,7 @@ Uploads: size limits, content sniffed rather than trusted from the name, stored 
 
 ## 6. Secrets, logs and personal data
 
-- No secret in code, history, logs, error bodies, URLs, client bundles or test fixtures. Before every commit the lead makes, scan the staged diff for credentials.
+- No secret in code, history, logs, error bodies, URLs, client bundles or test fixtures. Before every commit, scan the staged diff for credentials.
 - A secret that reached history or a log is **rotated first**; history clean-up comes second and never replaces rotation.
 - Logs carry identifiers, never secrets, tokens, passwords or full personal records. Classify personal data, keep it only as long as it is needed, and make deletion real.
 - Never read or print environment files to find a value; ask for the variable name.
@@ -53,14 +54,6 @@ Add a dependency only when it earns its weight: maintained, licensed compatibly,
 ## 8. Agent and CI configuration is attack surface
 
 Broad tool permissions, hooks that interpolate file names into shells, auto-installing tool servers, instructions that run things automatically, silenced errors, and missing deny lists all turn a poisoned file into code execution. Review checklist, without installing any scanner: `references/agent-config-review.md`.
-
-## Lead vs worker
-
-| lead | worker |
-|---|---|
-| Decides the threat model's scope and the high-risk classification; asks the user before any probe of a shared environment | Applies the brief's access pattern; never runs scanners that install, never sends code outside |
-| Runs the cross-tenant matrix and compares refusals on the running app | Writes the negative tests in its files and runs them locally |
-| Rotates secrets, or asks the user to | Reports a found secret under Risks by file and line, never its value |
 
 ## Before you write the change
 - Name the access check this change relies on. If it reuses an existing lookup, read what that lookup throws for a missing item and for another tenant's item. If the two differ in type, message or status, the refusal discloses existence (CWE-204): give both one identical refusal.

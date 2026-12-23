@@ -26,9 +26,3 @@ export function runAsync(cmd, args, { input, ...opts } = {}) {
     c.stdin.end(input || '');
   });
 }
-// Git Bash on Windows (a bare "bash" there may be the WSL launcher); bash elsewhere.
-export function sh() {
-  if (process.platform !== 'win32') return 'bash';
-  const core = run('git', ['--exec-path']).stdout.trim();
-  return path.resolve(core, '..', '..', '..', 'bin', 'bash.exe');
-}

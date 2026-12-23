@@ -1,6 +1,6 @@
 # AI components and governed agents
 
-Use only where the opportunity scoring justified it. Restated and consolidated from established guidance (sources in `../SOURCES.md`); verify current model and platform facts with `research-and-sources`.
+Use only where the opportunity scoring justified it. Restated and consolidated from established guidance (sources in `../SOURCES.md`); verify current model and platform facts against the official documentation.
 
 ## An AI feature, the minimum design
 
@@ -12,7 +12,7 @@ Use only where the opportunity scoring justified it. Restated and consolidated f
 - **Versioning.** Prompts, models and parameters are versioned and linked to outputs.
 - **Switches.** Per-feature and per-client enable/disable, and a global one.
 - **Cost and latency budgets** per request and per day, with defined behaviour when exceeded.
-- **Evaluation set** built from real cases (see `testing`, `intelligence-and-ai.md`), run on every prompt, model or retrieval change.
+- **Evaluation set** built from real cases (see `proving-ai-and-metrics.md`), run on every prompt, model or retrieval change.
 
 ## Agents: define the authority before the behaviour
 

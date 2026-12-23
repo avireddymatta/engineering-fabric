@@ -43,7 +43,7 @@ Start with a rule or a robust statistic over a seasonal baseline; add a model on
 ## Prescriptive: recommendations and optimization
 
 - Write the decision, the options, the objective, the hard constraints and the soft preferences before choosing a method.
-- Rules or scoring suffice when options are few. Use mathematical optimization (linear, integer, constraint programming) when many choices share limited resources: allocation, scheduling, routing, inventory. A solver library beats a hand-rolled search; verify the library and version with `research-and-sources`.
+- Rules or scoring suffice when options are few. Use mathematical optimization (linear, integer, constraint programming) when many choices share limited resources: allocation, scheduling, routing, inventory. A solver library beats a hand-rolled search; verify the library and version against the official documentation.
 - Validate: the solution satisfies every hard constraint (check it with independent code), beats the current practice on the same data, and responds sensibly when inputs change.
 - Present the recommended action with its alternatives, the trade-off and the assumptions; the human or the policy decides.
 - Record recommendation, decision and outcome to learn from.

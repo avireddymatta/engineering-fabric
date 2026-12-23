@@ -28,7 +28,7 @@ Rules:
 - A question with no decision and no action is curiosity. Park it.
 - A decision made monthly does not need a live dashboard.
 - "Why" questions point to diagnostic work; "what next" to predictive; "what should I do" to prescriptive. Mark which.
-- Ask the user only for what the code and documents cannot tell: targets, thresholds, who owns a definition. Use `question-policy`.
+- Ask the user only for what the code and documents cannot tell: targets, thresholds, who owns a definition.
 
 ## Output
 

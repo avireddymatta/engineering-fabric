@@ -23,4 +23,4 @@ Rate maturity per capability (Standard, Intelligent, Autonomous), not for the wh
 
 Business justification; expected value; feasibility; data needed; dependencies; architecture impact; complexity; risk; running cost; priority; acceptance criteria that can be measured and tested.
 
-Deliver in slices that each give a user something usable. Each slice names its verification (`testing`) and what it makes possible next.
+Deliver in slices that each give a user something usable. Each slice names its verification (`proving-ai-and-metrics.md`) and what it makes possible next.

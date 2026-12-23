@@ -15,9 +15,7 @@
 <rect x="530" y="298" width="8" height="16" rx="3" fill="#C2410C"/>
 <text x="548" y="312" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">Metrics and AI features</text>
 <rect x="250" y="340" width="8" height="16" rx="3" fill="#C2410C"/>
-<text x="268" y="354" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">Screens and print</text>
-<rect x="530" y="340" width="8" height="16" rx="3" fill="#C2410C"/>
-<text x="548" y="354" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">Unfamiliar business rules</text>
+<text x="268" y="354" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">Unfamiliar business rules</text>
 <text x="64" y="272" font-size="19" font-weight="600" fill="#16202E" text-anchor="start">No, for most</text>
 <text x="64" y="297" font-size="19" font-weight="600" fill="#16202E" text-anchor="start">work: nothing</text>
 <text x="64" y="322" font-size="19" font-weight="600" fill="#16202E" text-anchor="start">is loaded</text>

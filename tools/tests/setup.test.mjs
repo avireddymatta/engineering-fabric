@@ -98,8 +98,28 @@ test('D25: doctor reads settings.json with a BOM and warns about an invalid one'
   assert.match(node([doctor, '--config', cfg]).stdout, /WARNING: .*settings\.json is not readable JSON/);
 });
 
-test('doctor says when the CLAUDE.md block is from 0.1, and only then', (t) => {
+test('doctor says when the CLAUDE.md block is from an older version, and only then', (t) => {
   const run = (body) => { const cfg = tmp(t, 'cfg'); write(path.join(cfg, 'CLAUDE.md'), body); return node([doctor], { env: { ...process.env, CLAUDE_CONFIG_DIR: cfg }, cwd: cfg }).stdout; };
+  const block = fs.readFileSync(at('core', 'skills', 'setup', 'references', 'orchestration.md'), 'utf8');
   assert.match(run(`${BEGIN}\ninvoke the \`engineering-workflow\` skill first\n${END}\n`), /user CLAUDE\.md: present but OUTDATED/);
-  assert.match(run(`I once used engineering-workflow.\n${BEGIN}\n- Load a skill only when needed\n${END}\n`), /user CLAUDE\.md: present\r?\n/);
+  assert.match(run(`${BEGIN}\n- Asked to test something: \`testing\`.\n${END}\n`), /user CLAUDE\.md: present but OUTDATED/);
+  assert.match(run('I once used engineering-workflow.\n' + block), /user CLAUDE\.md: present\r?\n/);
+  assert.match(run('mine\r\n' + block.replace(/\r?\n/g, '\r\n')), /user CLAUDE\.md: present\r?\n/);
+});
+
+test('the block of 0.2 is replaced: the removed skills leave, the user\'s own text stays', (t) => {
+  const old = `${BEGIN}\n## Engineering Fabric\n\n- Load a skill: \`security\`, \`ui-engineering\`.\n- Asked to test something: \`testing\`.\n${END}\n`;
+  const s = setup(t, 'before\n\n' + old + '\nafter\n');
+  assert.equal(s.go('add', '--apply').status, 0);
+  assert.doesNotMatch(s.read(), /ui-engineering|\`testing\`/);
+  assert.ok(s.read().startsWith('before\n\n') && s.read().endsWith('\nafter\n'));
+  assert.equal(s.go('remove', '--apply').status, 0);
+  assert.equal(s.read(), 'before\n\nafter\n');
+});
+
+test('doctor names older plugins that no longer exist, enabled or only installed', (t) => {
+  const cfg = tmp(t, 'old');
+  write(path.join(cfg, 'settings.json'), '{"enabledPlugins":{"engineering-fabric@engineering-fabric":true,"engineering-fabric-design@engineering-fabric":true}}');
+  write(path.join(cfg, 'plugins', 'installed_plugins.json'), '{"plugins":{"engineering-fabric@engineering-fabric":[],"engineering-fabric-style@engineering-fabric":[]}}');
+  assert.match(node([doctor, '--config', cfg]).stdout, /still installed or enabled: engineering-fabric-design@engineering-fabric, engineering-fabric-style@engineering-fabric\n/);
 });

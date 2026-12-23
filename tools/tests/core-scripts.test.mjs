@@ -1,13 +1,11 @@
-// Regression tests for the core skills' scripts (D4 to D9, D18). No network: refused hosts use the reserved .invalid name.
+// Regression tests for the probes and the skills' scripts (D4 to D7, D18). No network: refused hosts use the reserved .invalid name.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import path from 'node:path';
-import { at, node, run, sh, tmp, write } from './helpers.mjs';
+import { at, node, tmp, write } from './helpers.mjs';
 
 const script = (...p) => at('core', 'skills', ...p);
-const specialist = (...p) => at('packs', 'engineering-specialists', 'skills', ...p);
-const testing = (f) => script('testing', 'scripts', f);
+const testing = (f) => at('tools', 'probes', f);
 const ine = (f) => script('intelligence-native-engineering', 'scripts', f);
 const spec = (t, body) => write(path.join(tmp(t, 'spec'), 'spec.json'), JSON.stringify(body));
 
@@ -80,47 +78,4 @@ test('D6: the candidate and a baseline are compared on the same points', (t) => 
 test('D7: the first metric of a file with a BOM is checked', (t) => {
   const file = write(path.join(tmp(t), 'm.md'), '\uFEFF# Metric: A\nid: a\n\n# Metric: B\nid: b\n');
   assert.match(node([ine('metric-contract-lint.mjs'), file]).stdout, /2 metric contract\(s\) checked/);
-});
-
-function polluter(t, npm, files, prepare = () => {}) {
-  const dir = tmp(t, 'pol');
-  for (const f of files) write(path.join(dir, 'src', f), '');
-  fs.chmodSync(write(path.join(dir, 'bin', 'npm'), `#!/bin/sh\n${npm}\n`), 0o755);
-  prepare(dir);
-  const file = specialist('root-cause-debugging', 'scripts', 'find-polluter.sh').replace(/\\/g, '/');
-  return run(sh(), ['-c', 'cd "$1" && PATH="$PWD/bin:$PATH" bash "$2" dirty "src/*.test.js"', '_', dir.replace(/\\/g, '/'), file]);
-}
-
-test('D8: find-polluter does not report clean when it could not test', (t) => {
-  for (const [name, r] of [
-    ['runner does not start', polluter(t, 'exit 127', ['a.test.js'])],
-    ['every run fails', polluter(t, 'exit 1', ['a.test.js'])],
-    ['pollution already there', polluter(t, 'exit 0', ['a.test.js'], (d) => write(path.join(d, 'dirty'), ''))],
-    ['no test files', polluter(t, 'exit 0', ['a.js'])],
-  ]) {
-    assert.equal(r.status, 2, `${name}: ${r.stdout}${r.stderr}`);
-    assert.doesNotMatch(r.stdout, /all tests clean/, name);
-  }
-  assert.equal(polluter(t, 'exit 0', ['a.test.js']).status, 0);
-});
-
-test('D8: find-polluter handles a test path with a space', (t) => {
-  const r = polluter(t, '[ -f "$2" ] || exit 1\ncase "$2" in *"a b"*) : > dirty ;; esac', ['a b.test.js']);
-  assert.equal(r.status, 1, r.stdout + r.stderr);
-  assert.match(r.stdout, /FOUND POLLUTER/);
-});
-
-test('D9: review-package without an outfile says how to call it', (t) => {
-  const dir = tmp(t, 'rp');
-  const git = (...a) => run('git', ['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...a]);
-  git('init', '-q');
-  git('commit', '-q', '--allow-empty', '-m', 'one');
-  git('commit', '-q', '--allow-empty', '-m', 'two');
-  write(path.join(dir, 'plan.md'), 'plan');
-  const file = specialist('delegate-and-gate', 'scripts', 'review-package').replace(/\\/g, '/');
-  const call = (...a) => run(sh(), [file, '-C', dir.replace(/\\/g, '/'), ...a]);
-  const short = call('plan.md', 'HEAD~1', 'HEAD');
-  assert.equal(short.status, 2, short.stderr);
-  assert.match(short.stderr, /usage: .*OUTFILE/);
-  assert.equal(call('plan.md', 'HEAD~1', 'HEAD', 'out.diff').status, 0);
 });

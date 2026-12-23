@@ -1,6 +1,6 @@
 # Questioning: forms, wording, examples
 
-Read when running an interview or a round. The rules for whether to ask at all are the `question-policy` skill's; this file is about how.
+Read when running an interview or a round. Whether to ask at all is in `SKILL.md`, step 4; this file is about how.
 
 ## Interview (intent unknown)
 
@@ -66,4 +66,4 @@ Never read these out as a questionnaire; use them to notice what is missing:
 
 ## Domain language
 
-Keep one word per concept. When the user uses two words for one thing, or one word for two things, propose a single term and list the others as words to avoid. When code and owner disagree ("the code cancels whole orders, you described cancelling one line"), show both and ask which is right. Recording a resolved term or a design decision belongs to the project's decision home (the card), not to this conversation alone.
+Keep one word per concept. When the user uses two words for one thing, or one word for two things, propose a single term and list the others as words to avoid. When code and owner disagree ("the code cancels whole orders, you described cancelling one line"), show both and ask which is right. Recording a resolved term or a design decision belongs to the project's own place for decisions, not to this conversation alone.

@@ -26,7 +26,7 @@ Include list endpoints (does a filter leak other tenants' rows?), search, export
 
 ## Check every site of the same shape
 
-When one handler leaks, search for every handler of the same shape: other handlers that load by id and check afterwards, copies of another handler, name lookups used to resolve ids, and joins that pull in another tenant's rows. Report "N of M handlers of this shape fixed (tool)". Prefer a shape the compiler enforces: the data function accepts only an access-checked identifier type that only the check can construct (`implement-change` skill, `references/types-over-rules.md`).
+When one handler leaks, search for every handler of the same shape: other handlers that load by id and check afterwards, copies of another handler, name lookups used to resolve ids, and joins that pull in another tenant's rows. Report "N of M handlers of this shape fixed (tool)". Prefer a shape the compiler enforces: the data function accepts only an access-checked identifier type that only the check can construct.
 
 ## Writing the negative tests
 
@@ -35,6 +35,4 @@ When one handler leaks, search for every handler of the same shape: other handle
 - One test that compares the missing-id and foreign-id responses directly.
 - Break the check on purpose once (comment out the scope) and see the test go red; a test that cannot fail proves nothing.
 
-The general rule behind this, for any closed disclosure, is in the `verify-and-report` skill: compare refusals to each other, not only to success.
-
-Runnable probe for the refusal pair: the `testing` skill's `scripts/refusal-compare.mjs`; scenarios in its `references/patterns/tenant-isolation-and-refusals.md`.
+The general rule behind this, for any closed disclosure: compare refusals to each other, not only to success. Repeat the foreign-id request with an invalid body as well: validation that reads the record can leak it.

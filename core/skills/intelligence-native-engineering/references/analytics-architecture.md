@@ -32,4 +32,4 @@ Every summary must be reconcilable with its source transactions. Provide the che
 
 ## Performance
 
-Measure the real query on realistic volume (`performance`, `database-change`) before adding structure. Cache with the same scope rules as the data; an unscoped cache is a leak.
+Measure the real query on realistic volume (`database-change`) before adding structure. Cache with the same scope rules as the data; an unscoped cache is a leak.

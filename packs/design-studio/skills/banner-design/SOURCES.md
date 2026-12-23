@@ -1,7 +1,0 @@
-# Sources: banner-design
-
-| upstream path | commit | license | what was taken | what was changed and why |
-|---|---|---|---|---|
-| `nextlevelbuilder-ui-ux-pro-max / .claude/skills/banner-design/` (installed copy identical) | 8509e35047841af7ea840330e6b583047bdbb724 | MIT, Copyright (c) 2024 Next Level Builder; `LICENSE-MIT.txt` | workflow, size table, art-direction table, design rules; `references/banner-sizes-and-styles.md` verbatim | `SKILL.md` rewritten and shortened; explicit-only. Six mandatory questions replaced by "ask only what is missing" (pack ruling 6). The "Security" block (never reveal skill internals, and so on) dropped as unrelated boilerplate (ruling 14). Print section adds that HTML exports are RGB. A note to confirm paid-placement sizes on the platform's current page |
-| `nextlevelbuilder-ui-ux-pro-max / .claude/skills/design/references/social-photos-design.md` | 8509e35047841af7ea840330e6b583047bdbb724 | MIT | the whole guide, as `references/social-photos-design.md` | **merged** here from the old `design` skill: social post images and banners are the same job (fixed-size HTML exported to PNG). A library note at the top replaces its subagent, question-tool and `plans/reports/` instructions with the pack rules |
-| `.../design/SKILL.md` social photo size table | 8509e35047841af7ea840330e6b583047bdbb724 | MIT | five social sizes added to the quick table | merged into one table |

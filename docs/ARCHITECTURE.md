@@ -2,10 +2,10 @@
 
 **The principle.** Engineering Fabric complements and amplifies the model's own intelligence. It must not needlessly constrain its reasoning, creativity, autonomy or speed. A strong model already plans, codes, debugs and tests well, so a rule belongs here only when it prevents a costly mistake the model was seen to make, or protects something only the owner can decide.
 
-| aim | how 0.2 does it | what it does not promise |
+| aim | how it is done | what it does not promise |
 |---|---|---|
-| Selective, risk-based help | seven one-line descriptions name a risk; ordinary work loads nothing | loading is the model's judgement |
-| Little always-on text | about 1,120 tokens measured (0.1: about 4,160) | |
+| Selective, risk-based help | five one-line descriptions name a risk; ordinary work loads nothing | loading is the model's judgement |
+| Little always-on text | about 860 tokens measured | |
 | Learning the business first | `discover-requirements`: look, walk one real case, ask once | it does not know your rules or the law; it labels assumptions |
 | Money and state integrity | `money-and-state`: limits, repeats, stale approvals, no partial change | not a replacement for constraints and tests |
 | Access and database safety | `security`, `database-change` | no certification |
@@ -21,12 +21,12 @@ What is instruction, what is a check and what is enforced: [ORCHESTRATION.md](OR
 
 ```
 engineering-fabric/
-  .claude-plugin/marketplace.json   six plugins, relative sources
-  core/                             plugin "engineering-fabric"
-    skills/  agents/
-  packs/<pack>/                     plugins "engineering-fabric-specialists" (also agents/ and hooks/), "-design", "-docs", "-learning", "-style"
-    skills/
-  tools/        lint, regression tests, gate test, provenance, upstream check, privacy scan
+  .claude-plugin/marketplace.json   one plugin, relative source
+  core/                             the plugin, and all that is installed
+    skills/   five risk skills and setup
+    agents/   qa-reviewer
+  tools/        lint, regression tests, provenance, upstream check, privacy scan
+  tools/probes/ test probes for maintenance and development; not installed
   upstream/     pinned sources and provenance
   licenses/     licence texts for third-party material
   examples/validation/  neutral fixtures, hidden checks, scenario runner
@@ -39,14 +39,18 @@ engineering-fabric/
 | layer | what it is | host-specific? |
 |---|---|---|
 | skills (`SKILL.md`, `references/`, `templates/`, `scripts/`) | the method, in the Agent Skills format | no; plain markdown and small scripts |
-| agents (`core/agents/qa-reviewer.md`, `packs/engineering-specialists/agents/worker.md`) | the independent tester and the delegated worker | yes, Claude Code agent format |
-| hooks (`packs/engineering-specialists/hooks/*.mjs`, `hooks.json`) | the pre-edit gate and the worker guard | yes, Claude Code hooks |
+| agent (`core/agents/qa-reviewer.md`) | the independent tester, with its whole method | yes, Claude Code agent format |
 | `setup` skill | compatibility report and the CLAUDE.md block installer | uses Claude Code paths |
 
 The skills follow the Agent Skills layout, so another host that reads that layout can use them. Compatibility has been checked only with Claude Code; nothing is claimed for other hosts.
 
+## What is deliberately not here
+
+Planning, debugging, code review, screens, documents, learning and reply style. Claude already does these well, or a maintained project does them better: [UPSTREAM.md](UPSTREAM.md#good-tools-for-what-fabric-does-not-do). 0.2 had packs for them; no gain was shown.
+
 ## Design rules
 
+- Prefer a better outside capability over our own. No failure has to happen first: a clear advantage is enough to adopt it, and a consequential defect is fixed at once. "Three times" only orders routine maintenance ([USAGE.md](USAGE.md#keep-a-short-log)).
 - A core skill earns its place by a measured or repeatedly seen benefit, loads only on its risk, and holds its decisive rules in `SKILL.md` in under about 800 tokens. Models were seen not to open reference files during coding.
 - Size and shape limits are enforced by `tools/lint-skills.mjs`.
 - Each skill has a `SOURCES.md`: what was taken from where, at which commit, under which licence, and what was changed. `tools/build-provenance.mjs` parses them into `upstream/PROVENANCE.json`.

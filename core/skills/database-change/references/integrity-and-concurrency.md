@@ -64,4 +64,4 @@ Every tenant-owned table carries the tenant key, it leads the relevant indexes, 
 
 A migration never reads seed data. A seed never patches schema.
 
-Tests for these: the `testing` skill's `references/patterns/concurrency-and-races.md` and `money-and-transactions.md`.
+Test a race by forcing it: pause the first operation between its read and its write, run the second to completion, release the first, then assert the final rows and a clear conflict for the loser. A burst of parallel requests only shows that a race was not seen.

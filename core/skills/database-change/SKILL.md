@@ -15,6 +15,7 @@ Then:
 - Add a new migration; never edit one that has been applied.
 - Read the finished migration against the code: every table, column and constraint the code uses is created there. Do not say it is until you have looked.
 - Update every reader and writer of the changed column.
+- Retiring a required column: make it nullable, or give it a default, before the code stops writing it; otherwise every insert fails. Drop it last, alone.
 - Prove it on a throwaway database. Without one, finish and connect the change anyway and mark it unproven. Never run it against a shared or live database without permission.
 
 Large backfills, replication or a rename in steps: open `references/full-guide.md` with the file-reading tool.

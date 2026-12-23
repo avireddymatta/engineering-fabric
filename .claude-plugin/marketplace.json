@@ -4,38 +4,13 @@
     "name": "Engineering Fabric contributors"
   },
   "metadata": {
-    "description": "Short, risk-based engineering skills for AI coding agents, with optional packs."
+    "description": "Five short, risk-based engineering skills for AI coding agents."
   },
   "plugins": [
     {
       "name": "engineering-fabric",
       "source": "./core",
-      "description": "Core: seven short risk-based skills and one independent QA reviewer. No hooks."
-    },
-    {
-      "name": "engineering-fabric-specialists",
-      "source": "./packs/engineering-specialists",
-      "description": "Optional pack: longer guides for planning, debugging, review, performance, releases, research and delegation, with the worker agent."
-    },
-    {
-      "name": "engineering-fabric-design",
-      "source": "./packs/design-studio",
-      "description": "Optional pack: design direction, tokens, component styling, banners, slides and identity assets. Some members call paid external services and never run without an explicit command."
-    },
-    {
-      "name": "engineering-fabric-docs",
-      "source": "./packs/business-docs",
-      "description": "Optional pack: router and house style for work documents (reports, design docs, status, decisions, proposals)."
-    },
-    {
-      "name": "engineering-fabric-learning",
-      "source": "./packs/learning-productivity",
-      "description": "Optional pack: study plans, explanations from zero, spaced review, interview preparation, personal planning."
-    },
-    {
-      "name": "engineering-fabric-style",
-      "source": "./packs/communication",
-      "description": "Optional pack: terse answer-first reply style and a one-line-per-finding review format (explicit-only)."
+      "description": "Five short risk-based skills and one independent QA reviewer. No hooks."
     }
   ]
 }
