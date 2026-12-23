@@ -27,7 +27,7 @@ if (!python) { console.log('FAIL  regression tests (Python): no python on PATH')
 else if (!pythonTests.length) { console.log('FAIL  regression tests (Python): none found'); results.push(false); }
 else for (const f of pythonTests) results.push(run(`regression tests (${f.split(/[\\/]/).pop()})`, [join('packs', f)], python));
 results.push(run('no dangling skill references', ['tools/check-references.mjs']));
-console.log('NOTE  directory edition not checked: frozen at 0.1.0 while the directory appeal is open; redo directory/rewrites.json for the 0.2 core before regenerating');
+console.log('NOTE  directory edition not checked: frozen at 0.1.0; redo directory/rewrites.json for the 0.2 core before regenerating');
 results.push(run('provenance parses', ['tools/build-provenance.mjs']));
 results.push(run('privacy scan (generic)', ['tools/scan-private.mjs', '--allow', 'tools/scan-allow.txt']));
 if (ti >= 0) {

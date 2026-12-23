@@ -1,6 +1,6 @@
 # Install, compatibility, update, uninstall
 
-> 0.2 is a release candidate and not published. The commands below install the published version (0.1) until then. For 0.2 from a folder: `claude plugin marketplace add <release folder>`, then `claude plugin install engineering-fabric@engineering-fabric`. Keep that folder; updates read from it. Coming from 0.1: [MIGRATION.md](MIGRATION.md).
+> The commands below install 0.2.0-rc.1, a release candidate. **Coming from 0.1:** read [MIGRATION.md](MIGRATION.md) first. To stay on 0.1, use the pinned form below. From a local folder: `claude plugin marketplace add <folder>`, then `claude plugin install engineering-fabric@engineering-fabric`; keep that folder, because Claude Code reads from it.
 
 Requirements: Claude Code 2.1.292 or later for the one-step form (older: use the two-step form); Node 18+ for the hooks and tools. Windows, macOS and Linux paths are handled. 0.2 was tested on Windows 11 and Ubuntu: all release checks, clean install, upgrade from 0.1, rollback and uninstall. **macOS is untested.** Python 3 is needed only for some design scripts, bash for three optional scripts.
 
@@ -25,7 +25,7 @@ Open a project, run `claude`, ask for what you want. Name no skill. You do not r
 | **Optional packs** | `claude plugin install engineering-fabric-design@engineering-fabric` (also `-specialists`, `-docs`, `-learning`, `-style`). `claude plugin disable <pack>@engineering-fabric` keeps one ready but off |
 | **One skill** | copy `core/skills/<name>` into `~/.claude/skills/` or `<project>/.claude/skills/`: no hooks, no namespace. Skills refer to each other by name; a missing one is skipped with a note. Installed plugin skills are called `/engineering-fabric:<skill>` |
 | **Try without installing** | `claude --plugin-dir ./core` from a clone; nothing is written to your config |
-| **Pinned** | `claude plugin marketplace add avireddymatta/engineering-fabric#v0.1.0` |
+| **Pinned to 0.1** | `claude plugin marketplace add avireddymatta/engineering-fabric#v0.1.0` |
 
 Verified for 0.1 from the GitHub source in throwaway configurations: marketplace add, install of all five plugins, the pinned `#v0.1.0` form, the one-step form, uninstall and marketplace removal, the setup script round trip, and `claude plugin validate` on the marketplace and every plugin.
 

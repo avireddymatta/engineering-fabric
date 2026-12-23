@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">Engineering Fabric</title>
+<desc id="d">The name beside a woven pattern: many plain threads, with seven coloured threads woven in at a few places.</desc>
+<defs><linearGradient id="f" x1="0" x2="1"><stop offset=".44" stop-color="#5F7694" stop-opacity="0"/><stop offset=".60" stop-color="#5F7694"/></linearGradient><clipPath id="c"><rect width="1280" height="360" rx="14"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="1280" height="360" fill="#111C2C"/>
+<rect x="782" y="117" width="20" height="126" rx="6" fill="#A9502B"/>
+<rect x="832" y="45" width="20" height="126" rx="6" fill="#A9502B"/>
+<rect x="882" y="93" width="20" height="222" rx="6" fill="#A9502B"/>
+<rect x="932" y="189" width="20" height="150" rx="6" fill="#A9502B"/>
+<rect x="1000" y="21" width="20" height="126" rx="6" fill="#A9502B"/>
+<rect x="1084" y="69" width="20" height="198" rx="6" fill="#A9502B"/>
+<rect x="1168" y="141" width="20" height="198" rx="6" fill="#A9502B"/>
+<rect x="0" y="7" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="31" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="55" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="79" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="103" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="127" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="151" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="175" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="199" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="223" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="247" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="271" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="295" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="319" width="1280" height="10" fill="url(#f)"/>
+<rect x="0" y="343" width="1280" height="10" fill="url(#f)"/>
+<rect x="782" y="143" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="782" y="191" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="832" y="71" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="832" y="119" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="882" y="95" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="882" y="143" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="882" y="191" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="882" y="239" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="882" y="287" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="932" y="215" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="932" y="263" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="932" y="311" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="1000" y="47" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="1000" y="95" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="1084" y="71" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="1084" y="119" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="1084" y="167" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="1084" y="215" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="1168" y="143" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="1168" y="191" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="1168" y="239" width="20" height="26" rx="6" fill="#FF9466"/>
+<rect x="1168" y="287" width="20" height="26" rx="6" fill="#FF9466"/>
+<text x="72" y="168" font-size="100" font-weight="700" fill="#FFFFFF" text-anchor="start">Engineering</text>
+<text x="72" y="274" font-size="100" font-weight="700" fill="#FFFFFF" text-anchor="start">Fabric</text>
+</g>
+</svg>

@@ -2,7 +2,7 @@
 
 All notable changes. Versions follow SemVer.
 
-## 0.2.0-rc.1 (candidate, not published)
+## 0.2.0-rc.1 (release candidate, 2026-12-23)
 
 A smaller core, after a long comparison with the plain model.
 
@@ -12,6 +12,7 @@ A smaller core, after a long comparison with the plain model.
 - **If you upgrade:** run `/engineering-fabric:setup` once to replace the old `CLAUDE.md` block, which names a skill that is no longer in the core. Install the specialists pack if you relied on one of the moved skills.
 
 - Documentation: new `USAGE`, `CAPABILITIES` and `MIGRATION`; architecture, evidence, install and security pages rewritten for 0.2. A test keeps the capability list equal to the source.
+- New README with original graphics, drawn by `tools/build-readme-assets.mjs`; the evidence page now has all three setups side by side.
 - `setup` reports a `CLAUDE.md` block that is still from 0.1.
 - `setup` replaces only a well-formed marked block and keeps every other byte; ambiguous markers change nothing. It accepts `--config` and refuses unknown flags.
 - Probes refuse hosts and paths that are not the checked loopback host, and no longer pass when they tested nothing. Backtest compares on shared points. `find-polluter.sh` says when it could not test.

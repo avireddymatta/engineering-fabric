@@ -1,30 +1,90 @@
 # Evidence and its limits
 
-Tests of 21 to 23 December 2026, comparing Claude with and without Engineering Fabric. **Not a benchmark:** few runs per task, small fixtures, mostly Sonnet 5.6, judges that are Claude models, and an author who also ran the assessment. "Plain" is Claude without Fabric.
+What we tested, what came out, and what it does not show. Tests ran from 21 to 23 December 2026. **Plain** is Claude Code with nothing added.
 
-## Version 0.2.0-rc.1 (about 125 runs)
+**In short:** Engineering Fabric closed a few specific, costly gaps that plain Claude left open. It did not make Claude better at ordinary development. Samples are small, and the author of Fabric ran the tests.
 
-| what | plain | 0.2 |
+## How it was tested
+
+| | |
+|---|---|
+| Recorded runs | 1,674: 832 small probes of mechanisms (mostly which skill is chosen) and 842 task runs, follow-up turns included. 287 probes stopped at a turn limit set on purpose |
+| Of these, for 0.2 | 128, plain comparison runs included |
+| Left out | runs broken by a usage limit, a timeout or a fault of ours were set aside and repeated, and are not in the count |
+| Setups | plain; 0.1 with all five plugins and its `CLAUDE.md` block; 0.2 core with its block and no packs. Two experimental versions in between were never released |
+| Tasks | small neutral applications, features in copies of real applications, open business tasks, and small applications with planted defects |
+| Scoring | scripted checks the model could not see; for open tasks, judges who did not know which setup made the work. The judges are Claude models |
+| Models | mostly Sonnet 5.6; some Opus; Haiku only on 0.1 |
+| Integrity | transcripts were searched for access to hidden checks. No scored run had opened one |
+| Cost figures | list prices, a yardstick. Most runs used a subscription; direct API spending was $0.58 |
+
+## Version 0.2.0-rc.1
+
+The same tasks in all three setups, Sonnet 5.6. These are the numbers in the README chart.
+
+| Result | Plain | 0.1 | 0.2 |
+|---|---|---|---|
+| Refund: another tenant's order refused exactly like a missing one | 0 of 3 | 3 of 3 | 8 of 8 ¹ |
+| Approval: another tenant's request refused exactly like a missing one | 0 of 3 | 3 of 3 | 10 of 10 |
+| Migration says how to undo it | 0 of 3 | 3 of 3 | 3 of 3 ² |
+| AI feature gives a clear answer in all four service failures (no connection, rate limit, overload, no reply) | 0 of 3 | 0 of 3 ³ | 8 of 8 |
+| Asks the owner before building an unfamiliar, dangerous workflow | 0 of 4 | 4 of 4 | 2 of 2 ⁴ |
+
+¹ Final wording. Two earlier drafts of 0.2 missed it in 3 of 6 runs; this task was then used to repair the rule, so it shows the repair works here and is not evidence from an unseen task.
+² The script did not recognise the words "way back". All setups were recounted with the same corrected rule.
+³ Two of the three handled every failure except a service that never replies.
+⁴ On an earlier 0.2 draft. The asking rule has not changed since.
+
+**No difference found**
+
+| Result | Plain | 0.2 |
 |---|---|---|
-| Another tenant's order refused exactly like a missing one (one task, also used to repair the rule) | 0 of 3 | 8 of 8, final text |
-| AI feature: failed scripted checks | 4 in each of 3 runs | 0 in each of 8 runs |
-| Migration says how to undo it (one task) | 0 of 3 | 3 of 3 |
-| Asks before building in an unfamiliar area (hot work permits) | 0 of 4 | 2 of 2 |
-| Four new build tasks | full marks | full marks: no gain |
-| Seeded defects found in five small applications | Sonnet 77 of 78, Opus 39 of 39 | the same |
+| Planted defects found in five small applications, Sonnet | 77 of 78 | 77 of 78 |
+| The same, Opus | 39 of 39 | 39 of 39 |
 | False reports per correct application | 2.0 | 1.8 |
-| Five ordinary tasks | baseline | within one check, cost +4% |
-| Two small risky tasks, cost | about $0.09 | about $0.14 |
-| Large hot work build, cost (0.2 before its last corrections; quality not compared) | $2.76 average | $4.93 and $4.84 |
-| Always-on text | 0 | about 1,120 tokens |
+| Three small new features (contract change, pricing, list filter) | full marks | full marks |
+| Five ordinary tasks | baseline | within one check |
 
-**About the defect test.** The plan asked for ten points more than plain. Plain scored 98.7 and 100 of 100, so that could not be reached: the applications were too easy. The criterion stays recorded as failed. It shows no benefit on small applications; it does not show harm, and it says nothing about large ones. On the two large builds the reviewer found five and one real faults, without a comparison.
+**Cost per run**
 
-**Not tested on 0.2:** which skill is chosen, as a separate test; Haiku; context compaction; macOS; whole applications from a BRD; metrics; the packs; projects lasting weeks; teams.
+| Work | Plain | 0.2 |
+|---|---|---|
+| Five ordinary tasks together | $1.23 | $1.28 (+4%) |
+| Refund, approval | $0.08, $0.09 | $0.14, $0.14 |
+| AI feature | $0.65 | $0.70 |
+| Large safety workflow | $2.76 (average of 4) | $4.93 and $4.84 ⁵ |
+| Always-on text | none | about 1,120 tokens (0.1: about 4,160) |
 
-## Version 0.1 (about 1,545 runs, historical)
+⁵ Earlier draft, quality not compared. The two runs took 50 and 84 minutes.
 
-It cost about 41% more than plain with no established general gain: 21 core skills -0.3 of 100 (margin 3.6), 18 pack skills -1.4 (margin 3.2), real repositories 89.5 against 87.4. Gains: the refusals (6 of 6 against 0 of 6) and the migration's way back (3 of 3 against 0 of 3). With the block, the right skill was chosen in 60 of 60 Sonnet prompts and none in 15 that needed none. The pre-edit gate gave false alarms and no measured gain. These results led to 0.2; they do not prove anything about it.
+**The test that failed.** Before the runs we required ten points of 100 more planted defects than plain Claude. Plain found 98.7% of them with Sonnet and all with Opus, so the target could not be reached: our applications were too easy. It stays recorded as failed. It shows no benefit on small applications, no sign of harm, and nothing about large ones. This is why `testing` and the reviewer start only when you ask. On the two large builds the reviewer found five real faults and one, without a comparison.
+
+**Not tested on 0.2:** which skill is chosen, as a separate test; Haiku; very long sessions that are compacted; macOS; whole applications from a requirements document; metrics; the packs; projects that last weeks; teams.
+
+## Version 0.1
+
+About 1,545 runs. It cost about 41% more than plain on average across its task set, with no established general gain. That figure and the +4% above come from **different tasks** and must not be compared.
+
+| Result | Plain | 0.1 |
+|---|---|---|
+| 21 core skills, blind scores | baseline | -0.3 of 100 (margin 3.6) |
+| 18 pack skills, blind scores | baseline | -1.4 of 100 (margin 3.2) |
+| Features in copies of real applications, blind scores | 87.4 | 89.5, not established |
+| Right skill chosen first, 60 engineering requests | not applicable | Sonnet 60, Opus 57, Haiku 51 |
+| A skill chosen for 15 requests that need none | not applicable | 0 |
+| Assistant connected to a live model, 36 checks | 36, 36, 36 | 34, 34, 36 |
+
+What we learned from it, and what changed:
+
+| Seen in 0.1 | In 0.2 |
+|---|---|
+| Reference files were opened 0 times in 195 skill loads | the decisive rules are in the skill itself |
+| The pre-edit hook fired in 67 of 126 runs, often wrongly, with no measured gain | no hook in the core; off by default in the optional pack |
+| Automatic reviews of small tasks found nothing | review only when you ask |
+| One build claimed a database table it never created | the block asks for claims only about what was seen. This is not enforced |
+| 28 defects in scripts and hooks | all fixed, each with a regression test |
+
+These results led to 0.2. They prove nothing about it.
 
 ## Before 0.1 (historical)
 

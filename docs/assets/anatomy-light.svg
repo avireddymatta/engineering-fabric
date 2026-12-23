@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">What Engineering Fabric adds</title>
+<desc id="d">Layers from top to bottom: your project, which comes first; Claude Code; the Engineering Fabric core with a short block, seven skills, setup and an on-request reviewer; five optional packs; and your other tools, which are not changed.</desc>
+<rect x="1" y="1" width="798" height="84" rx="12" fill="#F5F7FA" stroke="#D3DAE3" stroke-width="2" />
+<text x="24" y="36" font-size="22" font-weight="600" fill="#16202E" text-anchor="start">Your project</text>
+<text x="24" y="65" font-size="19" font-weight="400" fill="#566375" text-anchor="start">CLAUDE.md, own skills, tests. It comes first</text>
+<rect x="1" y="97" width="798" height="84" rx="12" fill="#F5F7FA" stroke="#D3DAE3" stroke-width="2" />
+<text x="24" y="132" font-size="22" font-weight="600" fill="#16202E" text-anchor="start">Claude Code, the agent</text>
+<text x="24" y="161" font-size="19" font-weight="400" fill="#566375" text-anchor="start">Plans, writes, debugs and tests with its own judgement</text>
+<rect x="1" y="193" width="798" height="116" rx="12" fill="#FDF0E9" stroke="#C2410C" stroke-width="2" />
+<text x="24" y="228" font-size="22" font-weight="600" fill="#C2410C" text-anchor="start">Engineering Fabric core</text>
+
+<rect x="24" y="250" width="180" height="40" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5" />
+<text x="114" y="276" font-size="18" font-weight="400" fill="#16202E" text-anchor="middle">Short block</text>
+<rect x="214" y="250" width="180" height="40" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5" />
+<text x="304" y="276" font-size="18" font-weight="400" fill="#16202E" text-anchor="middle">Seven skills</text>
+<rect x="404" y="250" width="180" height="40" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5" />
+<text x="494" y="276" font-size="18" font-weight="400" fill="#16202E" text-anchor="middle">Setup</text>
+<rect x="594" y="250" width="180" height="40" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5" />
+<text x="684" y="276" font-size="18" font-weight="400" fill="#16202E" text-anchor="middle">On-request review</text>
+<rect x="1" y="321" width="798" height="116" rx="12" fill="#F5F7FA" stroke="#D3DAE3" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="24" y="356" font-size="22" font-weight="600" fill="#16202E" text-anchor="start">Optional packs, only if you install them</text>
+
+<rect x="24" y="378" width="142" height="40" rx="8" fill="#FFFFFF" stroke="#D3DAE3" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="95" y="404" font-size="18" font-weight="400" fill="#16202E" text-anchor="middle">Specialists</text>
+<rect x="176" y="378" width="142" height="40" rx="8" fill="#FFFFFF" stroke="#D3DAE3" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="247" y="404" font-size="18" font-weight="400" fill="#16202E" text-anchor="middle">Design</text>
+<rect x="328" y="378" width="142" height="40" rx="8" fill="#FFFFFF" stroke="#D3DAE3" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="399" y="404" font-size="18" font-weight="400" fill="#16202E" text-anchor="middle">Documents</text>
+<rect x="480" y="378" width="142" height="40" rx="8" fill="#FFFFFF" stroke="#D3DAE3" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="551" y="404" font-size="18" font-weight="400" fill="#16202E" text-anchor="middle">Learning</text>
+<rect x="632" y="378" width="142" height="40" rx="8" fill="#FFFFFF" stroke="#D3DAE3" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="703" y="404" font-size="18" font-weight="400" fill="#16202E" text-anchor="middle">Style</text>
+<rect x="1" y="449" width="798" height="84" rx="12" fill="#F5F7FA" stroke="#D3DAE3" stroke-width="2" />
+<text x="24" y="484" font-size="22" font-weight="600" fill="#16202E" text-anchor="start">Your other plugins, MCP servers and permissions</text>
+<text x="24" y="513" font-size="19" font-weight="400" fill="#566375" text-anchor="start">Not changed. The core adds no hooks and connects to nothing</text>
+</svg>
