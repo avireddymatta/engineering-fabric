@@ -6,9 +6,9 @@ What we tested, what came out, and what it does not show. Tests ran from 21 to 2
 
 ## What this says about 0.3
 
-**0.3 was not run through these tests again.** It has five of the seven skills. Their text is close to 0.2: two have new names and descriptions, and a few rules were added or corrected. The guidance and the reviewer's trigger have changed more, and eight adapted skills are new. So the gains below should carry over, but that is a reasoned expectation, not a measurement. The reviewer now holds the testing method that was a separate skill; its new text has not been tried on a real build.
+**0.3 was not run through these tests again.** It has five of the seven skills. Their text is close to 0.2: two have new names and descriptions, and a few rules were added or corrected. The guidance and the reviewer's trigger have changed more, and eight adapted skills are new. So the gains below should carry over, but that is a reasoned expectation, not a measurement. The reviewer now holds the testing method that was a separate skill; its new text was tried on one build.
 
-What was checked on 0.3, without a model: [release notes](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked).
+What was checked on 0.3, including 18 short model sessions: [release notes](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked).
 
 **Always-on text**, measured on 24 December 2026 from the input size Claude Code reported for a one-word request (Sonnet 5.6, one run per row, the plain run repeated: 2 tokens apart):
 
