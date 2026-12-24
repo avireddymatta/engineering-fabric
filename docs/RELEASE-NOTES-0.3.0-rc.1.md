@@ -20,4 +20,4 @@ Follow the [upgrade steps](MIGRATION.md), then run `/engineering-fabric:setup` o
 
 ## Known limits
 
-Tested with Claude Code on Windows 11. macOS is untested.
+Tested with Claude Code on Windows 11 and Ubuntu 26.04 (install, upgrade and rollback; no model runs on Ubuntu). The column-removal and rename steps were run on PostgreSQL 17. macOS is untested.
