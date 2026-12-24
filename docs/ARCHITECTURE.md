@@ -13,7 +13,7 @@ For people who want to understand or change Fabric. What it offers to users: [Ca
 
 | aim | how it is done | what it does not promise |
 |---|---|---|
-| Complete by itself | guidance, skills and reviewer are all in the plugin; no setup, no `CLAUDE.md` | hooks must be allowed; in GitHub Copilot the guidance does not arrive yet |
+| Complete by itself | guidance, skills and reviewer are all in the plugin; no setup, no `CLAUDE.md` | in Claude Code, hooks must be allowed |
 | Selective help | thirteen one-line descriptions name the work they are for; small work loads nothing | loading is the model's judgement |
 | Little always-on text | about 2,300 tokens, measured in Claude Code | |
 | Learning the business first | `discover-requirements`: look, walk one real case, ask once | it does not know your rules or the law; it labels assumptions |
@@ -34,6 +34,7 @@ engineering-fabric/
   .claude-plugin/marketplace.json   one plugin, relative source
   core/                             the plugin, and all that is installed
     hooks/    one start-up hook and the guidance it prints
+    rules/    the same guidance for GitHub Copilot
     skills/   five of our own, eight adapted from other projects, and setup
     agents/   qa-reviewer
   docs/         these documents
@@ -52,7 +53,7 @@ engineering-fabric/
 |---|---|---|
 | skills (`SKILL.md`, `references/`, `templates/`, `scripts/`) | the method, in the Agent Skills format | no; plain markdown and small scripts |
 | agent (`core/agents/qa-reviewer.md`) | the independent tester, with its whole method | Claude Code's agent format, which GitHub Copilot also reads |
-| guidance (`core/hooks/`) | principles, how to choose skills, what wins | the text no; the hook works in Claude Code, and in Codex after approval |
+| guidance (`core/hooks/`, `core/rules/`) | principles, how to choose skills, what wins | the text no; the hook is for Claude Code, the rule for GitHub Copilot |
 | `setup` skill, optional | compatibility report, removes the block of earlier versions | uses Claude Code paths |
 
 What each tool does with each layer, and how we know: [Compatibility](COMPATIBILITY.md).

@@ -4,6 +4,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { RULE, lf, ruleFor } from './sync-guidance.mjs';
 const core = resolve(process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), '..', 'core'));
 const bad = []; const need = (ok, what) => { if (!ok) bad.push(what); };
 const read = (...p) => readFileSync(join(core, ...p), 'utf8');
@@ -19,6 +20,11 @@ need(JSON.stringify(readdirSync(join(core, 'hooks')).sort()) === '["guidance.md"
 const text = read('hooks', 'guidance.md');
 need(text.length < 9000, `guidance is ${text.length} characters; Claude Code cuts it at 10,000`);
 need(/^[\n\x20-\x7e]*$/.test(text.replace(/\r\n/g, '\n')), 'guidance must be plain ASCII, so every shell prints it unchanged');
+
+// GitHub Copilot ignores what the hook prints; it reads the same text as a plugin rule. One text, two ways in.
+const hasRule = existsSync(join(core, 'rules', RULE));
+need(hasRule && JSON.stringify(readdirSync(join(core, 'rules'))) === JSON.stringify([RULE]), `rules/ must hold only ${RULE}`);
+need(hasRule && lf(read('rules', RULE)) === ruleFor(text), `rules/${RULE} must be its header and an exact copy of hooks/guidance.md: run node tools/sync-guidance.mjs`);
 
 // 2. skills taken from other projects carry their licence
 const skills = readdirSync(join(core, 'skills'));

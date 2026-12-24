@@ -10,7 +10,7 @@
     {
       "name": "engineering-fabric",
       "source": "./core",
-      "description": "Install once: working guidance, 13 skills Claude picks by itself, and one independent QA reviewer. No setup."
+      "description": "Install once: working guidance, 13 skills the agent picks by itself, and one independent QA reviewer. No setup."
     }
   ]
 }

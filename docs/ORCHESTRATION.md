@@ -11,7 +11,7 @@ This is selective coordination by guidance. No coordinator runs first, there is 
 
 ## How the guidance arrives
 
-This is how it works in **Claude Code**. In GitHub Copilot the guidance does not arrive by itself yet: [what to do](COMPATIBILITY.md#github-copilot).
+This is how it works in **Claude Code**. GitHub Copilot reads the same text as a plugin rule, which stays in its instructions for the whole session: [Compatibility](COMPATIBILITY.md#github-copilot).
 
 Claude Code does not load a `CLAUDE.md` from a plugin, so the plugin has one start-up hook. It prints the file and does nothing else: no model call, no network, no installed program.
 

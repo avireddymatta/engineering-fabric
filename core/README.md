@@ -5,6 +5,7 @@ The installed part of [Engineering Fabric](https://github.com/avireddymatta/engi
 ## What this plugin runs
 - Thirteen skills the agent may choose, `setup` and one agent definition: plain text, loaded by your coding agent. No servers.
 - `hooks/hooks.json`: one start-up hook that prints `hooks/guidance.md`. No model call, no network, no installed program.
+- `rules/engineering-fabric.mdc`: the same text for GitHub Copilot, which reads it as a rule. Claude Code does not load it.
 - `skills/ai-and-analytics/scripts`: two checks (metric definitions, forecast backtest) that run only when started.
 - `skills/database-change/scripts`: SQL examples and read-only health queries. Nothing runs them for you.
 - `skills/setup/scripts/*.mjs`: run only when you ask. `orchestration.mjs` removes the marked block of an earlier version from a `CLAUDE.md` after a dry run and keeps a backup; `doctor.mjs` only reads.

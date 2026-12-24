@@ -76,14 +76,14 @@ There is no command to learn. The agent sees a short guidance text and one line 
 
 **An independent reviewer.** The `qa-reviewer` agent tests finished work from your business rules and reports only defects it can show. It starts when you ask, or once after a large change with serious consequences.
 
-It is text, one agent definition and a few check scripts that run only when started. One hook prints the guidance at session start. No telemetry, no network connections of its own. Details: [capabilities](docs/CAPABILITIES.md) · [security](SECURITY.md).
+It is text, one agent definition and a few check scripts that run only when started. The guidance arrives through one start-up hook in Claude Code and through a rule file in GitHub Copilot. No telemetry, no network connections of its own. Details: [capabilities](docs/CAPABILITIES.md) · [security](SECURITY.md).
 
 ## Install
 
 | tool | skills | reviewer | guidance | status |
 |---|---|---|---|---|
 | **Claude Code** | yes | yes | yes | **Supported.** Tested with real models on Windows 11 and Ubuntu |
-| **GitHub Copilot CLI and VS Code** | yes | yes | **not yet**, one manual step | **Partial.** Checked with Copilot's own program and a stand-in model; not yet used for real work |
+| **GitHub Copilot CLI and VS Code** | yes | yes | yes | **New.** Checked with Copilot's own program and a stand-in model; not yet used for real work |
 | **Copilot coding agent on github.com** | not tried | not tried | not tried | **Unverified** |
 | **OpenAI Codex** | by name only | no | after you approve the hook | **Not supported**, but it installs |
 
@@ -103,8 +103,6 @@ copilot plugin install engineering-fabric@engineering-fabric
 ```
 
 **GitHub Copilot in VS Code:** command palette, **Chat: Install Plugin from Source**, then `avireddymatta/engineering-fabric`.
-
-For Copilot, also copy the text of [`guidance.md`](core/hooks/guidance.md) into your project's `AGENTS.md`. Without it the skills work, but the agent does not get the advice on when to combine them.
 
 Start a new session and ask: *"Which Engineering Fabric skills do you have?"* It works with or without a `CLAUDE.md` and never edits yours by itself. This is a release candidate.
 

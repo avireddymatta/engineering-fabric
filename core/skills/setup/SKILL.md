@@ -7,6 +7,8 @@ argument-hint: "[user | project]"
 
 # Engineering Fabric setup: look first, change only with a yes
 
+For Claude Code only: the scripts look at its files. In another coding agent say so and stop; nothing needs to be set up there.
+
 A new installation needs nothing from this skill: the plugin gives its guidance itself at session start. The scripts change nothing without `--apply` and need Node 18 or later.
 
 ## 1. Look (read-only)

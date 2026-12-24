@@ -1,6 +1,6 @@
 # Security
 
-Engineering Fabric ships text, a few small scripts and one hook. At session start the hook prints a text file from the plugin, `hooks/guidance.md`, so that the agent reads it. It runs no other code, calls no model and uses no network; `tools/check-package.mjs` fails if that changes. GitHub Copilot runs the same hook but ignores what it prints. Treat it like any code you let run in your editor.
+Engineering Fabric ships text, a few small scripts and one hook. At session start the hook prints a text file from the plugin, `hooks/guidance.md`, so that the agent reads it. It runs no other code, calls no model and uses no network; `tools/check-package.mjs` fails if that changes. GitHub Copilot runs the same hook but ignores what it prints; it reads the same text from `rules/engineering-fabric.mdc`. Treat it like any code you let run in your editor.
 
 ## What it can do
 

@@ -1,8 +1,10 @@
 # Compatibility
 
-What works in Claude Code, GitHub Copilot and OpenAI Codex with version 0.3.0-rc.2. Checked on 24 December 2026; these tools change quickly.
+What works in Claude Code, GitHub Copilot and OpenAI Codex. Checked on 24 December 2026; these tools change quickly.
 
-**In short:** Claude Code is supported. GitHub Copilot gets the skills and the reviewer, but the guidance needs one manual step. Codex is not supported, although the plugin installs there. Real work has been done with Claude Code only.
+This page describes the current source. **The release 0.3.0-rc.2 does not yet bring the guidance to Copilot**; the next one will.
+
+**In short:** Claude Code is supported. GitHub Copilot gets the guidance, the skills and the reviewer; that is tested, but real work is still to come. Codex is not supported, although the plugin installs there. Real work has been done with Claude Code only.
 
 ## How to read this page
 
@@ -15,6 +17,8 @@ What works in Claude Code, GitHub Copilot and OpenAI Codex with version 0.3.0-rc
 
 Tested versions, all on Windows 11: Copilot's program 1.0.125, the one inside VS Code 1.151, and Codex CLI 0.180.0-alpha.5.1. The stand-alone Copilot CLI was not installed; its column rests on that same program.
 
+The tests for Claude Code and Copilot can be repeated without an account or cost: `node tools/check-agents.mjs`.
+
 ## What works
 
 | | Claude Code | Copilot CLI | Copilot in VS Code | Codex |
@@ -23,7 +27,7 @@ Tested versions, all on Windows 11: Copilot's program 1.0.125, the one inside VS
 | 14 skills found | yes, used | yes, tested | yes, read in code | yes, tested |
 | The model sees each skill's description | yes, used | yes, tested | yes, read in code | **no**, names only by default; tested |
 | `setup` only when you type it | yes, used | yes, tested | yes, read in code | **no**, listed like the others; tested |
-| Guidance at session start | yes, used | **no**, tested | **no**, read in code | after you approve the hook, tested |
+| Guidance, exactly once | yes, used | yes, tested | yes, read in code | after you approve the hook, tested |
 | `qa-reviewer` agent | yes, used | yes, tested | yes, read in code | **no**, tested |
 | Update, switch off, uninstall | yes, used | yes, tested | yes, documented | not checked |
 
@@ -40,14 +44,20 @@ copilot plugin marketplace add avireddymatta/engineering-fabric
 copilot plugin install engineering-fabric@engineering-fabric
 ```
 
-To stay on one version, add the tag to the first command: `avireddymatta/engineering-fabric#v0.3.0-rc.2`.
+To stay on one version, add its tag to the first command, for example `avireddymatta/engineering-fabric#v0.3.0-rc.2`. That version has no guidance for Copilot.
 
-**VS Code:** command palette, **Chat: Install Plugin from Source**. VS Code also finds plugins that you installed with Copilot CLI.
+**VS Code:** command palette, **Chat: Install Plugin from Source**, then `avireddymatta/engineering-fabric` or a local folder. VS Code also finds plugins that you installed with Copilot CLI.
 
-**Then add the guidance by hand.** Copilot ignores the plain text that our start-up hook prints. Copy the text of [`core/hooks/guidance.md`](../core/hooks/guidance.md) into the project's `AGENTS.md`, and copy it again after an update.
+**One text, two ways in.** Copilot ignores what our start-up hook prints, but reads rules from a plugin. So the plugin holds the same guidance as `core/hooks/guidance.md` and as `core/rules/engineering-fabric.mdc`. Each tool uses one. The second is made from the first by `tools/sync-guidance.mjs`, and `tools/check-package.mjs` fails when they differ.
+
+To check it, ask in a new session: *"What does your Engineering Fabric guidance say comes first?"* It should name quality, reliability and correctness. If not, update Copilot, or copy the text of [`core/hooks/guidance.md`](../core/hooks/guidance.md) into the project's `AGENTS.md`.
+
+To see whether a skill was used, look for a line such as **Read skill security** in the VS Code chat. In a new session, type `/` to list the skills or start one yourself.
 
 Good to know:
 
+- **Open a Git repository.** In a folder without Git, Copilot also reads the skills of every parent folder, up to your home folder (tested).
+- **Many other skills can push ours out.** Copilot gives all skill descriptions together 15,000 characters and drops the rest, plugins last (tested). Ours need about 4,600. VS Code allows 30,000 (read in code). If skills are missing, remove personal ones you do not use, or raise the limit: the variable `SKILL_CHAR_BUDGET` for the CLI (tested), the setting `chat.copilot.skillCharBudget` in VS Code (read in code).
 - **A skill of the same name in your project replaces ours.** If both `.agents/skills` and `.claude/skills` hold one, Copilot takes the one in `.agents/skills`. Watch for old copies there.
 - **Copilot CLI does not update Fabric by itself.** Use `copilot plugin update engineering-fabric@engineering-fabric`.
 - **`setup` is for Claude Code.** It looks only at Claude Code's files.

@@ -4,7 +4,11 @@ All notable changes. Versions follow SemVer. Entries of earlier versions name fi
 
 ## Unreleased
 
-Documents and checks only. Skill instructions, hook and reviewer are unchanged.
+**GitHub Copilot gets the guidance.** `core/rules/engineering-fabric.mdc` holds the same text as the start-up hook, and the release check keeps both equal. In Claude Code nothing changes.
+
+- `tools/sync-guidance.mjs` makes that rule from `core/hooks/guidance.md`, the only place where the text is written.
+- `tools/check-agents.mjs` installs the plugin in the real programs of Claude Code and Copilot, with a stand-in model and temporary profiles, and checks installation, skills, guidance and reviewer.
+- `setup` says that it is for Claude Code only.
 
 - New README: shorter, with the state of each coding agent and how to install, update and uninstall.
 - `PRODUCT-VISION.md` holds the purpose only. How far we are, and what 0.3.0 needs, is in `docs/STATUS.md`.

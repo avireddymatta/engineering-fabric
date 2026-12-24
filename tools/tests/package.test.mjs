@@ -14,6 +14,8 @@ for (const [name, change, says] of [
   ['a hook that also fires on resume', (d) => edit(path.join(d, 'hooks', 'hooks.json'), (s) => s.replace('startup|clear', 'startup|resume|clear')), /startup, clear and compact/],
   ['a hook for subagents', (d) => edit(path.join(d, 'hooks', 'hooks.json'), (s) => s.replace('"SessionStart": [', '"SubagentStart": [], "SessionStart": [')), /only SessionStart/],
   ['guidance that would be cut', (d) => edit(path.join(d, 'hooks', 'guidance.md'), (s) => s + 'x'.repeat(9000)), /cuts it/],
+  ['a Copilot rule that differs from the guidance', (d) => edit(path.join(d, 'hooks', 'guidance.md'), (s) => s + 'one more line\n'), /exact copy/],
+  ['a missing Copilot rule', (d) => fs.rmSync(path.join(d, 'rules'), { recursive: true }), /rules\/ must hold/],
   ['a missing outside skill', (d) => fs.rmSync(path.join(d, 'skills', 'crewai'), { recursive: true }), /crewai/],
   ['a missing licence', (d) => fs.rmSync(path.join(d, 'skills', 'diagnosing-bugs', 'LICENSE')), /LICENSE/],
   ['a path to one computer', (d) => edit(path.join(d, 'hooks', 'guidance.md'), (s) => s + 'see C:' + '/Users/' + 'someone/notes\n'), /C:\/Users/],
