@@ -181,7 +181,9 @@ It is text, a few check scripts that run only when started, and one agent defini
 
 <br>
 
-Tested with Claude Code only. The skills are plain `SKILL.md` folders in the Agent Skills format, so Codex, GitHub Copilot and others may be able to read them, but we have not tried. The guidance, setup and the agent are specific to Claude Code.
+Built for and tested with Claude Code. We installed it in Codex and all 14 skills were found; there the start-up guidance needs your approval and the reviewer is missing. According to their documentation, GitHub Copilot CLI and Copilot in VS Code can install it and choose the skills, but the guidance does not arrive. Nobody has done real work with it outside Claude Code yet.
+
+Tool by tool, with what you can do about the gaps: [Other coding agents](docs/COMPATIBILITY.md).
 
 </details>
 
@@ -190,7 +192,7 @@ Tested with Claude Code only. The skills are plain `SKILL.md` folders in the Age
 | To | Read |
 |---|---|
 | Use it day to day | [Usage](docs/USAGE.md) · [All capabilities](docs/CAPABILITIES.md) |
-| Install, upgrade, go back | [Install](docs/INSTALL.md) · [Upgrade and go back](docs/MIGRATION.md) · [Changelog](CHANGELOG.md) |
+| Install, upgrade, go back | [Install](docs/INSTALL.md) · [Upgrade and go back](docs/MIGRATION.md) · [Other coding agents](docs/COMPATIBILITY.md) · [Changelog](CHANGELOG.md) |
 | Know what it is for, and how far it is | [Product vision](PRODUCT-VISION.md) · [What a stable release needs](docs/STABLE-RELEASE-READINESS.md) · [Feedback from real work](docs/FEEDBACK.md) |
 | Check our claims | [Evidence](docs/EVIDENCE.md) · [Security](SECURITY.md) |
 | Understand or change it | [Architecture](docs/ARCHITECTURE.md) · [How skills are chosen](docs/ORCHESTRATION.md) · [Sources and alternatives](docs/UPSTREAM.md) · [Extending](docs/EXTENDING.md) · [Contributing](CONTRIBUTING.md) |

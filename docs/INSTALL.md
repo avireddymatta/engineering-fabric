@@ -37,6 +37,8 @@ Not needed for a clean installation. To look for conflicts, run `/engineering-fa
 - **Older Fabric plugins** that are still installed. They no longer exist and get no updates.
 - **Existing agents, MCP servers, permissions.** Untouched. CodeGraph, language servers or plain search are used if present, never installed.
 
+**Using Codex or GitHub Copilot?** See [COMPATIBILITY.md](COMPATIBILITY.md).
+
 ## Reference files and permissions
 
 Skills read their own `references/` folder, outside your project, so Claude Code may ask. To avoid prompts add one read-only rule yourself, scoped to the installed plugin folder; the doctor prints the exact line. Without the rule Claude Code asks or refuses; the skill still works from its short text. Engineering Fabric never edits your permissions.
@@ -61,5 +63,6 @@ That removes everything, guidance included: nothing was written anywhere else. D
 | No skill is ever loaded | often right. On a risky change, check `claude plugin list`, that you started a new session, and that hooks are not switched off (`disableAllHooks`) |
 | A change after install or update is not visible | start a new session, or `/reload-plugins` |
 | "Permission denied" for a `references/` file | see "Reference files and permissions" above |
+| Every message in one large repository starts slowly | probably a prompt hook of another tool; Fabric has none. A code index tool may search the whole folder on each message until the repository is indexed. Time each hook before you change a time limit |
 | Two skills with the same job | keep one. The project's own skill wins |
 | Setup says the block is damaged or doubled | it changes nothing in that case. Repair the two marker lines by hand, then run it again |

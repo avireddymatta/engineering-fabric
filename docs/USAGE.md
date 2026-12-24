@@ -26,6 +26,18 @@
 | **Difficult defect** | "Totals are sometimes wrong after a cancel. Find the cause before changing anything." | `diagnosing-bugs`: a way to reproduce it first, then the cause, then the fix |
 | **Screens or documents** | "Build the dispatch screen in our design system." | Works without Fabric: your design system and the project's rules lead |
 
+## What we did with it ourselves
+
+Upkeep around Fabric in December 2026, on a Windows laptop and an Ubuntu server with two large existing applications. These are examples of the work, not measurements of Fabric.
+
+| situation | what we did | what we learned |
+|---|---|---|
+| **Two computers on different old versions** | Backed up, removed the old plugins and the block in `CLAUDE.md`, installed the published version, compared every file with the release | Rehearse going back before you need it, and not from your home folder: that changed the live settings ([steps](MIGRATION.md)) |
+| **Messages took 4 to 30 seconds to start in one repository** | Timed every hook. A code index tool searched the whole folder on each message because the repository had no index. We made the index | About 1 second afterwards. A longer time limit would have hidden the cause |
+| **Skills and guides named folders on one laptop** | Replaced them with paths that start at the repository, then checked each reference on both computers | An agent on another computer follows a wrong path without complaint |
+| **The same project in several coding agents** | Read each tool's rules and tried what could be tried without a model | One full instruction file and a short pointer to it; two copies had already drifted ([details](COMPATIBILITY.md)) |
+| **"Is it committed?"** | A command ended without error although the commit inside it had been refused | Look at the commit itself, not at the last line of a script |
+
 ## With a repository that has its own rules
 
 The project's `CLAUDE.md` and skills win. Fabric adds a risk rule only where the project says nothing. If both have a skill for the same thing, use the project's. Put a rule that must never be broken in a test or a project hook, not in a skill.

@@ -45,7 +45,7 @@ engineering-fabric/
 | guidance (`core/hooks/`) | principles, how to choose skills, what wins | the text no, the hook yes |
 | `setup` skill, optional | compatibility report, removes the block of earlier versions | uses Claude Code paths |
 
-The skills follow the Agent Skills layout, so another host that reads that layout can use them. Compatibility has been checked only with Claude Code; nothing is claimed for other hosts.
+The skills follow the Agent Skills layout, so another host that reads that layout can use them. Real work has been tested only in Claude Code. What Codex and GitHub Copilot do with each layer: [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ## What is deliberately not here
 

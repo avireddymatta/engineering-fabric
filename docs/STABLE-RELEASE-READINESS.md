@@ -11,6 +11,7 @@ No test campaign is planned. The evidence comes from ordinary development and fr
 | **Real use** | used for normal work in at least two different applications over several weeks, including at least one large feature with approvals, stock, money or access rights | not started |
 | **Reliability** | no session broken by the plugin; the guidance arrives once in long, compacted and cleared sessions; no unresolved serious defect | good in short tests; long real sessions not yet seen |
 | **Compatibility** | works beside each project's own rules, skills and hooks; every conflict found is solved or documented | two existing applications tried once each |
+| **Other coding agents** | not required for 0.3.0; what is known is written down and nothing more is claimed | [written down](COMPATIBILITY.md) for Codex and GitHub Copilot |
 | **Choice of skills** | the notes show no repeated case of a needed skill staying silent, or of one starting without need | 10 of 10 and 2 of 2, single runs |
 | **Working together** | several skills, project skills and the reviewer add to each other without repeating work | one large task |
 | **Engineering results** | the notes hold real examples of rules found, defects prevented and defects escaped; no sign that Fabric makes results worse | 0.2 only |
