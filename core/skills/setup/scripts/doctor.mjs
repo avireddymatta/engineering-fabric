@@ -44,17 +44,20 @@ const competing = others.filter((k) => /superpowers/i.test(k));
 if (competing.length) say(`  ${competing.join(', ')} injects its own "invoke skills first" text at session start. Two routers can double the process. Choose one; Engineering Fabric does not disable it for you.`);
 const userHooks = Object.keys(settings.hooks || {});
 say(`user-level hook events in settings.json: ${userHooks.length ? userHooks.join(', ') : 'none'}`);
-say('Engineering Fabric adds no hooks.');
+const hooksOff = settings.disableAllHooks === true;
+say(hooksOff ? 'Engineering Fabric has one hook, which gives its guidance at session start, but "disableAllHooks" is on: the guidance does not arrive. The skills still work.' : 'Engineering Fabric has one hook: it prints its own guidance text at session start. A company policy can still block it.');
 const installed = readJson(path.join(cfg, 'plugins', 'installed_plugins.json'));
 const retired = [...new Set([...enabled, ...Object.keys((installed && installed.plugins) || {})])].filter((k) => /^engineering-fabric-/.test(k)).sort();
 if (retired.length) say(`older Engineering Fabric plugins still installed or enabled: ${retired.join(', ')}\n  They were removed in 0.3 and get no updates. Uninstall them yourself, or stay on 0.2.0-rc.1 if you use them.`);
 
 // 3. CLAUDE.md
 const has = (f) => fs.existsSync(f) && BLOCK.test(fs.readFileSync(f, 'utf8'));
-// Current means: the same text the installer would write. An older block names skills that no longer exist.
+// The plugin gives this text itself, so a block is a second copy, or an old one that names skills that no longer exist.
 const flat = (s) => (s.match(/<!-- engineering-fabric:orchestration[^]*?<!-- end engineering-fabric:orchestration -->/) || [''])[0].replace(/\r\n/g, '\n').trim();
-const current = flat(fs.readFileSync(path.join(here, '..', 'references', 'orchestration.md'), 'utf8'));
-const blockState = (f) => !has(f) ? 'absent' : flat(fs.readFileSync(f, 'utf8')) === current ? 'present' : 'present but OUTDATED (from another version, or edited by hand; it may name skills that no longer exist). Replace it: orchestration.mjs add --target user|project';
+const inner = (s) => flat(s).split('\n').slice(1, -1).join('\n').trim();
+const current = fs.readFileSync(path.join(pluginRoot, 'hooks', 'guidance.md'), 'utf8').replace(/\r\n/g, '\n').trim();
+const REMOVE = 'Remove it: orchestration.mjs remove --target user|project';
+const blockState = (f) => !has(f) ? 'absent, as it should be' : inner(fs.readFileSync(f, 'utf8')) !== current ? `present and OUTDATED (from another version, or edited by hand; it may name skills that no longer exist). ${REMOVE}` : hooksOff ? 'present, needed because hooks are off' : `present, a second copy of what the plugin already gives. ${REMOVE}`;
 say(`\norchestration block in user CLAUDE.md: ${blockState(path.join(cfg, 'CLAUDE.md'))}`);
 if (project) say(`orchestration block in project CLAUDE.md: ${blockState(path.join(project, 'CLAUDE.md'))} (project CLAUDE.md exists: ${fs.existsSync(path.join(project, 'CLAUDE.md'))})`);
 if (project && fs.existsSync(path.join(project, '.claude', 'settings.json'))) say('project has its own .claude/settings.json: its permissions and hooks are untouched and combine with user-level ones.');

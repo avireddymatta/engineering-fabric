@@ -6,18 +6,18 @@ What we tested, what came out, and what it does not show. Tests ran from 21 to 2
 
 ## What this says about 0.3
 
-**0.3 was not run through these tests again.** It has five of the seven skills. Their text is close to 0.2: two have new names and descriptions, and a few rules were added or corrected. The short block and the reviewer's trigger have changed more. So the gains below should carry over, but that is a reasoned expectation, not a measurement. The reviewer now holds the testing method that was a separate skill; its new text has not been tried on a real build.
+**0.3 was not run through these tests again.** It has five of the seven skills. Their text is close to 0.2: two have new names and descriptions, and a few rules were added or corrected. The guidance and the reviewer's trigger have changed more, and eight adapted skills are new. So the gains below should carry over, but that is a reasoned expectation, not a measurement. The reviewer now holds the testing method that was a separate skill; its new text has not been tried on a real build.
 
-What was checked on 0.3, without a model: [release notes](RELEASE-NOTES-0.3.0-rc.1.md#what-was-checked).
+What was checked on 0.3, without a model: [release notes](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked).
 
 **Always-on text**, measured on 24 December 2026 from the input size Claude Code reported for a one-word request (Sonnet 5.6, one run per row, the plain run repeated: 2 tokens apart):
 
 | | plugin | block | together |
 |---|---|---|---|
 | 0.2 | 671 | 356 | 1,027 |
-| 0.3 (estimate, see below) | about 590 | about 610 | about 1,200 |
+| 0.3 | about 1,340 | about 950 | about 2,300 |
 
-The 0.3 row was not measured with a request: the plugin part is what `/context` lists, and the block is estimated from its length at the same rate as the 0.2 block. In 0.2 the block was counted by its text. The figure of 1,120 for 0.2 further down was taken in another way, so compare only within a table.
+The 0.3 row comes from Claude Code's own `/context` report in a clean configuration: the lines of the skills and the agent, and the guidance the hook gives, by the difference with the hook removed. In 0.2 the block was counted by its text. The figure of 1,120 for 0.2 further down was taken in another way, so compare only within a table.
 
 **No outside project was ever part of a comparison.** All runs compare Fabric with plain Claude. Nothing here says Fabric is better or worse than another skill collection.
 

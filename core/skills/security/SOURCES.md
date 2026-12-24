@@ -48,3 +48,5 @@ Several techniques in this skill (scope each lookup by the caller in the query, 
 0.2.0: `SKILL.md` was rewritten as a short original text; the earlier text moved unchanged to `references/full-guide.md`, and the sources above apply to it.
 
 0.3.0: the longer guides no longer point to skills that left the project. Rows above that name such a skill are history.
+
+0.3.0-rc.2: compared again with addyosmani/agent-skills `security-and-hardening` at 702dac3bb2282d8c88c003acb15070e21331cd08. Its trigger covered logins, sessions, uploads and personal data, and ours did not. The description, the misuse question and points 7 and 8 were widened in our own words.

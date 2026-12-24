@@ -7,12 +7,12 @@ test('every skill is listed and the counts per plugin are right', () => {
   assert.ok(doc.includes(`${plugins.reduce((s, p) => s + p.names.length, 0)} skills`));
   assert.deepEqual(plugins.map((p) => p.dir), ['core']);
 });
-test('one agent that carries its own method, and no hooks', () => {
-  assert.deepEqual(fs.readdirSync(path.join(root, 'core/agents')), ['qa-reviewer.md']); assert.ok(!fs.existsSync(path.join(root, 'core/hooks')));
+test('one agent that carries its own method', () => {
+  assert.deepEqual(fs.readdirSync(path.join(root, 'core/agents')), ['qa-reviewer.md']);
   const agent = read('core/agents/qa-reviewer.md'); for (const row of ['good', 'bad', 'breaking', 'limits', 'people', 'neighbours']) assert.ok(agent.includes('\n| ' + row + ' | '), row);
 });
-test('the block names every risk skill and nothing else', () => {
-  const block = read('core/skills/setup/references/orchestration.md'), p = plugins[0], named = [...block.matchAll(/`([a-z-]+)`/g)].map((m) => m[1]).sort();
+test('the guidance names every skill Claude may choose, and the reviewer, and nothing else', () => {
+  const text = read('core/hooks/guidance.md'), p = plugins[0], named = [...text.matchAll(/`([a-z-]+)`/g)].map((m) => m[1]).sort();
   assert.deepEqual(named, [...p.names.filter((n) => !p.byName.includes(n)), 'qa-reviewer'].sort());
 });
 test('README graphics are current and the README names the released version', () => {

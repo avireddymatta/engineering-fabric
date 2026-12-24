@@ -39,7 +39,7 @@ function frontmatter(text) {
 }
 
 // names that are valid targets of "the `x` skill": this repository, other well-known skills and harness built-ins
-const known = new Set(['code-review', 'simplify', 'security-review', 'init', 'loop', 'schedule', 'run', 'ship', 'steward', 'claude-api', 'update-config', 'frontend-design']);
+const known = new Set(['code-review', 'simplify', 'security-review', 'init', 'loop', 'schedule', 'run', 'ship', 'steward', 'claude-api', 'update-config', 'frontend-design', 'claude-api']);
 const skills = listSkills();
 for (const s of skills) known.add(path.basename(s.dir));
 
@@ -67,7 +67,9 @@ for (const s of skills) {
     if (!explicit && !/\bNot for\b/.test(fm.description)) warn(f, 'description has no "Not for" clause');
   }
   const lines = text.split(/\r?\n/).length, words = body.split(/\s+/).filter(Boolean).length;
-  const maxLines = 150, maxWords = 1800;
+  // A skill adapted from another project carries that project's licence file and keeps its length.
+  const adapted = fs.existsSync(path.join(s.dir, 'LICENSE'));
+  const maxLines = adapted ? 420 : 150, maxWords = adapted ? 2800 : 1800;
   if (lines > maxLines) err(f, `SKILL.md has ${lines} lines > ${maxLines}`);
   if (words > maxWords) err(f, `SKILL.md has ${words} words > ${maxWords}`);
   if (!fs.existsSync(path.join(s.dir, 'SOURCES.md'))) err(s.dir, 'no SOURCES.md (list upstream sources with commit and license, or "original")');

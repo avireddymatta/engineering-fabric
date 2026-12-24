@@ -1,74 +1,81 @@
 # Capabilities: what is inside and how it works
 
-Engineering Fabric 0.3 is one Claude Code plugin with 6 skills, 1 reviewer agent and no hooks. It is mostly plain text that Claude reads at the right moment. Nothing runs in the background.
+Engineering Fabric 0.3 is one Claude Code plugin with 14 skills, 1 reviewer agent and one small start-up hook. It is mostly plain text that Claude reads at the right moment. Nothing runs in the background.
 
-**Does it download other public skills? No.** Installing it copies this plugin only. It does not fetch, install or connect anything else, then or later.
+**One installation is everything.** No setup command, no change to your `CLAUDE.md`, no other plugin. It does not download or connect anything else, then or later.
 
 ## How it works
 
-1. **You install the plugin.** Claude Code now knows its skills and its agent.
-2. **You run `/engineering-fabric:setup` once.** It checks for conflicts with what you already have. If you say yes, it adds a short block to your `CLAUDE.md`.
-3. **You ask for work as usual.** You do not name a skill. In every session Claude sees only the block and one line for each skill and the agent, about 1,200 tokens in all.
-4. **Claude decides whether a risk is really there.** Most tasks load nothing. If the work touches, say, a refund, it reads the `business-rules-and-transactions` skill once, before editing. For a feature that many people or records depend on, it first thinks through the whole team's questions and may load several skills.
-5. **Claude does the work with its own judgement.** The skill adds a few rules about mistakes that are costly and easy to miss. A few longer guides are opened only for unusual cases.
-6. **An independent review** by the `qa-reviewer` agent starts when you ask, or once after a large change with serious consequences. Small work never starts it.
+1. **You install the plugin** and start a new session.
+2. **At the start, the plugin gives Claude its guidance**: care for quality first, look at the whole skill list, think like a whole team where it matters, let the project's own rules win. The hook prints one text file and does nothing else. It does so once per conversation, again after `/clear` and after Claude Code shortens a long conversation. A resumed session still has it.
+3. **You ask for work as usual.** You do not name a skill. Claude sees the guidance and one line per skill, about 2,300 tokens in all.
+4. **Claude decides what the work needs.** Small work loads nothing. A refund loads `business-rules-and-transactions`; a supplier approval may load three or four skills for different risks.
+5. **Claude does the work with its own judgement.** A skill adds rules about mistakes that are costly and easy to miss.
+6. **An independent review** by the `qa-reviewer` agent starts when you ask, or once after a large change with serious consequences.
 
-Example: *"Let customers cancel part of an order and get a refund."* Claude loads `business-rules-and-transactions`. The rules remind it that refunds together cannot exceed what was paid, that the same request sent twice pays once, and that another customer's order is refused exactly like one that does not exist.
-
-Skills are instructions, not locks: Claude can miss one. Keep your own tests, permissions and code review. More: [ORCHESTRATION.md](ORCHESTRATION.md).
+This is guidance, not a lock: Claude can miss a skill or a rule. Keep your own tests, permissions and code review. More: [ORCHESTRATION.md](ORCHESTRATION.md).
 
 ## What is inside
 
 | plugin | folder | skills | Claude chooses | you type the name |
 |---|---|---|---|---|
-| `engineering-fabric` | `core` | 6 | 5 | 1 |
+| `engineering-fabric` | `core` | 14 | 13 | 1 |
 
-### Five risk skills, chosen by Claude
+### Risks: our own skills
 
 | skill | loads when the work touches | say, for example | what it reminds Claude to check |
 |---|---|---|---|
-| `security` | who may see or do something, somebody's record, outside input | "Let area managers see orders of their depots" | an export, a list or an error message that gives away another person's data |
+| `security` | who may see or do something, somebody's record, logins, outside input, personal data | "Let area managers see orders of their depots" | an export, a list or an error message that gives away another person's data |
 | `business-rules-and-transactions` | limits, balances, approvals, status steps, cancellations, repeated requests, in any field | "A changed leave request must be approved again" | doing something twice, passing a limit, approving your own request, an approval that survives a change |
 | `database-change` | tables, migrations, constraints, stored data | "Make the email unique" | breaking existing rows, blocking a live table, no way back |
-| `ai-and-analytics` | a metric or forecast, or an AI feature that uses application data | "Add an assistant that answers stock questions" | invented figures, AI acting without a check, a page that fails when the AI service does |
+| `ai-and-analytics` | a metric or forecast, an AI feature on application data, or making one measurably better | "Add an assistant that answers stock questions" | invented figures, AI acting without a check, a page that fails when the AI service does |
 | `discover-requirements` | a business area with unspoken rules, or a decision only the owner can take | "We need hot work permits" | a tidy system built on a rule nobody confirmed |
 
-### Setup and the reviewer
+### Special work: skills adapted from other projects
+
+| skill | loads for | from |
+|---|---|---|
+| `diagnosing-bugs` | a bug that comes and goes, returns, or survived a first fix | Matt Pocock, with techniques from Superpowers |
+| `receiving-code-review` | review findings that are about to be acted on | Superpowers, rewritten shorter |
+| `performance-optimization` | something slow, or a speed target | Addy Osmani |
+| `api-and-interface-design` | an API, webhook or integration others depend on | Addy Osmani |
+| `accessibility-engineering` | checking or repairing the accessibility of a screen | Addy Osmani |
+| `observability-and-instrumentation` | logs, metrics, alerts, background jobs | Addy Osmani |
+| `crewai` | building with the CrewAI framework: 15 official guides behind one entry | CrewAI |
+| `claude-cookbooks` | worked examples for AI features on the Claude API: 17 examples | Anthropic |
+
+They are copies at a fixed commit, with their licence and a list of what we changed in each skill's `SOURCES.md`. AutoResearch's way of improving by experiment is in `ai-and-analytics`, in our own words.
+
+**What does not come with them:** CrewAI itself, Python, a Claude API key, a database or browser tools. A project that uses those brings its own.
+
+### The reviewer and setup
 
 | part | how | what it does |
 |---|---|---|
-| `setup` (skill) | type `/engineering-fabric:setup` | reports conflicts and older versions; adds, replaces or removes the `CLAUDE.md` block, only after a yes |
 | `qa-reviewer` (agent) | "Get an independent review of this", or by itself once after large, consequential work | tests finished work in its own context: good, bad, breaking, boundary and people cases, starting from your request and business rules. It reports only defects it can show |
+| `setup` (skill, optional) | type `/engineering-fabric:setup` | reports conflicts, and removes the `CLAUDE.md` block of an earlier version after a yes |
 
 The reviewer is told not to change project files, but it has file and shell tools, so this is an instruction and not a lock.
 
+### Left to others
+
+Planning, `/code-review` and `/simplify` are built into Claude Code. How screens look is decided by your project's design system. Your project's own skills and instructions always win.
+
 ### Small scripts
 
-They need Node 18 or later, except the SQL files, and run only when you or Claude start them.
+They run only when you or Claude start them. The guidance and the skills need none of them.
 
-| where | what |
-|---|---|
-| `setup/scripts` | the conflict report and the block installer |
-| `ai-and-analytics/scripts` | a check of metric definitions and a forecast backtest |
-| `database-change/scripts` | PostgreSQL examples and health queries |
-
-The test probes in `tools/probes` are for maintaining Fabric and are **not installed** ([what they do](../tools/probes/README.md)).
-
-## Internal and external skills
-
-| kind | what it is | how you get it |
+| where | what | needs |
 |---|---|---|
-| **Internal** | the 6 skills and the agent above | installed with the plugin |
-| **Outside ideas, already inside** | our skills restate good ideas from public projects. Two SQL example files are copied, with their licence. All of it is already in this repository | nothing to do; [sources and licences](UPSTREAM.md#where-the-five-skills-come-from) |
-| **Outside tools we suggest** | separate projects for work Fabric leaves out: hard bugs, public APIs, visual design, documents | you choose and install each one yourself; [the list](UPSTREAM.md#good-tools-for-what-fabric-does-not-do) |
-| **Built into Claude Code** | planning, `/code-review`, `/simplify`, `/security-review` | already there |
-| **Your own** | skills you or your project already have | untouched; your project's instructions win |
-
-Our copies do not follow the public projects by themselves. A maintainer can run a read-only check to see what changed there, reads it, and takes only what is useful. You receive that as a new Fabric version.
+| `setup/scripts` | the conflict report and removal of an old block | Node 18 |
+| `ai-and-analytics/scripts` | a check of metric definitions and a forecast backtest | Node 18 |
+| `database-change/scripts` | PostgreSQL examples and health queries | PostgreSQL |
+| `accessibility-engineering/scripts` | automated page checks; downloads two npm tools, so Claude is told to ask first | Bash, npx |
+| `diagnosing-bugs` | a template for steps a person must do, and a finder for tests that spoil each other | Bash |
 
 ## What the tests showed
 
-Version 0.2 was compared with plain Claude in small tests. **0.3 was not compared again;** its skill texts are nearly the same.
+Version 0.2 was compared with plain Claude in small tests. **0.3 was not compared again.**
 
 | part | result |
 |---|---|
@@ -77,5 +84,6 @@ Version 0.2 was compared with plain Claude in small tests. **0.3 was not compare
 | `ai-and-analytics` | clear gain for AI features; none shown for metrics |
 | `discover-requirements` | likely gain, few runs |
 | `qa-reviewer` | found real faults on two large builds; no gain shown on small ones. Its 0.3 text has not been tried on a real build |
+| the eight adapted skills | chosen for their content; **no gain measured** |
 
-Details and limits: [EVIDENCE.md](EVIDENCE.md). What earlier versions had and how to get it back: [MIGRATION.md](MIGRATION.md#what-was-removed-in-03-and-how-to-get-it-back).
+Details and limits: [EVIDENCE.md](EVIDENCE.md). What earlier versions had: [MIGRATION.md](MIGRATION.md#what-was-removed-in-03-and-how-to-get-it-back).

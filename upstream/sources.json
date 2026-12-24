@@ -4,8 +4,8 @@
   "sources": {
     "addyosmani-agent-skills": {
       "url": "https://github.com/addyosmani/agent-skills.git",
-      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
-      "commit_date": "2026-12-19T10:46:24-08:00",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "commit_date": "2026-12-22T14:03:08-08:00",
       "root_license_files": [
         "LICENSE"
       ],
@@ -32,8 +32,8 @@
     },
     "mattpocock-skills": {
       "url": "https://github.com/mattpocock/skills.git",
-      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-      "commit_date": "2026-12-19T08:54:59Z",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "commit_date": "2026-12-23T14:30:31Z",
       "root_license_files": [
         "LICENSE"
       ],
@@ -145,6 +145,34 @@
         ]
       },
       "reference_only": true
+    },
+    "crewaiinc-skills": {
+      "url": "https://github.com/crewAIInc/skills.git",
+      "commit": "bd887f342be7743b59f1f2dc955dc035c180b5b2",
+      "commit_date": "2026-12-15T08:59:45-08:00",
+      "root_license_files": [
+        "LICENSE"
+      ],
+      "license_headers": {
+        "LICENSE": [
+          "MIT License",
+          "Copyright (c) 2026 crewAI, Inc."
+        ]
+      }
+    },
+    "anthropics-claude-cookbooks": {
+      "url": "https://github.com/anthropics/claude-cookbooks.git",
+      "commit": "6456e20168a6041444f863c702f8b742497b27a1",
+      "commit_date": "2026-12-15T13:39:55-05:00",
+      "root_license_files": [
+        "LICENSE"
+      ],
+      "license_headers": {
+        "LICENSE": [
+          "MIT License",
+          "Copyright (c) 2023 Anthropic"
+        ]
+      }
     }
   }
 }

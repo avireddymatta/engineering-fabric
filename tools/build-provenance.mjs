@@ -12,7 +12,7 @@ const LIB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ALIASES = {
   addyosmani: 'addyosmani-agent-skills', 'addy': 'addyosmani-agent-skills',
   ecc: 'affaan-m-ecc', affaan: 'affaan-m-ecc', pocock: 'mattpocock-skills', mattpocock: 'mattpocock-skills',
-  ponytail: 'dietrichgebert-ponytail', superpowers: 'obra-superpowers', obra: 'obra-superpowers',
+  ponytail: 'dietrichgebert-ponytail', superpowers: 'obra-superpowers', obra: 'obra-superpowers', crewai: 'crewaiinc-skills',
   'link7373/agentic-bi-team': 'link7373-agentic-bi-team', 'link7373': 'link7373-agentic-bi-team', 'dbt-labs/dbt-agent-skills': 'dbt-labs-dbt-agent-skills',
   'mmccalla/coding-agent-skill-library': 'mmccalla-coding-agent-skill-library', 'onewave-ai/claude-skills': 'onewave-ai-claude-skills', 'borghei/claude-skills': 'borghei-claude-skills',
 };
@@ -39,6 +39,7 @@ function detectSource(text, ids) {
 
 function classify(rowText, firstCell) {
   const t = rowText.toLowerCase();
+  if (/\bcopied, then adapted\b/.test(t)) return 'copied-adapted';
   // "none verbatim" and "nothing here is copied verbatim" say the opposite
   if (/\bverbatim\b/.test(t.replace(/\b(nothing|none|not|no text)\b[^|;.]*\bverbatim\b/g, ''))) return 'copied-verbatim';
   if (/\bmerg(ed|e)\b/.test(t)) return 'merged';

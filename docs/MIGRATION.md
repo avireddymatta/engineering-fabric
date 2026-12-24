@@ -1,13 +1,13 @@
 # Upgrade, go back, recover a removed part
 
-**Why it needs care:** the block in your `CLAUDE.md` names skills. The 0.1 block names `engineering-workflow`; the 0.2 block names `ui-engineering` and `testing`. None of them exists in 0.3. Change the plugin and the block together.
+**Why it needs care:** 0.1 and 0.2 put a block in your `CLAUDE.md`. It names skills that are gone. Since 0.3 the plugin gives its guidance itself, so the block should go.
 
 ## Upgrade from 0.1 or 0.2
 
 1. Back up `~/.claude/settings.json`, `~/.claude/CLAUDE.md`, `~/.claude/plugins/installed_plugins.json` and `~/.claude/plugins/known_marketplaces.json`.
 2. Uninstall every Fabric plugin in `claude plugin list`, packs included: `claude plugin uninstall <name>@engineering-fabric`. Then `claude plugin marketplace remove engineering-fabric`.
 3. `claude plugin marketplace add <source>` (the repository, a tag, or a local release folder), then `claude plugin install engineering-fabric@engineering-fabric`.
-4. In a new session run `/engineering-fabric:setup` and accept the new block. It replaces the old one and keeps every other line.
+4. In a new session run `/engineering-fabric:setup` and let it remove the old block. It keeps every other line. Until then the new guidance tells Claude to ignore the old block.
 5. Start a new session. Check with [USAGE.md](USAGE.md#did-it-load).
 
 Project `CLAUDE.md` files may hold an old block too: run setup there with `project`.
@@ -21,7 +21,7 @@ claude plugin marketplace add avireddymatta/engineering-fabric#v0.2.0-rc.1
 claude plugin install engineering-fabric@engineering-fabric
 ```
 
-Setup keeps `CLAUDE.md.fabric-backup` next to the file.
+Setup keeps `CLAUDE.md.fabric-backup` next to the file. 0.2 needs its block; 0.3 does not.
 
 ## What was removed in 0.3, and how to get it back
 

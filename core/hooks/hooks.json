@@ -1,0 +1,13 @@
+{
+  "description": "Prints guidance.md once per conversation: at the start, after /clear and after compaction. A resumed session still has it.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/guidance.md\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

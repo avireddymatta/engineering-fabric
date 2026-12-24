@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Add or remove Engineering Fabric's marked orchestration block in a CLAUDE.md. Dry run unless --apply.
+// Remove Engineering Fabric's marked block from a CLAUDE.md, or add it where hooks are not allowed. Dry run unless --apply.
+// Since 0.3 the plugin gives the same text at session start (hooks/guidance.md), so the block is normally not needed.
 // Usage: node orchestration.mjs add|remove --target user|project [--dir <project dir>] [--config <claude config dir>] [--apply]
 // Touches only a well-formed block: its begin and end markers each alone on their own line, once, outside code
 // fences. Anything half, duplicated or unclear: nothing is written and the script says why (exit 1).
@@ -30,7 +31,9 @@ const target = opts['--target'] || 'user';
 if (!['user', 'project'].includes(target)) usage();
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const block = fs.readFileSync(path.join(here, '..', 'references', 'orchestration.md'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+const guidance = path.join(here, '..', '..', '..', 'hooks', 'guidance.md');
+if (action === 'add' && !fs.existsSync(guidance)) stop(`Nothing was changed: ${guidance} is missing. Run the script from the installed plugin.`);
+const block = action === 'add' ? `<!-- engineering-fabric:orchestration v2. Managed block: re-run the setup script to update or remove it. -->\n${fs.readFileSync(guidance, 'utf8').replace(/\r\n/g, '\n').trim()}\n<!-- end engineering-fabric:orchestration -->` : '';
 const cfg = path.resolve(opts['--config'] || process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'));
 const file = target === 'user' ? path.join(cfg, 'CLAUDE.md') : path.join(path.resolve(opts['--dir'] || process.cwd()), 'CLAUDE.md');
 

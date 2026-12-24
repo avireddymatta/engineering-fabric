@@ -1,7 +1,7 @@
 {
   "name": "engineering-fabric",
-  "description": "Five short engineering skills that load only on their risk (access, data changes, business rules, AI and analytics, unfamiliar business areas) and one independent QA reviewer for large or consequential work. No hooks.",
-  "version": "0.3.0-rc.1",
+  "description": "The engineering team around your coding agent, in one plugin: working guidance given at session start, 13 skills Claude picks by itself (access, business rules, data changes, AI, requirements, hard bugs, performance, APIs, accessibility, monitoring, reviews, CrewAI, Claude API examples) and one independent QA reviewer. No setup needed.",
+  "version": "0.3.0-rc.2",
   "license": "Apache-2.0",
   "keywords": [
     "agent-skills",

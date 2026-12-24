@@ -1,2 +1,3 @@
 run-selftest\.mjs	10\.0\.0
 icon\.png	review by hand
+tool-use-validated\.md	johndoe@gmail\.com

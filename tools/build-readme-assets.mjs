@@ -61,9 +61,9 @@ function anatomy(c) {
   const chips = (y, list, w, o = {}) => list.map((s, i) => [`<rect x="${24 + i * (w + 10)}" y="${y}" width="${w}" height="40" rx="8" fill="${c.bg}" stroke="${o.stroke || c.line}" stroke-width="1.5" ${o.dash ? 'stroke-dasharray="5 4"' : ''}/>`, text(24 + i * (w + 10) + w / 2, y + 26, s, { size: 18, fill: c.ink, anchor: 'middle' })]);
   b.push(row(1, 84, 'Your project', 'CLAUDE.md, own skills, tests. It comes first'));
   b.push(row(97, 84, 'Claude Code, the agent', 'Plans, writes, debugs and tests with its own judgement'));
-  b.push(row(193, 116, 'Engineering Fabric core', '', { fill: c.soft, stroke: c.accent, color: c.accent }), chips(250, ['Short block', 'Five skills', 'Setup', 'QA reviewer'], 180, { stroke: c.accent }));
-  b.push(row(321, 84, 'Your other plugins, MCP servers and permissions', 'Not changed. Fabric adds no hooks and connects to nothing'));
-  return svg(800, 406, 'What Engineering Fabric adds', 'Layers from top to bottom: your project, which comes first; Claude Code; the Engineering Fabric core with a short block, five skills, setup and a QA reviewer; and your other tools, which are not changed.', b);
+  b.push(row(193, 116, 'Engineering Fabric core', '', { fill: c.soft, stroke: c.accent, color: c.accent }), chips(250, ['Guidance', '13 skills', 'QA reviewer', 'Setup, optional'], 180, { stroke: c.accent }));
+  b.push(row(321, 84, 'Your other plugins, MCP servers and permissions', 'Not changed. Fabric connects to nothing'));
+  return svg(800, 406, 'What Engineering Fabric adds', 'Layers from top to bottom: your project, which comes first; Claude Code; the Engineering Fabric core with its guidance, thirteen skills and a QA reviewer; and your other tools, which are not changed.', b);
 }
 
 function outcomes(c) {

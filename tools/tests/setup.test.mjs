@@ -98,13 +98,13 @@ test('D25: doctor reads settings.json with a BOM and warns about an invalid one'
   assert.match(node([doctor, '--config', cfg]).stdout, /WARNING: .*settings\.json is not readable JSON/);
 });
 
-test('doctor says when the CLAUDE.md block is from an older version, and only then', (t) => {
+test('doctor says when the CLAUDE.md block is old, and when it is a second copy', (t) => {
   const run = (body) => { const cfg = tmp(t, 'cfg'); write(path.join(cfg, 'CLAUDE.md'), body); return node([doctor], { env: { ...process.env, CLAUDE_CONFIG_DIR: cfg }, cwd: cfg }).stdout; };
-  const block = fs.readFileSync(at('core', 'skills', 'setup', 'references', 'orchestration.md'), 'utf8');
-  assert.match(run(`${BEGIN}\ninvoke the \`engineering-workflow\` skill first\n${END}\n`), /user CLAUDE\.md: present but OUTDATED/);
-  assert.match(run(`${BEGIN}\n- Asked to test something: \`testing\`.\n${END}\n`), /user CLAUDE\.md: present but OUTDATED/);
-  assert.match(run('I once used engineering-workflow.\n' + block), /user CLAUDE\.md: present\r?\n/);
-  assert.match(run('mine\r\n' + block.replace(/\r?\n/g, '\r\n')), /user CLAUDE\.md: present\r?\n/);
+  const block = `${BEGIN}\n${fs.readFileSync(at('core', 'hooks', 'guidance.md'), 'utf8').trim()}\n${END}\n`;
+  assert.match(run(`${BEGIN}\ninvoke the \`engineering-workflow\` skill first\n${END}\n`), /user CLAUDE\.md: present and OUTDATED/);
+  assert.match(run(`${BEGIN}\n- Asked to test something: \`testing\`.\n${END}\n`), /user CLAUDE\.md: present and OUTDATED/);
+  assert.match(run('I once used engineering-workflow.\n' + block), /user CLAUDE\.md: present, a second copy/);
+  assert.match(run('mine\r\n' + block.replace(/\r?\n/g, '\r\n')), /user CLAUDE\.md: present, a second copy/);
 });
 
 test('the block of 0.2 is replaced: the removed skills leave, the user\'s own text stays', (t) => {
@@ -122,4 +122,12 @@ test('doctor names older plugins that no longer exist, enabled or only installed
   write(path.join(cfg, 'settings.json'), '{"enabledPlugins":{"engineering-fabric@engineering-fabric":true,"engineering-fabric-design@engineering-fabric":true}}');
   write(path.join(cfg, 'plugins', 'installed_plugins.json'), '{"plugins":{"engineering-fabric@engineering-fabric":[],"engineering-fabric-style@engineering-fabric":[]}}');
   assert.match(node([doctor, '--config', cfg]).stdout, /still installed or enabled: engineering-fabric-design@engineering-fabric, engineering-fabric-style@engineering-fabric\n/);
+});
+
+test('doctor says the block is needed when hooks are switched off', (t) => {
+  const cfg = tmp(t, 'off');
+  write(path.join(cfg, 'settings.json'), '{"disableAllHooks":true}');
+  write(path.join(cfg, 'CLAUDE.md'), `${BEGIN}\n${fs.readFileSync(at('core', 'hooks', 'guidance.md'), 'utf8').trim()}\n${END}\n`);
+  const out = node([doctor, '--config', cfg]).stdout;
+  assert.match(out, /disableAllHooks/); assert.match(out, /present, needed because hooks are off/);
 });

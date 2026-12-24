@@ -61,7 +61,7 @@ test('PROVENANCE.json is not rewritten when only the time would change', (t) => 
 test('licences: only the two SQL files count as copied, and each used source is pinned with its licence', () => {
   const prov = JSON.parse(fs.readFileSync(at('upstream', 'PROVENANCE.json'), 'utf8')), pins = JSON.parse(fs.readFileSync(at('upstream', 'sources.json'), 'utf8')).sources;
   const rows = Object.values(prov.skills).flatMap((s) => s.sources);
-  assert.deepEqual(rows.filter((r) => r.how === 'copied-verbatim').map((r) => r.source), ['affaan-m-ecc', 'affaan-m-ecc']);
+  assert.deepEqual(rows.filter((r) => r.how === 'copied-verbatim').map((r) => r.source).sort(), ['affaan-m-ecc', 'affaan-m-ecc', 'crewaiinc-skills', 'obra-superpowers']);
   assert.deepEqual([...new Set(rows.map((r) => r.source))].sort(), Object.keys(pins).sort());
   const notices = fs.readFileSync(at('THIRD_PARTY_NOTICES.md'), 'utf8');
   for (const f of fs.readdirSync(at('licenses'))) assert.ok(notices.includes('licenses/' + f), f);

@@ -2,23 +2,28 @@
 
 All notable changes. Versions follow SemVer.
 
-## 0.3.0-rc.1 (release candidate, not yet released; see docs/RELEASE-NOTES-0.3.0-rc.1.md)
+## 0.3.0-rc.2 (release candidate, not yet released; see docs/RELEASE-NOTES-0.3.0-rc.2.md)
 
-One plugin, five skills. What had no shown benefit is gone.
+One plugin that is complete by itself: install it and work.
+
+- **No setup.** A start-up hook gives Claude the guidance that used to need a block in your `CLAUDE.md`. It prints one file; no model call, no network, no installed program.
+- **Eight skills from other projects,** adapted and with their licences: `diagnosing-bugs`, `receiving-code-review`, `performance-optimization`, `api-and-interface-design`, `accessibility-engineering`, `observability-and-instrumentation`, `crewai`, `claude-cookbooks`.
+- `security` now also covers logins, sessions, uploads and personal data in its description.
+- `tools/check-package.mjs` fails if the plugin depends on anything outside itself.
 
 - **Fixed:** the database guidance said a column can be removed by "stop writing, then drop". When the column is required and has no default, every insert fails as soon as the code stops writing it. It now says to make the column nullable, or give it a default, first. The same step is explicit when renaming. Found through the same correction in addyosmani/agent-skills; a regression test covers it.
 - **Removed:** the five optional packs, the text-only directory edition, and the skills `ui-engineering` and `testing`. All stay available in the tag `v0.2.0-rc.1`; how: docs/MIGRATION.md.
 - **Renamed:** `money-and-state` is now `business-rules-and-transactions`, and `intelligence-native-engineering` is now `ai-and-analytics`. The old names hid what they cover.
-- **The block looks at every installed skill,** whatever its source: one per job, the project's own first, several together for different risks. For features many people or records depend on, it asks the model to think like a whole team first.
+- **The guidance looks at every installed skill,** whatever its source: one per job, the project's own first, several together for different risks. For features many people or records depend on, it asks the model to think like a whole team first.
 - `business-rules-and-transactions` asks who may not both request and approve. `ai-and-analytics` has a page on improving by experiment.
 - `qa-reviewer` now carries the testing method itself. It starts when you ask, or once after a large change with serious consequences.
 - The test probes moved to `tools/probes`: maintenance tools, not part of the installed plugin.
-- `setup` reports any `CLAUDE.md` block that is not the current one, and older Fabric plugins that are still enabled.
+- `setup` is optional. It reports conflicts and older Fabric plugins, and removes the `CLAUDE.md` block of an earlier version.
 - The longer guides no longer point to skills that do not exist; the release check now fails if they do.
 - Provenance no longer records a source from which nothing was copied as "copied".
 - `docs/UPSTREAM.md` lists sources, alternatives, how to install them one at a time, and known conflicts.
-- Always-on text: about 1,200 tokens, estimated (0.2: about 1,030). The block says more, on purpose.
-- **If you upgrade:** run `/engineering-fabric:setup` once, because the old `CLAUDE.md` block names two skills that are gone.
+- Always-on text: about 2,300 tokens (0.2: about 1,030).
+- **If you upgrade:** run `/engineering-fabric:setup` once to remove the old `CLAUDE.md` block. New users do not need it.
 
 ## 0.2.0-rc.1 (release candidate, 2026-12-23; see docs/RELEASE-NOTES-0.2.0-rc.1.md)
 

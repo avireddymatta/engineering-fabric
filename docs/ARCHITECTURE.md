@@ -4,14 +4,15 @@
 
 | aim | how it is done | what it does not promise |
 |---|---|---|
-| Selective, risk-based help | five one-line descriptions name a risk; ordinary work loads nothing | loading is the model's judgement |
-| Little always-on text | about 1,200 tokens | |
+| Complete by itself | guidance, skills and reviewer are all in the plugin; no setup, no `CLAUDE.md` | hooks must be allowed |
+| Selective help | thirteen one-line descriptions name the work they are for; small work loads nothing | loading is the model's judgement |
+| Little always-on text | about 2,300 tokens | |
 | Learning the business first | `discover-requirements`: look, walk one real case, ask once | it does not know your rules or the law; it labels assumptions |
 | Business rules and transactions | `business-rules-and-transactions`: limits, repeats, stale approvals, no partial change | not a replacement for constraints and tests |
 | Access and database safety | `security`, `database-change` | no certification |
 | AI inside applications | figures from code, the model proposes, code checks, a person confirms | |
 | Independent testing | `qa-reviewer`, when you ask, or once after large, consequential work | no gain on small work |
-| Honest completion | one line in the block: claim only what was seen, name what is unproven | not enforced; one false claim was seen in 0.1 |
+| Honest completion | one line in the guidance: claim only what was seen, name what is unproven | not enforced; one false claim was seen in 0.1 |
 | Progressive disclosure | the decisive rules are in the skill; long guides in `references/` for rare cases | models often do not open references |
 | Your project first | the project's instructions and skills win | |
 
@@ -23,7 +24,8 @@ What is instruction, what is a check and what is enforced: [ORCHESTRATION.md](OR
 engineering-fabric/
   .claude-plugin/marketplace.json   one plugin, relative source
   core/                             the plugin, and all that is installed
-    skills/   five risk skills and setup
+    hooks/    one start-up hook and the guidance it prints
+    skills/   five of our own, eight adapted from other projects, and setup
     agents/   qa-reviewer
   tools/        lint, regression tests, provenance, upstream check, privacy scan
   tools/probes/ test probes for maintenance and development; not installed
@@ -40,13 +42,14 @@ engineering-fabric/
 |---|---|---|
 | skills (`SKILL.md`, `references/`, `templates/`, `scripts/`) | the method, in the Agent Skills format | no; plain markdown and small scripts |
 | agent (`core/agents/qa-reviewer.md`) | the independent tester, with its whole method | yes, Claude Code agent format |
-| `setup` skill | compatibility report and the CLAUDE.md block installer | uses Claude Code paths |
+| guidance (`core/hooks/`) | principles, how to choose skills, what wins | the text no, the hook yes |
+| `setup` skill, optional | compatibility report, removes the block of earlier versions | uses Claude Code paths |
 
 The skills follow the Agent Skills layout, so another host that reads that layout can use them. Compatibility has been checked only with Claude Code; nothing is claimed for other hosts.
 
 ## What is deliberately not here
 
-Planning, debugging, code review, screens, documents, learning and reply style. Claude already does these well, or a maintained project does them better: [UPSTREAM.md](UPSTREAM.md#good-tools-for-what-fabric-does-not-do). 0.2 had packs for them; no gain was shown.
+Planning, code review, the look of screens, documents, learning and reply style. Claude Code or your project already does these: [UPSTREAM.md](UPSTREAM.md#good-tools-for-what-fabric-does-not-do). Whole outside plugins are not pulled in as dependencies either: Claude Code supports that, but it would bring their coordinators, which compete with each other.
 
 ## Design rules
 
@@ -54,5 +57,5 @@ Planning, debugging, code review, screens, documents, learning and reply style. 
 - A core skill earns its place by a measured or repeatedly seen benefit, loads only on its risk, and holds its decisive rules in `SKILL.md` in under about 800 tokens. Models were seen not to open reference files during coding.
 - Size and shape limits are enforced by `tools/lint-skills.mjs`.
 - Each skill has a `SOURCES.md`: what was taken from where, at which commit, under which licence, and what was changed. `tools/build-provenance.mjs` parses them into `upstream/PROVENANCE.json`.
-- Material that cannot be used under a clear licence is excluded, and ideas are restated rather than copied.
-- Personal policy lives in the project's own contract card or in the user's CLAUDE.md, not in the skills.
+- Material without a clear licence is never copied. Skills from other projects are copied at a fixed commit, with their licence in the folder, and changed only where they conflict with the rest.
+- Personal policy lives in the project's own contract card or in the user's CLAUDE.md, not in the skills or the guidance. `tools/check-package.mjs` fails on a path to one person's computer.

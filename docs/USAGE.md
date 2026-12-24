@@ -1,6 +1,6 @@
 # Using Engineering Fabric day to day
 
-**Work normally and do not name skills.** Most requests load nothing, and that is correct.
+**Work normally and do not name skills.** Small requests load nothing, and that is correct.
 
 ## When to say something extra
 
@@ -23,7 +23,7 @@
 | **Database change** | "Make supplier tax numbers unique." | Existing duplicates, locks and the way back are written down; not run on a shared database without a yes |
 | **AI or analytics** | "Add an assistant that answers questions about stock." | Figures come from code, the model only proposes, a time limit and a plain error message |
 | **Independent test** | "The permit module is finished. Have it independently tested against docs/permits.md." | `qa-reviewer` runs its own cases and returns defects with steps |
-| **Difficult defect** | "Totals are sometimes wrong after a cancel. Find the cause before changing anything." | Works without Fabric. If it gets stuck, see [other tools](UPSTREAM.md#good-tools-for-what-fabric-does-not-do) |
+| **Difficult defect** | "Totals are sometimes wrong after a cancel. Find the cause before changing anything." | `diagnosing-bugs`: a way to reproduce it first, then the cause, then the fix |
 | **Screens or documents** | "Build the dispatch screen in our design system." | Works without Fabric: your design system and the project's rules lead |
 
 ## With a repository that has its own rules

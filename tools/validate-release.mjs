@@ -21,6 +21,7 @@ results.push(run('lint skills', ['tools/lint-skills.mjs']));
 results.push(run('regression tests (Node)', ['--test', ...readdirSync(join(root, 'tools/tests')).filter((f) => f.endsWith('.test.mjs')).map((f) => join('tools', 'tests', f))]));
 results.push(run('probe self-test', ['tools/probes/selftest/run-selftest.mjs']));
 results.push(run('metric and forecast script self-test', ['core/skills/ai-and-analytics/scripts/selftest.mjs']));
+results.push(run('self-contained plugin', ['tools/check-package.mjs']));
 results.push(run('no dangling skill references', ['tools/check-references.mjs']));
 results.push(run('provenance parses', ['tools/build-provenance.mjs']));
 results.push(run('privacy scan (generic)', ['tools/scan-private.mjs', '--allow', 'tools/scan-allow.txt']));
@@ -35,7 +36,7 @@ if (ti >= 0) {
 // The marketplace lists exactly the plugin that is here, and nothing else can be installed from it.
 const market = JSON.parse(readFileSync(join(root, '.claude-plugin/marketplace.json'), 'utf8')).plugins;
 const plugin = JSON.parse(readFileSync(join(root, 'core/.claude-plugin/plugin.json'), 'utf8'));
-const packaged = market.length === 1 && market[0].source === './core' && market[0].name === plugin.name && !existsSync(join(root, 'core/hooks')) && !plugin.hooks && !plugin.mcpServers;
-console.log(`${packaged ? 'PASS' : 'FAIL'}  packaging: one plugin, ${plugin.name} ${plugin.version}, no hooks or servers`);
+const packaged = market.length === 1 && market[0].source === './core' && market[0].name === plugin.name && !plugin.hooks && !plugin.mcpServers && !plugin.dependencies;
+console.log(`${packaged ? 'PASS' : 'FAIL'}  packaging: one plugin, ${plugin.name} ${plugin.version}, no servers or dependencies`);
 results.push(packaged);
 process.exit(results.every(Boolean) ? 0 : 1);

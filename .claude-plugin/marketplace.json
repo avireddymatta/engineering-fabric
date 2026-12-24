@@ -4,13 +4,13 @@
     "name": "Engineering Fabric contributors"
   },
   "metadata": {
-    "description": "Five short, risk-based engineering skills for AI coding agents."
+    "description": "Engineering judgement for AI coding agents: 13 skills chosen by the work, working guidance and an independent reviewer."
   },
   "plugins": [
     {
       "name": "engineering-fabric",
       "source": "./core",
-      "description": "Five short risk-based skills and one independent QA reviewer. No hooks."
+      "description": "Install once: working guidance, 13 skills Claude picks by itself, and one independent QA reviewer. No setup."
     }
   ]
 }
