@@ -5,7 +5,7 @@ Engineering Fabric now also works in GitHub Copilot, in its command line and in 
 ## What changed since 0.3.0-rc.2
 
 - **GitHub Copilot gets the guidance.** Before, it got the skills and the reviewer only. Copilot ignores what our start-up hook prints, so the plugin now also holds the same text as a rule. The text is written once; a check fails when the two differ.
-- **Installation in VS Code is corrected.** "Install Plugin from Source" ends with "No plugin.json found in repository". Two chat commands work: [GitHub Copilot](COMPATIBILITY.md#github-copilot).
+- **Installation in VS Code is corrected.** "Install Plugin from Source" ends with "No plugin.json found in repository". Two chat commands work: [GitHub Copilot in VS Code](INSTALL.md#install-in-vs-code-for-all-your-projects).
 - **`setup`** says that it is for Claude Code only.
 - **Installation guide** for each tool: all projects, one repository, a team, company computers, going back. The earlier step for sharing with a team in Claude Code did not record the marketplace for the others; it does now.
 - **Every skill and the reviewer** are described one by one in [Capabilities](CAPABILITIES.md).
