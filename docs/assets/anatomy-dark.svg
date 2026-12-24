@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 406" width="800" height="406" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <title id="t">What Engineering Fabric adds</title>
-<desc id="d">Layers from top to bottom: your project, which comes first; Claude Code; the Engineering Fabric core with its guidance, thirteen skills and a QA reviewer; and your other tools, which are not changed.</desc>
+<desc id="d">Layers from top to bottom: your project, which comes first; your coding agent; the Engineering Fabric core with its guidance, thirteen skills and a QA reviewer; and your other tools, which are not changed.</desc>
 <rect x="1" y="1" width="798" height="84" rx="12" fill="#161D27" stroke="#36414F" stroke-width="2" />
 <text x="24" y="36" font-size="22" font-weight="600" fill="#E8EDF4" text-anchor="start">Your project</text>
-<text x="24" y="65" font-size="19" font-weight="400" fill="#9DAABB" text-anchor="start">CLAUDE.md, own skills, tests. It comes first</text>
+<text x="24" y="65" font-size="19" font-weight="400" fill="#9DAABB" text-anchor="start">Its instructions, skills and tests. It comes first</text>
 <rect x="1" y="97" width="798" height="84" rx="12" fill="#161D27" stroke="#36414F" stroke-width="2" />
-<text x="24" y="132" font-size="22" font-weight="600" fill="#E8EDF4" text-anchor="start">Claude Code, the agent</text>
+<text x="24" y="132" font-size="22" font-weight="600" fill="#E8EDF4" text-anchor="start">Your coding agent</text>
 <text x="24" y="161" font-size="19" font-weight="400" fill="#9DAABB" text-anchor="start">Plans, writes, debugs and tests with its own judgement</text>
 <rect x="1" y="193" width="798" height="116" rx="12" fill="#2B1D17" stroke="#FF8F5E" stroke-width="2" />
 <text x="24" y="228" font-size="22" font-weight="600" fill="#FF8F5E" text-anchor="start">Engineering Fabric core</text>

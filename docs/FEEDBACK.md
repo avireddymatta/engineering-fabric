@@ -1,6 +1,6 @@
 # Feedback from real work
 
-A light habit, entirely optional. No hook, no telemetry, no background process: nothing happens unless you paste the prompt.
+For anyone who uses Fabric on real projects. A light habit, entirely optional. No hook, no telemetry, no background process: nothing happens unless you paste the prompt.
 
 ## When
 
@@ -41,7 +41,7 @@ Give projects a short code if their names are confidential.
 
 ## How it is reviewed
 
-When about ten notes have gathered, or before a release, ask Claude:
+When about ten notes have gathered, or before a release, ask your agent:
 
 ```
 Read the notes in <private folder>. Group them by cause and count how often each occurs and in how many projects. Separate what belongs to one project from what is general. Suggest at most three changes, removals included, with the notes that support each. Change nothing.
@@ -56,8 +56,10 @@ Read the notes in <private folder>. Group them by cause and count how often each
 | a pattern in two or more unrelated projects | a candidate for Fabric |
 | an outside tool that is clearly better | follow [when to adopt something](UPSTREAM.md#when-to-adopt-something-from-outside) |
 | a part that never helps | a candidate for removal |
+| a skill was loaded and the defect still got through | make its rule shorter and more concrete |
+| the skill was not loaded | correct its description, or the place of the rule |
 
-Three and two are rules of thumb, not measurements.
+Three and two are rules of thumb, not measurements. For each line added, try to remove one.
 
 ## Telling others
 

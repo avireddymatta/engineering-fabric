@@ -12,7 +12,7 @@ What Fabric takes from other projects, which outside tools do the jobs it leaves
 | [crewAIInc/skills](https://github.com/crewAIInc/skills) | MIT | `crewai` |
 | [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) | MIT | `claude-cookbooks` |
 
-We left out their coordinators, planning and test-first methods: they start on almost any work and compete with Claude Code's plan mode and with a project's own skills.
+We left out their coordinators, planning and test-first methods: they start on almost any work and compete with the coding agent's own planning and with a project's own skills.
 
 ## Where our own five skills come from
 
@@ -35,7 +35,7 @@ Read on 24 December 2026, in part, not compared with Fabric by a test. The insta
 
 | need | tool | install one skill | know before |
 |---|---|---|---|
-| code review, simplifying, security review, planning | built into Claude Code: `/code-review`, `/simplify`, `/security-review`, plan mode | nothing to install | |
+| code review, simplifying, security review, planning | your coding agent; in Claude Code: `/code-review`, `/simplify`, `/security-review`, plan mode | nothing to install | |
 | breaking a screen with long names, no data or many rows | `break-ui` from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) | `npx skills@latest add emilkowalski/skills`, choose it | reports before it fixes |
 | a new visual identity | `frontend-design` from [anthropics/skills](https://github.com/anthropics/skills) (licence in its folder) | as a Claude Code plugin | aims for a distinctive look; wrong where a design system exists |
 | a design critique | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) | `npx impeccable install` | downloads an engine and offers a hook; decline the hook |
@@ -79,6 +79,6 @@ There is no schedule and nothing runs by itself.
 | what an alternative changed | read its release notes or commits on GitHub |
 | accept a reviewed commit for one source | `node tools/upstream-accept.mjs <source-id> --apply` (dry run without `--apply`; changes the pin only) |
 
-Or ask Claude: *"Check the sources in docs/UPSTREAM.md for changes that matter to our skills. Report only."* Read the difference, take what is better, keep the changes listed in `SOURCES.md`, note the new commit there, then move the pin. A changed licence stops the update until it is reviewed. Never merge upstream text automatically. Finish with `node tools/validate-release.mjs` and an entry in the change log. Users receive the change only with a new version number.
+Or ask your agent: *"Check the sources in docs/UPSTREAM.md for changes that matter to our skills. Report only."* Read the difference, take what is better, keep the changes listed in `SOURCES.md`, note the new commit there, then move the pin. A changed licence stops the update until it is reviewed. Never merge upstream text automatically. Finish with `node tools/validate-release.mjs` and an entry in the change log. Users receive the change only with a new version number.
 
 Example: the 0.3 correction to the column removal rule was found this way.

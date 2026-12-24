@@ -1,4 +1,6 @@
-# Upgrade, go back, recover a removed part
+# Upgrade and go back
+
+For Claude Code. New installations need nothing from this page.
 
 **Why it needs care:** 0.1 and 0.2 put a block in your `CLAUDE.md`. It names skills that are gone. Since 0.3 the plugin gives its guidance itself, so the block should go.
 
@@ -7,7 +9,7 @@
 1. Back up `~/.claude/settings.json`, `~/.claude/CLAUDE.md`, `~/.claude/plugins/installed_plugins.json` and `~/.claude/plugins/known_marketplaces.json`.
 2. Uninstall every Fabric plugin in `claude plugin list`, packs included: `claude plugin uninstall <name>@engineering-fabric`. Then `claude plugin marketplace remove engineering-fabric`.
 3. `claude plugin marketplace add <source>` (the repository, a tag, or a local release folder), then `claude plugin install engineering-fabric@engineering-fabric`.
-4. In a new session run `/engineering-fabric:setup` and let it remove the old block. It keeps every other line. Until then the new guidance tells Claude to ignore the old block.
+4. In a new session run `/engineering-fabric:setup` and let it remove the old block. It keeps every other line. Until then the new guidance tells the agent that it replaces the old block.
 5. Start a new session. Check with [USAGE.md](USAGE.md#did-it-load).
 
 Project `CLAUDE.md` files may hold an old block too: run setup there with `project`.
@@ -62,4 +64,4 @@ If your own notes or a project's `CLAUDE.md` use an old name, change it there.
 
 ## Remove completely
 
-See [INSTALL.md](INSTALL.md#uninstall-and-rollback). Your own text stays exactly as it was.
+See [INSTALL.md](INSTALL.md#uninstall-and-roll-back). Your own text stays exactly as it was.

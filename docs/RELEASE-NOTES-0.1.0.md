@@ -1,5 +1,7 @@
 # Engineering Fabric 0.1.0
 
+> **History.** Describes 0.1.0 only. Files, skills and packs named here may no longer exist; they are in the tag `v0.1.0`. Current: [README](../README.md).
+
 First public release. One ecosystem for AI coding agents: a coordinator that sizes each change and loads only the skills it needs, depth skills, bounded workers, evidence-based reporting, and four optional packs.
 
 ## What is in it

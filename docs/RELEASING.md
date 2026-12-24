@@ -1,19 +1,28 @@
 # Releasing
 
-Versions follow SemVer. Pre-1.0 releases may change skill names.
+For the maintainer. Versions follow SemVer; before 1.0 a release may change skill names.
 
-1. Update `CHANGELOG.md`.
-2. Set the version in `core/.claude-plugin/plugin.json`.
-3. If a README figure changed: edit `DATA` in `tools/build-readme-assets.mjs`, run it, and update `docs/EVIDENCE.md`. Then `node tools/validate-release.mjs` (lint, regression tests, self-tests, references, provenance, privacy scan, packaging).
-4. `claude plugin validate .` and `claude plugin validate core`.
-5. Run the privacy scan with your private terms file kept outside this repository: `node tools/validate-release.mjs --terms <file> --allow-extra <file>` and `node tools/scan-private.mjs --terms <file> --history`.
-6. Tag `vX.Y.Z` and push the tag. Users pin a tag in their marketplace entry.
+1. **Work on a branch** and open a pull request. CI runs the release check on Windows and Ubuntu, and a scan for secrets.
+2. **Version:** raise it in `core/.claude-plugin/plugin.json`. Users see an update only when it changes. Change the README badge and the pages that name the version, add a `CHANGELOG.md` entry and write `docs/RELEASE-NOTES-X.Y.Z.md`.
+3. **Figures:** if a number in a README picture changed, edit `DATA` in `tools/build-readme-assets.mjs`, run it, and update `docs/EVIDENCE.md`.
+4. **Check**, with Node 22:
 
-## The simplest routine for a new release
-1. Change files on a branch, open a pull request, let CI pass (`validate` and `secrets`).
-2. Bump the version in `plugin.json` (users only see an update when it changes) and add a `CHANGELOG.md` entry. Then `node tools/validate-release.mjs`.
-3. Merge, tag `vX.Y.Z`, push the tag, publish the GitHub release from `docs/RELEASE-NOTES-X.Y.Z.md`.
-4. Upstream ideas: `node tools/upstream-check.mjs`, review what moved, take it selectively with `tools/upstream-accept.mjs` (dry run first). Never auto-merge upstream text.
-5. Targeted checks: run `examples/validation/run-scenario.mjs` only for the skills you changed.
-6. Rollback: users pin the previous tag; the maintainer re-tags a fix as a patch release. Do not move or delete a published tag.
-7. Commit identity: use your GitHub noreply address (`git config user.email <id>+<login>@users.noreply.github.com`).
+   ```
+   node tools/validate-release.mjs --terms <file> --allow-extra <file>
+   node tools/scan-private.mjs --terms <file> --history
+   claude plugin validate .
+   claude plugin validate core
+   ```
+
+   The two files hold your private terms and exceptions. Keep them outside this repository.
+5. **Targeted runs:** use `examples/validation/run-scenario.mjs` only for the skills you changed.
+6. **Look at it:** open the README and changed pages as GitHub shows them, in light and dark. Read [Status](STATUS.md) before you call a release stable.
+7. **Publish:** merge, tag `vX.Y.Z`, push the tag, and publish the GitHub release from the release notes.
+
+**Going back:** users pin the previous tag; you publish a fix as a new version. Do not move or delete a published tag.
+
+**Commit identity:** use your GitHub noreply address.
+
+**Improvements from other projects:** [Sources and updates](UPSTREAM.md#checking-for-improvements-when-you-want-to). Never merge upstream text automatically.
+
+**Repository page on GitHub:** the description and topics follow the README, and claims follow [Evidence](EVIDENCE.md). Private vulnerability reporting stays on (Settings, Code security).

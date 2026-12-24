@@ -1,0 +1,72 @@
+# Status
+
+How far Engineering Fabric is towards its [vision](../PRODUCT-VISION.md), and what the next stable release needs.
+
+State: 0.3.0-rc.2, 24 December 2026. Everything here is about **Claude Code** unless another tool is named; for the others see [Compatibility](COMPATIBILITY.md). Sources: [release notes](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked) for 0.3 and [Evidence](EVIDENCE.md) for earlier versions.
+
+**In one sentence:** Fabric installs cleanly and chooses well in short tests; that it makes finished enterprise software better is a reasonable hope, not yet a fact.
+
+## Five different questions
+
+"It works" can mean five things. Each needs its own proof.
+
+| level | question | state for 0.3 |
+|---|---|---|
+| 1. Available | Is it installed and listed? | **Verified** on Windows 11 and Ubuntu. macOS untested |
+| 2. Starts by itself | Does the right skill load without being named? | **Partially verified**: 10 of 10 real requests, one run each; 2 of 2 trivial requests loaded nothing. Not yet seen over weeks of real work |
+| 3. Carried out correctly | Does the agent follow what the skill says? | **Partially verified**: strong for a few rules in 0.2, one large build in 0.3. Most adapted skills were only read |
+| 4. Works well together | Do several skills, the project's rules and the reviewer cooperate? | **Partially verified**: one large task used three skills and the reviewer; one existing project used its own skill instead of ours |
+| 5. Better software | Are there fewer defects and less rework in finished applications? | **Unverified** for 0.3. In 0.2, a few specific gaps were closed; ordinary work was no better than with plain Claude |
+
+## Objective by objective
+
+**Verified**: shown on 0.3. **Partially verified**: shown in a few runs, or only on an earlier version. **Unverified**: present, no proof. **Missing**: nothing addresses it.
+
+| objective | what the developer should experience | what exists today | evidence | status | known limits | what would establish it |
+|---|---|---|---|---|---|---|
+| 1. Missing requirements and rules | "It asked about something I had forgotten" | `discover-requirements`, `business-rules-and-transactions`, guidance | 0.2 asked first in an unfamiliar, dangerous workflow (2 of 2, plain 0 of 4) | Partially verified | very small sample; one 0.3 build added a rule nobody asked for | real features where a rule was found before building, and those found too late |
+| 2. Unfamiliar fields, assumptions | assumptions are listed and labelled | `discover-requirements`, guidance | the large 0.3 build listed its assumptions | Partially verified | an assumption can still be built in | the developer confirms that the listed assumptions were the ones that mattered |
+| 3. Challenge wrong decisions | it disagrees, with a reason, before building | one line of guidance | none that isolates it | Unverified | models tend to go along with the request | cases where a wrong instruction was challenged, and where it was followed silently |
+| 4a. Security, data integrity | another person's record is refused; a repeat does no harm; a change can be undone | `security`, `business-rules-and-transactions`, `database-change` | 0.2: 8 of 8 and 10 of 10 refusals (plain 0 of 3 each); undo described 3 of 3 (plain 0 of 3) | Partially verified | comparison not repeated for 0.3 | defects of this kind that escape, or do not, in real work |
+| 4b. Performance, APIs, operations, accessibility | the right depth when the work needs it | four adapted skills | chosen correctly once each at most | Unverified | no gain measured | real tasks in which the skill changed the result |
+| 4c. Architecture, maintainability | structure fits the project and stays easy to change | guidance, the project's own rules, the model itself | none | Unverified | no skill of its own, on purpose: earlier ones showed no gain | rework caused by structure, seen over months |
+| 4d. User experience | screens suit the people who use them | the project's design system and skills | our earlier UI skill showed no gain and was removed | Missing in Fabric, on purpose | depends on the project | a recurring problem that a project cannot solve for itself |
+| 5. Choose and combine expertise | the developer names no skill | guidance, short skill descriptions | 10 of 10; three together in one build; project skill preferred in one project | Partially verified | single runs; a crowded skill list may hide the right one | misses and wrong choices noted in daily use |
+| 6. Conflicts and double work | one clear way of working | "one skill per job, the project's first"; the `setup` report for same names and old versions | finds old blocks and same-name skills on real computers | Partially verified | does not detect two instructions that contradict each other in meaning | conflicts noted in daily use |
+| 7. Independent testing | large, risky work is tested by someone who did not build it | `qa-reviewer` | one 0.3 run: its own hostile tests, no false defects. Small applications in 0.2: no more defects found than plain | Partially verified | same model family as the builder; it accepted a documented wrong assumption | useful and false findings counted over real reviews |
+| 8. Fewer defects and less rework | fewer surprises after release | all of the above | 0.2: no general gain on ordinary work | Unverified | the author ran all tests; samples are small | the trend of escaped defects and repeated fixes over several months |
+| 9. Autonomy with human authority | few questions, all of them worth asking | guidance: ask only what needs the owner | seen in single runs | Partially verified | no data on long sessions | unnecessary questions, and decisions wrongly taken without asking |
+| 10. One portable installation | one command, no setup | one plugin; the guidance arrives through a start hook | clean installs and upgrades on two systems | Verified for Claude Code; partially verified for GitHub Copilot | macOS untested; no guidance where hooks are blocked, or in Copilot | one macOS installation; real work in Copilot |
+| 11. Improve through evidence and others' work | improvements arrive on purpose, not by accident | pinned sources, a read-only check, [feedback notes](FEEDBACK.md) | an upstream correction was found and adopted in 0.3 | Partially verified | the feedback notes are new and unused | a first improvement that came from real notes |
+
+A gap in this table is a question to answer, not an order to build something.
+
+## What 0.3.0 needs
+
+What should be true before the release candidate becomes a stable release. **Stable means dependable, not proven better.** A gain in finished software is a separate claim and needs its own evidence. No test campaign is planned: the evidence comes from building real applications and from [feedback notes](FEEDBACK.md).
+
+| area | ready when | today |
+|---|---|---|
+| **Real use** | used for normal work in at least two different applications over several weeks, including at least one large feature with approvals, stock, money or access rights | not started |
+| **Reliability** | no session broken by the plugin; the guidance arrives once in long, compacted and cleared sessions; no unresolved serious defect | good in short tests; long real sessions not yet seen |
+| **Compatibility** | works beside each project's own rules, skills and hooks; every conflict found is solved or documented | two existing applications tried once each |
+| **Other coding agents** | not required for 0.3.0; what is known is written down and nothing more is claimed | [written down](COMPATIBILITY.md): GitHub Copilot gets the skills and the reviewer but not the guidance |
+| **Choice of skills** | the notes show no repeated case of a needed skill staying silent, or of one starting without need | 10 of 10 and 2 of 2, single runs |
+| **Working together** | several skills, project skills and the reviewer add to each other without repeating work | one large task |
+| **Engineering results** | the notes hold real examples of rules found, defects prevented and defects escaped; no sign that Fabric makes results worse | 0.2 only |
+| **Reviewer** | its findings are mostly real; false or trivial ones do not cost more time than they save | one run, no false defects |
+| **Overhead** | about 2,300 tokens at the start of a session or fewer, and the developer does not find it slow or intrusive | measured; the experience over time is unknown |
+| **Install and upgrade** | clean install, upgrade and going back work on Windows and Linux; macOS tried once or clearly named as untested | done on Windows and Linux; macOS untested |
+| **Known limits** | the release notes list every open problem in plain words | done for rc.2; repeat for 0.3.0 |
+
+## Deciding
+
+Read the notes and go through the table once. Three results are possible:
+
+- **Release 0.3.0**: every row is met, or its gap is small and named in the release notes.
+- **Another candidate**: something needed fixing. Repeat only the checks that the fix touches.
+- **Remove or replace**: a part gives trouble or no benefit. A smaller 0.3.0 is a good result.
+
+A serious defect stops the release until it is fixed. Time alone does not make a release ready, and neither does the absence of notes: no notes means nothing is known.
+
+How to publish: [RELEASING.md](RELEASING.md). Update the version, change log and release notes, and replace the words "release candidate".

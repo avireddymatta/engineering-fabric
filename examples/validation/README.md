@@ -1,11 +1,11 @@
 # Validation scenarios
 
-Small neutral tasks with hidden checkers, used to see whether the skills change what an agent does. Not a benchmark: one run per scenario unless you repeat it.
+Small neutral tasks with hidden checkers, used to see whether the skills change what an agent does. Not a benchmark: one run says little, so repeat it and compare with the plain agent. Results so far: [Evidence](../../docs/EVIDENCE.md).
 
 ```
 node examples/validation/run-scenario.mjs list
 node examples/validation/run-scenario.mjs prepare <id>      # copies a fixture to a temp folder, prints the prompt
-# run the prompt in a fresh Claude Code session in that folder
+# run the prompt in a fresh session of your coding agent in that folder
 node examples/validation/run-scenario.mjs check <id> <folder>
 ```
 

@@ -1,29 +1,20 @@
-# Capabilities: what is inside and how it works
+# Capabilities
 
-Engineering Fabric 0.3 is one Claude Code plugin with 14 skills, 1 reviewer agent and one small start-up hook. It is mostly plain text that Claude reads at the right moment. Nothing runs in the background.
+What Engineering Fabric 0.3 contains: one plugin with 14 skills, 1 reviewer agent and one small start-up hook. It is mostly plain text that the agent reads at the right moment. Nothing runs in the background.
 
-**One installation is everything.** No setup command, no change to your `CLAUDE.md`, no other plugin. It does not download or connect anything else, then or later.
+One installation is everything: no setup command, no change to your `CLAUDE.md`, no other plugin. It does not download or connect anything else by itself, then or later.
 
-## How it works
-
-1. **You install the plugin** and start a new session.
-2. **At the start, the plugin gives Claude its guidance**: care for quality first, look at the whole skill list, think like a whole team where it matters, let the project's own rules win. The hook prints one text file and does nothing else. It does so once per conversation, again after `/clear` and after Claude Code shortens a long conversation. A resumed session still has it.
-3. **You ask for work as usual.** You do not name a skill. Claude sees the guidance and one line per skill, about 2,300 tokens in all.
-4. **Claude decides what the work needs.** Small work loads nothing. A refund loads `business-rules-and-transactions`; a supplier approval may load three or four skills for different risks.
-5. **Claude does the work with its own judgement.** A skill adds rules about mistakes that are costly and easy to miss.
-6. **An independent review** by the `qa-reviewer` agent starts when you ask, or once after a large change with serious consequences.
-
-This is guidance, not a lock: Claude can miss a skill or a rule. Keep your own tests, permissions and code review. More: [ORCHESTRATION.md](ORCHESTRATION.md).
+You ask for work as usual and name no skill. A small change loads nothing; a refund loads `business-rules-and-transactions`; a supplier approval may load three or four skills for different risks. How the choice is made: [How skills are chosen](ORCHESTRATION.md). What works in which tool: [Compatibility](COMPATIBILITY.md).
 
 ## What is inside
 
-| plugin | folder | skills | Claude chooses | you type the name |
+| plugin | folder | skills | the agent chooses | you type the name |
 |---|---|---|---|---|
 | `engineering-fabric` | `core` | 14 | 13 | 1 |
 
 ### Risks: our own skills
 
-| skill | loads when the work touches | say, for example | what it reminds Claude to check |
+| skill | loads when the work touches | say, for example | what it reminds the agent to check |
 |---|---|---|---|
 | `security` | who may see or do something, somebody's record, logins, outside input, personal data | "Let area managers see orders of their depots" | an export, a list or an error message that gives away another person's data |
 | `business-rules-and-transactions` | limits, balances, approvals, status steps, cancellations, repeated requests, in any field | "A changed leave request must be approved again" | doing something twice, passing a limit, approving your own request, an approval that survives a change |
@@ -53,24 +44,24 @@ They are copies at a fixed commit, with their licence and a list of what we chan
 | part | how | what it does |
 |---|---|---|
 | `qa-reviewer` (agent) | "Get an independent review of this", or by itself once after large, consequential work | tests finished work in its own context: good, bad, breaking, boundary and people cases, starting from your request and business rules. It reports only defects it can show |
-| `setup` (skill, optional) | type `/engineering-fabric:setup` | reports conflicts, and removes the `CLAUDE.md` block of an earlier version after a yes |
+| `setup` (skill, optional) | in Claude Code, type `/engineering-fabric:setup` | reports conflicts, and removes the `CLAUDE.md` block of an earlier version after a yes |
 
 The reviewer is told not to change project files, but it has file and shell tools, so this is an instruction and not a lock.
 
 ### Left to others
 
-Planning, `/code-review` and `/simplify` are built into Claude Code. How screens look is decided by your project's design system. Your project's own skills and instructions always win.
+Planning and general code review are built into the coding agents (in Claude Code: plan mode, `/code-review`, `/simplify`). How screens look is decided by your project's design system. Your project's own skills and instructions always win.
 
 ### Small scripts
 
-They run only when you or Claude start them. The guidance and the skills need none of them.
+They run only when you or the agent start them. The guidance and the skills need none of them.
 
 | where | what | needs |
 |---|---|---|
 | `setup/scripts` | the conflict report and removal of an old block | Node 18 |
 | `ai-and-analytics/scripts` | a check of metric definitions and a forecast backtest | Node 18 |
 | `database-change/scripts` | PostgreSQL examples and health queries | PostgreSQL |
-| `accessibility-engineering/scripts` | automated page checks; downloads two npm tools, so Claude is told to ask first | Bash, npx |
+| `accessibility-engineering/scripts` | automated page checks; downloads two npm tools, so the agent is told to ask first | Bash, npx |
 | `diagnosing-bugs` | a template for steps a person must do, and a finder for tests that spoil each other | Bash |
 
 ## What the tests showed
@@ -86,4 +77,4 @@ Version 0.2 was compared with plain Claude in small tests. **0.3 was not compare
 | `qa-reviewer` | found real faults on two large builds; no gain shown on small ones. Its 0.3 text has not been tried on a real build |
 | the eight adapted skills | chosen for their content; **no gain measured** |
 
-Details and limits: [EVIDENCE.md](EVIDENCE.md). What earlier versions had: [MIGRATION.md](MIGRATION.md#what-was-removed-in-03-and-how-to-get-it-back).
+Details and limits: [EVIDENCE.md](EVIDENCE.md). What earlier versions had: [Upgrade and go back](MIGRATION.md#what-was-removed-in-03-and-how-to-get-it-back).

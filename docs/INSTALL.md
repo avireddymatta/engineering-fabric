@@ -1,21 +1,18 @@
-# Install, compatibility, update, uninstall
+# Install, update, uninstall
 
-> The commands below install the newest version on the main branch. **Coming from 0.1 or 0.2:** read [MIGRATION.md](MIGRATION.md) first. To stay on an earlier version, use the pinned form below. From a local folder: `claude plugin marketplace add <folder>`, then `claude plugin install engineering-fabric@engineering-fabric`; keep that folder, because Claude Code reads from it.
+This page is about **Claude Code**. For GitHub Copilot and Codex see [Compatibility](COMPATIBILITY.md). **Coming from 0.1 or 0.2?** Read [Upgrade and go back](MIGRATION.md) first.
 
-Requirements: Claude Code 2.1.292 or later for the one-step form (older: use the two-step form); nothing else to use it. Node 18+ only for the optional setup script (22 for the release checks). Windows, macOS and Linux paths are handled. 0.2 was tested on Windows 11 and Ubuntu; for what was checked on 0.3 see its [release notes](RELEASE-NOTES-0.3.0-rc.2.md). **macOS is untested.**
+You need Claude Code 2.1.292 or later for the one-step form; with an older version use the two-step form. Nothing else is required. The optional setup script needs Node 18. Tested on Windows 11 and Ubuntu ([what was checked](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked)). **macOS is untested.**
 
-## One-time setup (do this once per computer)
+## Install once per computer
 
 ```
 claude plugin install engineering-fabric --marketplace avireddymatta/engineering-fabric
 ```
-Older Claude Code, or inside a session: `/plugin marketplace add avireddymatta/engineering-fabric`, then `/plugin install engineering-fabric@engineering-fabric`.
 
-That is the whole installation. Start a new session. The plugin brings its own guidance, so there is no setup command and your `CLAUDE.md` is not touched.
+In two steps, for an older Claude Code or inside a session: `/plugin marketplace add avireddymatta/engineering-fabric`, then `/plugin install engineering-fabric@engineering-fabric`.
 
-## Every day after that
-
-Open a project, run `claude`, ask for what you want. Name no skill. You do not repeat any setup per project: the plugin applies everywhere, with or without a `CLAUDE.md`.
+That is the whole installation. Start a new session. The plugin brings its own guidance, so there is no setup command and your `CLAUDE.md` is not touched. It applies to every project; you repeat nothing per project.
 
 ## Other modes
 
@@ -23,6 +20,7 @@ Open a project, run `claude`, ask for what you want. Name no skill. You do not r
 |---|---|
 | **Project level** (share with a team) | `claude plugin install engineering-fabric --marketplace avireddymatta/engineering-fabric --scope project`. Claude Code records it in the project's `.claude/settings.json`. Each teammate runs the same command once per clone; committing the settings alone does not download anything. |
 | **One skill** | copy `core/skills/<name>` into `~/.claude/skills/` or `<project>/.claude/skills/`: no namespace. Skills refer to each other by name; a missing one is skipped with a note. Installed plugin skills are called `/engineering-fabric:<skill>` |
+| **From a local folder** | `claude plugin marketplace add <folder>`, then install as in the two-step form. Keep that folder: Claude Code reads from it |
 | **Try without installing** | `claude --plugin-dir ./core` from a clone; nothing is written to your config |
 | **Pinned to a version** | `claude plugin marketplace add avireddymatta/engineering-fabric#v0.2.0-rc.1` (or `#v0.1.0`), then install as in the two-step form. These tags also hold the former optional packs |
 
@@ -37,23 +35,21 @@ Not needed for a clean installation. To look for conflicts, run `/engineering-fa
 - **Older Fabric plugins** that are still installed. They no longer exist and get no updates.
 - **Existing agents, MCP servers, permissions.** Untouched. CodeGraph, language servers or plain search are used if present, never installed.
 
-**Using Codex or GitHub Copilot?** See [COMPATIBILITY.md](COMPATIBILITY.md).
-
 ## Reference files and permissions
 
-Skills read their own `references/` folder, outside your project, so Claude Code may ask. To avoid prompts add one read-only rule yourself, scoped to the installed plugin folder; the doctor prints the exact line. Without the rule Claude Code asks or refuses; the skill still works from its short text. Engineering Fabric never edits your permissions.
+Skills read their own `references/` folder, outside your project, so Claude Code may ask. To avoid prompts, add one read-only rule yourself, scoped to the installed plugin folder; the setup report prints the exact line. Without the rule Claude Code asks or refuses; the skill still works from its short text. Engineering Fabric never edits your permissions.
 
 ## Update
 
 Third-party marketplaces do not update by themselves unless you turn auto-update on (the `/plugin` Marketplaces tab). Manually: `claude plugin marketplace update engineering-fabric` then `claude plugin update engineering-fabric@engineering-fabric`, and `/reload-plugins` in a session. Each release raises the version number, so an update is always visible. Pinned users stay on their tag until they change it.
 
-## Uninstall and rollback
+## Uninstall and roll back
 
 ```
 claude plugin uninstall engineering-fabric@engineering-fabric
 claude plugin marketplace remove engineering-fabric
 ```
-That removes everything, guidance included: nothing was written anywhere else. Delete the read rule if you added one. If an earlier version left a block in your `CLAUDE.md`, remove it first with setup, or delete the lines between its two markers. Roll back a release by pinning the previous tag.
+That removes everything, guidance included; the installation wrote nothing anywhere else. Delete the read rule if you added one. If an earlier version left a block in your `CLAUDE.md`, remove it first with setup, or delete the lines between its two markers. To go back to an earlier release, see [Upgrade and go back](MIGRATION.md#go-back).
 
 ## Troubleshooting
 

@@ -1,17 +1,18 @@
 # Changelog
 
-All notable changes. Versions follow SemVer.
+All notable changes. Versions follow SemVer. Entries of earlier versions name files and skills that may be gone; each version's own tag still has them.
 
 ## Unreleased
 
-Documents only; the plugin is unchanged.
+Documents and checks only. Skill instructions, hook and reviewer are unchanged.
 
-- `PRODUCT-VISION.md`: the purpose, and for each objective what is proven and what is not.
+- New README: shorter, with the state of each coding agent and how to install, update and uninstall.
+- `PRODUCT-VISION.md` holds the purpose only. How far we are, and what 0.3.0 needs, is in `docs/STATUS.md`.
+- `docs/COMPATIBILITY.md`: what arrives in GitHub Copilot and Codex, now tested with their own programs instead of read in documentation.
 - `docs/FEEDBACK.md`: an optional way to collect lessons from real work.
-- `docs/STABLE-RELEASE-READINESS.md`: what 0.3.0 needs.
-- `docs/COMPATIBILITY.md`: what works in Codex, GitHub Copilot CLI and Copilot in VS Code, what does not, and what you can do about it. README, `docs/INSTALL.md` and `docs/ARCHITECTURE.md` point to it.
-- `docs/USAGE.md`: examples from our own upkeep work. `docs/INSTALL.md`: what to check when messages start slowly.
-- `docs/UPSTREAM.md` says where versions, licences and changes are recorded. `docs/MIGRATION.md` covers moving from a local folder.
+- Shorter pages without repetition. `docs/EXTENDING.md` is now part of `CONTRIBUTING.md`; `docs/GITHUB-METADATA.md` is part of `docs/RELEASING.md`.
+- `SOURCES.md` of `performance-optimization` and `accessibility-engineering` name one copied file each that was missing from the list.
+- `tools/check-docs.mjs`: the release check now also fails on wrong skill counts or names, other install commands, retired names, dead links and headings, and pages nobody links to.
 
 ## 0.3.0-rc.2 (release candidate, 2026-12-24; see docs/RELEASE-NOTES-0.3.0-rc.2.md)
 

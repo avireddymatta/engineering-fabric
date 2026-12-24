@@ -1,6 +1,6 @@
 # Evidence and its limits
 
-What we tested, what came out, and what it does not show. Tests ran from 21 to 23 December 2026. **Plain** is Claude Code with nothing added.
+What we tested, what came out, and what it does not show. Tests ran from 21 to 23 December 2026, all in **Claude Code with Claude models**. Nothing here was measured in GitHub Copilot or Codex. **Plain** is Claude Code with nothing added.
 
 **In short:** Engineering Fabric closed a few specific, costly gaps that plain Claude left open. It did not make Claude better at ordinary development. Samples are small, and the author of Fabric ran the tests.
 
@@ -74,7 +74,7 @@ The same tasks in all three setups, Sonnet 5.6. These are the numbers in the REA
 
 ⁵ Earlier draft, quality not compared. The two runs took 50 and 84 minutes.
 
-**The test that failed.** Before the runs we required ten points of 100 more planted defects than plain Claude. Plain found 98.7% of them with Sonnet and all with Opus, so the target could not be reached: our applications were too easy. It stays recorded as failed. It shows no benefit on small applications, no sign of harm, and nothing about large ones. This is why `testing` and the reviewer start only when you ask. On the two large builds the reviewer found five real faults and one, without a comparison.
+**The test that failed.** Before the runs we required ten points of 100 more planted defects than plain Claude. Plain found 98.7% of them with Sonnet and all with Opus, so the target could not be reached: our applications were too easy. It stays recorded as failed. It shows no benefit on small applications, no sign of harm, and nothing about large ones. This is why, in 0.2, `testing` and the reviewer started only when asked. On the two large builds the reviewer found five real faults and one, without a comparison.
 
 **Not tested on 0.2:** which skill is chosen, as a separate test; Haiku; very long sessions that are compacted; macOS; whole applications from a requirements document; metrics; the packs; projects that last weeks; teams.
 

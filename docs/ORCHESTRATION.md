@@ -1,15 +1,17 @@
-# How Engineering Fabric decides what to load
+# How skills are chosen
 
 You do not pick skills; the model does, using two pieces. Both come with the plugin.
 
 1. **The guidance** (`core/hooks/guidance.md`, about 950 tokens). It puts quality first, tells the model to look at the whole skill list, whatever the source, before a change that matters, and to take one skill per job: the project's own first, several together when they cover different risks. For a feature that many people or records depend on, it asks the model to think like a whole team first.
-2. **One line per skill.** Thirteen skills Claude may choose, each naming the work it is for. The text of a skill is read only when it is loaded.
+2. **One line per skill.** Thirteen skills the agent may choose, each naming the work it is for. The text of a skill is read only when it is loaded.
 
 The model starts **one `qa-reviewer` agent** when you ask for an independent test, or once after a large change that moves money or stock, decides access or approvals, deletes data or lets a model act. In testing it found real faults on two large builds and nothing extra on small ones, so small work never starts it.
 
 This is selective coordination by guidance. No coordinator runs first, there is no scoring step and no required report format.
 
 ## How the guidance arrives
+
+This is how it works in **Claude Code**. In GitHub Copilot the guidance does not arrive by itself yet: [what to do](COMPATIBILITY.md#github-copilot).
 
 Claude Code does not load a `CLAUDE.md` from a plugin, so the plugin has one start-up hook. It prints the file and does nothing else: no model call, no network, no installed program.
 
@@ -18,7 +20,7 @@ Claude Code does not load a `CLAUDE.md` from a plugin, so the plugin has one sta
 | new session, `/clear` | given once |
 | a long conversation is shortened (compaction) | given again, because the summary may drop it |
 | resumed or forked session | not given again; it is in the saved conversation |
-| subagent | not given; Claude is told to name the skills and rules it needs. A subagent hook would add a copy every time the agent continues |
+| subagent | not given; the agent is told to name the skills and rules it needs. A subagent hook would add a copy every time the agent continues |
 
 ## What is instruction and what is enforced
 
@@ -26,11 +28,11 @@ Claude Code does not load a `CLAUDE.md` from a plugin, so the plugin has one sta
 |---|---|
 | Instruction: the model may not follow it | the guidance, every skill, and "change no project file" for the reviewer (it has write and shell tools) |
 | Check you can run: fails when the rule is broken | the two scripts in `ai-and-analytics`, and your own tests |
-| Enforced by the tool | the reviewer has no tool for starting agents; your own Claude Code permissions |
+| Enforced by the tool | the reviewer has no tool for starting agents; your own permission settings |
 
 For a hard limit, use permissions or a separate working copy.
 
-## What a plugin cannot do
+## What the plugin cannot do
 
 - **Guarantee a choice.** Whether the model loads a skill is its own judgement.
 - **Arrive when hooks are off.** With `disableAllHooks`, a company policy that allows only managed hooks, or `claude --bare`, the guidance is missing. The skills still work, and `/engineering-fabric:setup` can put the text into a `CLAUDE.md` instead.

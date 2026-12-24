@@ -1,5 +1,7 @@
 # Engineering Fabric 0.2.0-rc.1
 
+> **History.** Describes 0.2.0-rc.1 only. Files, skills and packs named here may no longer exist; they are in the tag `v0.2.0-rc.1`. Current: [README](../README.md).
+
 **Engineering judgement, where it matters.** A release candidate with a much smaller core. It loads guidance only when a change carries a real risk and stays out of everyday work.
 
 ## What changed since 0.1
