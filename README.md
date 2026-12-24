@@ -81,7 +81,7 @@ All of this is guidance. Only your tests, database constraints and permissions e
 
 ## The evidence
 
-We ran the same tasks with plain Claude, with version 0.1 and with version 0.2, and scored them with checks the model could not see. **Version 0.3 was not run again.** Our five skills are close to the 0.2 text; the guidance has changed more, and the eight adapted skills are new. The results below are about 0.2.
+We ran the same tasks with plain Claude, with version 0.1 and with version 0.2, and scored them with checks the model could not see. **The results below are about 0.2; this comparison was not repeated for 0.3.** Our five skills are close to the 0.2 text; the guidance has changed more, and the eight adapted skills are new. For 0.3 we checked installation and ran 18 short sessions: the right skills were chosen, but no gain in the finished work was shown. [What was checked](docs/RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked).
 
 <p align="center">
 <picture>
@@ -130,7 +130,6 @@ Everything, including the tests that failed: [docs/EVIDENCE.md](docs/EVIDENCE.md
 - **It was never compared with other skill collections**, only with plain Claude. For screens and documents, use those: [a short list](docs/UPSTREAM.md#good-tools-for-what-fabric-does-not-do).
 - **Independent review is not free value.** On small work it found nothing extra. On two large builds it found five real faults and one, without a comparison. Ask for it when a mistake would be expensive.
 - **It is young.** Whole applications, teams and projects that run for weeks have not been tested.
-
 - **It needs hooks to be allowed.** If they are switched off, the skills work but the guidance does not arrive.
 
 ## Install

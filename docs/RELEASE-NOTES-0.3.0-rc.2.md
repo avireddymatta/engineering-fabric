@@ -15,18 +15,18 @@ Install one plugin, open any repository, say what you want. No setup command, no
 
 ## What was checked
 
-Checked on 24 December 2026 with Claude Code 2.1.357, in empty profiles without a personal `CLAUDE.md`, personal skills or other plugins.
+Checked on 24 December 2026 with Claude Code 2.1.357, in empty profiles without a personal `CLAUDE.md`, personal skills or other plugins. One exception: the two calibration sessions also had plugins that Claude Code added from the claude.ai account. They are not among the results below.
 
 **Without model calls, on Windows 11 and Ubuntu 26.04, all passed**
 
-- Installation with the public command (Git read a local copy, because this version is not on GitHub yet). The installed files equal the committed ones and keep working when the source is gone.
+- Installation with the public command (before publication, so Git read a local copy instead of GitHub). The installed files equal the committed ones and keep working when the source is gone.
 - All 14 skills and the reviewer are listed. The guidance arrives once in a new conversation, is not repeated on resume or fork, and leaves the repository untouched. A project's own skills stay available.
 - With hooks off, the skills remain and only the guidance is missing.
 - Upgrade from 0.2, removal of the old block, rollback to 0.2, and uninstallation without leftovers.
 - The start hook gave the same text in 20 of 20 starts: about 0.1 seconds on Windows, 0.01 on Ubuntu. It also works through PowerShell.
 - After `/clear` (Ubuntu) and after compaction (Ubuntu, one short model session), the active conversation holds exactly one copy.
 
-**With a model, one run each (12 Sonnet, 4 Opus, 2 Haiku sessions in total)**
+**With a model, one run each (12 Sonnet, 4 Opus, 2 Haiku sessions in total, calibration and compaction included)**
 
 | Check | Result |
 |---|---|

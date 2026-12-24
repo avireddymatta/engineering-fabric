@@ -2,7 +2,7 @@
 
 All notable changes. Versions follow SemVer.
 
-## 0.3.0-rc.2 (release candidate, not yet released; see docs/RELEASE-NOTES-0.3.0-rc.2.md)
+## 0.3.0-rc.2 (release candidate, 2026-12-24; see docs/RELEASE-NOTES-0.3.0-rc.2.md)
 
 One plugin that is complete by itself: install it and work.
 
