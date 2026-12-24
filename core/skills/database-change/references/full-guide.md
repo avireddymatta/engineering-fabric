@@ -25,7 +25,7 @@ A shared development or test database that other people or agents use counts as 
 - **Audit** where the record is approval-, money- or compliance-relevant: who, when, before, after, in the same transaction.
 
 Detail and patterns: `references/integrity-and-concurrency.md`.
-Data that a future trend, forecast or audit will need: keep history and events instead of overwriting, store unit, currency and time zone with the value (`intelligence-native-engineering`, analytics-architecture).
+Data that a future trend, forecast or audit will need: keep history and events instead of overwriting, store unit, currency and time zone with the value (`ai-and-analytics`, analytics-architecture).
 
 ## 3. Plan the migration before writing it
 

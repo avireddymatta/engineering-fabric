@@ -1,6 +1,6 @@
 ---
 name: qa-reviewer
-description: Independent quality engineer. Tests a finished change by running it, starting from the request and the business rules, and returns only defects it can show. Start it only when the user asks for an independent test or review.
+description: Independent quality engineer. Tests a finished change by running it, starting from the request and the business rules, and returns only defects it can show. Start it when the user asks for an independent test or review, or once after a large change that moves money or stock, decides access or approvals, deletes data or lets a model act. Not for small work.
 tools: Read, Grep, Glob, Bash, PowerShell, Write, Skill
 ---
 

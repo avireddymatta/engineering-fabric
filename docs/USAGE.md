@@ -19,7 +19,7 @@
 | **New application, rough idea** | "We need an app for tool hire between branches. Ask first." | One short round of questions with recommendations, then the smallest whole path |
 | **Application from a BRD** | "Build phase 1 of docs/BRD.md. List contradictions and missing decisions first." | Conflicts and owner's decisions listed before code; work in slices. For a written plan, use plan mode |
 | **Change in a mature application** | "Add a cost centre to purchase orders." | The repository's own rules lead; `database-change` for the column; every reader of it updated |
-| **Approvals and permissions** | "Orders above 5,000 need a second approver." | `security` and `money-and-state`. Say it yourself: "nobody may approve their own request" |
+| **Approvals and permissions** | "Orders above 5,000 need a second approver." | `security` and `business-rules-and-transactions`; the model asks or states who may not both request and approve |
 | **Database change** | "Make supplier tax numbers unique." | Existing duplicates, locks and the way back are written down; not run on a shared database without a yes |
 | **AI or analytics** | "Add an assistant that answers questions about stock." | Figures come from code, the model only proposes, a time limit and a plain error message |
 | **Independent test** | "The permit module is finished. Have it independently tested against docs/permits.md." | `qa-reviewer` runs its own cases and returns defects with steps |
@@ -39,7 +39,7 @@ The project's `CLAUDE.md` and skills win. Fabric adds a risk rule only where the
 
 ## Independent testing: when, and was it worth it?
 
-Ask for it on large work that moves money or stock, decides access, deletes data or lets a model act. On small changes it found nothing in our tests. Give it the rules (a document or a few sentences), not your opinion of the code. Afterwards count real defects, false ones and the time it took. Try the plain request "test this" on similar work now and then, and compare.
+It starts once by itself after large work that moves money or stock, decides access, deletes data or lets a model act; ask for it at any other time, or say "no independent review". On small changes it found nothing in our tests. Give it the rules (a document or a few sentences), not your opinion of the code. Afterwards count real defects, false ones and the time it took. Try the plain request "test this" on similar work now and then, and compare.
 
 ## Keep a short log
 

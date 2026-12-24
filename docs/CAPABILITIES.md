@@ -8,12 +8,12 @@ Engineering Fabric 0.3 is one Claude Code plugin with 6 skills, 1 reviewer agent
 
 1. **You install the plugin.** Claude Code now knows its skills and its agent.
 2. **You run `/engineering-fabric:setup` once.** It checks for conflicts with what you already have. If you say yes, it adds a short block to your `CLAUDE.md`.
-3. **You ask for work as usual.** You do not name a skill. In every session Claude sees only the block and one line for each skill and the agent, about 860 tokens in all.
-4. **Claude decides whether a risk is really there.** Most tasks load nothing. If the work touches, say, a refund, it reads the `money-and-state` skill once, before editing.
+3. **You ask for work as usual.** You do not name a skill. In every session Claude sees only the block and one line for each skill and the agent, about 1,200 tokens in all.
+4. **Claude decides whether a risk is really there.** Most tasks load nothing. If the work touches, say, a refund, it reads the `business-rules-and-transactions` skill once, before editing. For a feature that many people or records depend on, it first thinks through the whole team's questions and may load several skills.
 5. **Claude does the work with its own judgement.** The skill adds a few rules about mistakes that are costly and easy to miss. A few longer guides are opened only for unusual cases.
-6. **If you ask for an independent review,** Claude starts the `qa-reviewer` agent. It never starts by itself.
+6. **An independent review** by the `qa-reviewer` agent starts when you ask, or once after a large change with serious consequences. Small work never starts it.
 
-Example: *"Let customers cancel part of an order and get a refund."* Claude loads `money-and-state`. The rules remind it that refunds together cannot exceed what was paid, that the same request sent twice pays once, and that another customer's order is refused exactly like one that does not exist.
+Example: *"Let customers cancel part of an order and get a refund."* Claude loads `business-rules-and-transactions`. The rules remind it that refunds together cannot exceed what was paid, that the same request sent twice pays once, and that another customer's order is refused exactly like one that does not exist.
 
 Skills are instructions, not locks: Claude can miss one. Keep your own tests, permissions and code review. More: [ORCHESTRATION.md](ORCHESTRATION.md).
 
@@ -25,20 +25,20 @@ Skills are instructions, not locks: Claude can miss one. Keep your own tests, pe
 
 ### Five risk skills, chosen by Claude
 
-| skill | loads when the work touches | say, for example | what it guards against |
+| skill | loads when the work touches | say, for example | what it reminds Claude to check |
 |---|---|---|---|
 | `security` | who may see or do something, somebody's record, outside input | "Let area managers see orders of their depots" | an export, a list or an error message that gives away another person's data |
-| `money-and-state` | money, stock, hours, approvals, status, repeated requests | "Add partial refunds" | paying twice, passing a limit, an approval that survives a change |
+| `business-rules-and-transactions` | limits, balances, approvals, status steps, cancellations, repeated requests, in any field | "A changed leave request must be approved again" | doing something twice, passing a limit, approving your own request, an approval that survives a change |
 | `database-change` | tables, migrations, constraints, stored data | "Make the email unique" | breaking existing rows, blocking a live table, no way back |
-| `intelligence-native-engineering` | a metric or forecast, or an AI feature that uses application data | "Add an assistant that answers stock questions" | invented figures, AI acting without a check, a page that fails when the AI service does |
+| `ai-and-analytics` | a metric or forecast, or an AI feature that uses application data | "Add an assistant that answers stock questions" | invented figures, AI acting without a check, a page that fails when the AI service does |
 | `discover-requirements` | a business area with unspoken rules, or a decision only the owner can take | "We need hot work permits" | a tidy system built on a rule nobody confirmed |
 
-### Two parts you start yourself
+### Setup and the reviewer
 
 | part | how | what it does |
 |---|---|---|
 | `setup` (skill) | type `/engineering-fabric:setup` | reports conflicts and older versions; adds, replaces or removes the `CLAUDE.md` block, only after a yes |
-| `qa-reviewer` (agent) | "Get an independent review of this" | tests finished work in its own context: good, bad, breaking, boundary and people cases, starting from your request and business rules. It reports only defects it can show |
+| `qa-reviewer` (agent) | "Get an independent review of this", or by itself once after large, consequential work | tests finished work in its own context: good, bad, breaking, boundary and people cases, starting from your request and business rules. It reports only defects it can show |
 
 The reviewer is told not to change project files, but it has file and shell tools, so this is an instruction and not a lock.
 
@@ -49,7 +49,7 @@ They need Node 18 or later, except the SQL files, and run only when you or Claud
 | where | what |
 |---|---|
 | `setup/scripts` | the conflict report and the block installer |
-| `intelligence-native-engineering/scripts` | a check of metric definitions and a forecast backtest |
+| `ai-and-analytics/scripts` | a check of metric definitions and a forecast backtest |
 | `database-change/scripts` | PostgreSQL examples and health queries |
 
 The test probes in `tools/probes` are for maintaining Fabric and are **not installed** ([what they do](../tools/probes/README.md)).
@@ -72,9 +72,9 @@ Version 0.2 was compared with plain Claude in small tests. **0.3 was not compare
 
 | part | result |
 |---|---|
-| `security`, `money-and-state` | clear gain in refusing what must be refused; the other money rules were not tested alone |
+| `security`, `business-rules-and-transactions` | clear gain in refusing what must be refused; the other rules were not tested alone |
 | `database-change` | gain on one task |
-| `intelligence-native-engineering` | clear gain for AI features; none shown for metrics |
+| `ai-and-analytics` | clear gain for AI features; none shown for metrics |
 | `discover-requirements` | likely gain, few runs |
 | `qa-reviewer` | found real faults on two large builds; no gain shown on small ones. Its 0.3 text has not been tried on a real build |
 

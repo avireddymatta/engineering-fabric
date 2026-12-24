@@ -5,12 +5,12 @@
 | aim | how it is done | what it does not promise |
 |---|---|---|
 | Selective, risk-based help | five one-line descriptions name a risk; ordinary work loads nothing | loading is the model's judgement |
-| Little always-on text | about 860 tokens measured | |
+| Little always-on text | about 1,200 tokens | |
 | Learning the business first | `discover-requirements`: look, walk one real case, ask once | it does not know your rules or the law; it labels assumptions |
-| Money and state integrity | `money-and-state`: limits, repeats, stale approvals, no partial change | not a replacement for constraints and tests |
+| Business rules and transactions | `business-rules-and-transactions`: limits, repeats, stale approvals, no partial change | not a replacement for constraints and tests |
 | Access and database safety | `security`, `database-change` | no certification |
 | AI inside applications | figures from code, the model proposes, code checks, a person confirms | |
-| Independent testing | `qa-reviewer`, only when asked | no gain on small work |
+| Independent testing | `qa-reviewer`, when you ask, or once after large, consequential work | no gain on small work |
 | Honest completion | one line in the block: claim only what was seen, name what is unproven | not enforced; one false claim was seen in 0.1 |
 | Progressive disclosure | the decisive rules are in the skill; long guides in `references/` for rare cases | models often do not open references |
 | Your project first | the project's instructions and skills win | |

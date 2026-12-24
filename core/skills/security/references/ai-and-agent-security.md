@@ -1,6 +1,6 @@
 # AI features and agents: security review
 
-Restated from established guidance (sources in `intelligence-native-engineering/SOURCES.md`). A prompt is not a security boundary; the controls below live in code.
+Restated from established guidance (sources in `ai-and-analytics/SOURCES.md`). A prompt is not a security boundary; the controls below live in code.
 
 1. **Authority.** The AI acts with the caller's authority and no more. Scope every retrieval, tool call and cache by the caller's tenant and role. A tool the model can call is a capability an attacker who controls any text the model reads can use.
 2. **Least privilege tools.** Few tools, narrow inputs, read-only by default. Writes, money, external messages and deletions are separate tools behind a gate.
@@ -13,4 +13,4 @@ Restated from established guidance (sources in `intelligence-native-engineering/
 9. **Audit.** Record who or what acted, with which inputs, policy and result, without storing secrets.
 10. **Supply chain.** Pin models, prompts and tool servers; review third-party tool servers like any dependency (`supply-chain.md`).
 
-Review method: list every input that reaches the model, every tool it can call, and every place its output goes; for each pair of (untrusted input, powerful tool) write the test that shows the harm is blocked (the `intelligence-native-engineering` skill, `references/proving-ai-and-metrics.md`). A scanner finding nothing does not show a system resists injection.
+Review method: list every input that reaches the model, every tool it can call, and every place its output goes; for each pair of (untrusted input, powerful tool) write the test that shows the harm is blocked (the `ai-and-analytics` skill, `references/proving-ai-and-metrics.md`). A scanner finding nothing does not show a system resists injection.

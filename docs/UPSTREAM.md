@@ -11,8 +11,8 @@ Fabric is small on purpose. This page says where its ideas come from, which outs
 | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | ideas in `discover-requirements` and the reviewer |
 | [obra/superpowers](https://github.com/obra/superpowers) | MIT | ideas in `discover-requirements` and the reviewer |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | one idea in `security` |
-| [link7373/agentic-bi-team](https://github.com/link7373/agentic-bi-team), [onewave-ai/claude-skills](https://github.com/onewave-ai/claude-skills) | MIT | ideas in `intelligence-native-engineering` |
-| [dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills), [mmccalla/coding-agent-skill-library](https://github.com/mmccalla/coding-agent-skill-library) | Apache-2.0 | ideas in `intelligence-native-engineering`, `security` |
+| [link7373/agentic-bi-team](https://github.com/link7373/agentic-bi-team), [onewave-ai/claude-skills](https://github.com/onewave-ai/claude-skills) | MIT | ideas in `ai-and-analytics` |
+| [dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills), [mmccalla/coding-agent-skill-library](https://github.com/mmccalla/coding-agent-skill-library) | Apache-2.0 | ideas in `ai-and-analytics`, `security` |
 | [borghei/Claude-Skills](https://github.com/borghei/Claude-Skills) | MIT with Commons Clause | ideas only; nothing may be copied |
 
 Exact commits: `upstream/sources.json`. What was taken and changed, row by row: each skill's `SOURCES.md`. Licence texts: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
@@ -38,12 +38,16 @@ Read on 24 December 2026, in part, not compared with Fabric by a test. The insta
 |---|---|
 | **Superpowers** | use it *instead of* Fabric. It is a complete method, and at session start it tells the model to look for skills first; Fabric says the opposite |
 | **the whole Addy Osmani plugin** | 26 descriptions (about 2,700 tokens, estimated) are always listed, and its security skill overlaps ours. Choose single skills |
-| **two skills for one job** | keep one. Your project's own skill wins |
+| **several skills for one job** | keep one. Your project's own skill wins |
 | **UI UX Pro Max** | a catalogue of styles. Avoid it where a design system exists |
 
 ## When to adopt something from outside
 
 When it is clearly better for a job you have, its licence allows it, you have read what it runs, and it does not fight what you already use. **No failure has to happen first**, and effort already spent on ours is not a reason to keep ours. If it replaces one of our skills, remove ours in the same change.
+
+## Methods used in our own words
+
+`ai-and-analytics` has a page on improving a prompt, forecast or search by experiment: fixed measure, one change, keep or revert. [karpathy/autoresearch](https://github.com/karpathy/autoresearch) works the same way; it has no licence file, so nothing was copied. For applications built with CrewAI, use its [official skills](https://github.com/crewAIInc/skills) (MIT) in that project.
 
 ## Checking for improvements, when you want to
 

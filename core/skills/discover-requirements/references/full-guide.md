@@ -42,7 +42,7 @@ Switch form when the uncertainty changes: an interview that settles the why usua
 ## 5. Converge to a written intent
 
 When you can predict their answer to the next three questions you would ask, stop asking and write the intent (`references/intent-template.md`):
-For a new product, module or capability also ask which decisions its users make and what they would need to see to make them; that feeds `intelligence-native-engineering`. Skip it for fixes and maintenance.
+For a new product, module or capability also ask which decisions its users make and what they would need to see to make them; that feeds `ai-and-analytics`. Skip it for fixes and maintenance.
 
 - outcome, who it serves, why now, the binding constraint;
 - 2 to 7 acceptance criteria, each checkable by a test or a probe, phrased as observable behaviour;

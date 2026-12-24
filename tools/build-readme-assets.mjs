@@ -44,16 +44,16 @@ function flow(c) {
   const node = (y, title, sub, o = {}) => [`<circle cx="${x}" cy="${y}" r="11" fill="${o.open ? c.bg : c.ink}" stroke="${c.ink}" stroke-width="3" ${o.open ? 'stroke-dasharray="5 4"' : ''}/>`, text(tx, y + 1, title, { size: 24, weight: 600, fill: c.ink }), text(tx, y + 30, sub, { size: 19, fill: c.mute })];
   b.push(`<path d="M${x} 40V${742}" stroke="${c.ink}" stroke-width="4" fill="none"/>`);
   b.push(`<path d="M${x} 140 C${x} 205 150 190 226 212" stroke="${c.accent}" stroke-width="5" fill="none"/>`, `<path d="M226 372 C150 392 ${x} 380 ${x} 440" stroke="${c.accent}" stroke-width="5" fill="none"/>`);
-  b.push(`<rect x="226" y="192" width="552" height="200" rx="12" fill="${c.soft}" stroke="${c.accent}" stroke-width="2"/>`, text(250, 230, 'Yes: load that one skill, before editing', { size: 22, weight: 600, fill: c.accent }));
-  ['Access and permissions', 'Stored data', 'Money, stock, approvals', 'Metrics and AI features', 'Unfamiliar business rules'].forEach((s, i) => { const cx = 250 + (i % 2) * 280, cy = 270 + Math.floor(i / 2) * 42; b.push(`<rect x="${cx}" y="${cy - 14}" width="8" height="16" rx="3" fill="${c.accent}"/>`, text(cx + 18, cy, s, { size: 19, fill: c.ink })); });
+  b.push(`<rect x="226" y="192" width="552" height="200" rx="12" fill="${c.soft}" stroke="${c.accent}" stroke-width="2"/>`, text(250, 230, 'Yes: load what fits, before editing', { size: 22, weight: 600, fill: c.accent }));
+  ['Access and permissions', 'Stored data', 'Business rules, approvals', 'Metrics and AI features', 'Unfamiliar business rules'].forEach((s, i) => { const cx = 250 + (i % 2) * 280, cy = 270 + Math.floor(i / 2) * 42; b.push(`<rect x="${cx}" y="${cy - 14}" width="8" height="16" rx="3" fill="${c.accent}"/>`, text(cx + 18, cy, s, { size: 19, fill: c.ink })); });
   ['No, for most', 'work: nothing', 'is loaded'].forEach((s, i) => b.push(text(64, 272 + i * 25, s, { size: 19, fill: c.ink, weight: 600 })));
   b.push(node(40, 'You ask, in your own words', 'Your project’s own rules come first'));
   b.push(node(140, 'Is one of these risks really in the change?', 'The model decides, from one line per skill'));
   b.push(node(450, 'The agent builds it, its own way', 'No coordinator, no scoring step, no required report'));
   b.push(node(547, 'Checks in proportion to the risk', 'The refused case, the repeat, the limit, the way back'));
-  b.push(node(644, 'Independent review, only when you ask', 'A second agent starts from the business rules and tries to break it', { open: true }));
+  b.push(node(644, 'Independent review: on request or for big risks', 'A second agent starts from the business rules and tries to break it', { open: true }));
   b.push(node(741, 'A result you can judge', 'What was verified, and what is still unproven'));
-  return svg(800, 790, 'How Engineering Fabric works', 'A request goes to the agent. If no listed risk is in the change, nothing is loaded and the agent simply builds it. If a risk is present, one matching skill is loaded first. Checks follow the risk, an independent review runs only on request, and the result says what was verified.', b);
+  return svg(800, 790, 'How Engineering Fabric works', 'A request goes to the agent. If no listed risk is in the change, nothing is loaded and the agent simply builds it. If a risk is present, the matching skills are loaded first. Checks follow the risk, an independent review runs on request or once after large, consequential work, and the result says what was verified.', b);
 }
 
 function anatomy(c) {
@@ -61,9 +61,9 @@ function anatomy(c) {
   const chips = (y, list, w, o = {}) => list.map((s, i) => [`<rect x="${24 + i * (w + 10)}" y="${y}" width="${w}" height="40" rx="8" fill="${c.bg}" stroke="${o.stroke || c.line}" stroke-width="1.5" ${o.dash ? 'stroke-dasharray="5 4"' : ''}/>`, text(24 + i * (w + 10) + w / 2, y + 26, s, { size: 18, fill: c.ink, anchor: 'middle' })]);
   b.push(row(1, 84, 'Your project', 'CLAUDE.md, own skills, tests. It comes first'));
   b.push(row(97, 84, 'Claude Code, the agent', 'Plans, writes, debugs and tests with its own judgement'));
-  b.push(row(193, 116, 'Engineering Fabric core', '', { fill: c.soft, stroke: c.accent, color: c.accent }), chips(250, ['Short block', 'Five skills', 'Setup', 'On-request review'], 180, { stroke: c.accent }));
+  b.push(row(193, 116, 'Engineering Fabric core', '', { fill: c.soft, stroke: c.accent, color: c.accent }), chips(250, ['Short block', 'Five skills', 'Setup', 'QA reviewer'], 180, { stroke: c.accent }));
   b.push(row(321, 84, 'Your other plugins, MCP servers and permissions', 'Not changed. Fabric adds no hooks and connects to nothing'));
-  return svg(800, 406, 'What Engineering Fabric adds', 'Layers from top to bottom: your project, which comes first; Claude Code; the Engineering Fabric core with a short block, five skills, setup and an on-request reviewer; and your other tools, which are not changed.', b);
+  return svg(800, 406, 'What Engineering Fabric adds', 'Layers from top to bottom: your project, which comes first; Claude Code; the Engineering Fabric core with a short block, five skills, setup and a QA reviewer; and your other tools, which are not changed.', b);
 }
 
 function outcomes(c) {

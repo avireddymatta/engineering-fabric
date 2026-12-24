@@ -20,7 +20,7 @@ const results = [];
 results.push(run('lint skills', ['tools/lint-skills.mjs']));
 results.push(run('regression tests (Node)', ['--test', ...readdirSync(join(root, 'tools/tests')).filter((f) => f.endsWith('.test.mjs')).map((f) => join('tools', 'tests', f))]));
 results.push(run('probe self-test', ['tools/probes/selftest/run-selftest.mjs']));
-results.push(run('metric and forecast script self-test', ['core/skills/intelligence-native-engineering/scripts/selftest.mjs']));
+results.push(run('metric and forecast script self-test', ['core/skills/ai-and-analytics/scripts/selftest.mjs']));
 results.push(run('no dangling skill references', ['tools/check-references.mjs']));
 results.push(run('provenance parses', ['tools/build-provenance.mjs']));
 results.push(run('privacy scan (generic)', ['tools/scan-private.mjs', '--allow', 'tools/scan-allow.txt']));

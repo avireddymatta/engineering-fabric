@@ -1,14 +1,14 @@
 ---
-name: money-and-state
-description: Use when a change calculates or moves money, stock, hours or another counted quantity, changes an approval or status, or handles a request that can arrive twice. Not for only displaying a stored figure.
+name: business-rules-and-transactions
+description: Use when a change must keep business rules true while records change, such as limits, balances and counts (money, stock, hours, seats), approvals and status steps, cancellations, or a request that can arrive twice. Not for only displaying a stored value or simple field validation.
 ---
 
-# Money, counts and state: the cases that go wrong
+# Business rules and transactions: the cases that go wrong
 
 1. Whole minor units or exact decimals; one rounding rule; the remainder is assigned, not lost.
 2. A limit is checked against what has already happened, not only against this request.
 3. The same request twice has one effect. Two at the same time cannot both pass the check.
-4. An approval stops counting when what was approved changes. A proposal that was replaced, withdrawn or outdated cannot be confirmed. Current state is checked again at the moment of the action.
+4. Settle who may not do both, such as request and approve, or change the bank details and release the payment; check it on the server. An approval stops counting when what was approved changes. A proposal that was replaced, withdrawn or outdated cannot be confirmed. Current state is checked again at the moment of the action.
 5. Every move that is not allowed is refused and changes nothing. A failure half way leaves no partial change.
 6. When something is cancelled or amended, follow it to everything that counted on it: lines, schedules, reservations, reports, notifications.
 7. One place calculates each figure; screens, reports and exports call it.

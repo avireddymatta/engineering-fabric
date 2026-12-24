@@ -8,13 +8,16 @@ One plugin, five skills. What had no shown benefit is gone.
 
 - **Fixed:** the database guidance said a column can be removed by "stop writing, then drop". When the column is required and has no default, every insert fails as soon as the code stops writing it. It now says to make the column nullable, or give it a default, first. The same step is explicit when renaming. Found through the same correction in addyosmani/agent-skills; a regression test covers it.
 - **Removed:** the five optional packs, the text-only directory edition, and the skills `ui-engineering` and `testing`. All stay available in the tag `v0.2.0-rc.1`; how: docs/MIGRATION.md.
-- `qa-reviewer` now carries the testing method itself. It still starts only when you ask.
+- **Renamed:** `money-and-state` is now `business-rules-and-transactions`, and `intelligence-native-engineering` is now `ai-and-analytics`. The old names hid what they cover.
+- **The block looks at every installed skill,** whatever its source: one per job, the project's own first, several together for different risks. For features many people or records depend on, it asks the model to think like a whole team first.
+- `business-rules-and-transactions` asks who may not both request and approve. `ai-and-analytics` has a page on improving by experiment.
+- `qa-reviewer` now carries the testing method itself. It starts when you ask, or once after a large change with serious consequences.
 - The test probes moved to `tools/probes`: maintenance tools, not part of the installed plugin.
 - `setup` reports any `CLAUDE.md` block that is not the current one, and older Fabric plugins that are still enabled.
 - The longer guides no longer point to skills that do not exist; the release check now fails if they do.
 - Provenance no longer records a source from which nothing was copied as "copied".
 - `docs/UPSTREAM.md` lists sources, alternatives, how to install them one at a time, and known conflicts.
-- Always-on text: about 860 tokens (0.2: about 1,030, counted the same way).
+- Always-on text: about 1,200 tokens, estimated (0.2: about 1,030). The block says more, on purpose.
 - **If you upgrade:** run `/engineering-fabric:setup` once, because the old `CLAUDE.md` block names two skills that are gone.
 
 ## 0.2.0-rc.1 (release candidate, 2026-12-23; see docs/RELEASE-NOTES-0.2.0-rc.1.md)

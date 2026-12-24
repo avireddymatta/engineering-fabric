@@ -6,7 +6,7 @@ import { at, node, tmp, write } from './helpers.mjs';
 
 const script = (...p) => at('core', 'skills', ...p);
 const testing = (f) => at('tools', 'probes', f);
-const ine = (f) => script('intelligence-native-engineering', 'scripts', f);
+const ine = (f) => script('ai-and-analytics', 'scripts', f);
 const spec = (t, body) => write(path.join(tmp(t, 'spec'), 'spec.json'), JSON.stringify(body));
 
 const BASE = 'http://127.0.0.1:9';

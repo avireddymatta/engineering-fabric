@@ -41,6 +41,15 @@ Everything is unchanged in the tag `v0.2.0-rc.1`.
 
 **To bring a part back into this repository:** `git checkout v0.2.0-rc.1 -- packs/<name>`.
 
+## Renamed in 0.3
+
+| 0.2 | 0.3 | why |
+|---|---|---|
+| `money-and-state` | `business-rules-and-transactions` | it covers limits, approvals, cancellations and repeated requests in any field, not only finance |
+| `intelligence-native-engineering` | `ai-and-analytics` | says what it is |
+
+If your own notes or a project's `CLAUDE.md` use an old name, change it there.
+
 ## Remove completely
 
 See [INSTALL.md](INSTALL.md#uninstall-and-rollback). Your own text stays exactly as it was.

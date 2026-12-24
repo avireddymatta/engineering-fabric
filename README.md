@@ -3,7 +3,7 @@
 <h3 align="center">Engineering judgement, where it matters.</h3>
 
 <p align="center">
-Lightweight, risk-aware engineering guidance for AI coding agents. It helps prevent costly mistakes<br>
+Lightweight, risk-aware engineering guidance for AI coding agents. It reminds them of costly mistakes<br>
 in security, data integrity, business workflows and AI features, and stays out of everyday work.
 </p>
 
@@ -46,7 +46,7 @@ So we kept what had earned its place. Version 0.3 finishes that: the optional pa
 | Risk skills | 25, led by a coordinator | 7 | **5** |
 | Optional packs | 4 | 5 | none |
 | Hooks | 2 | none in the core | none |
-| Independent review | often started by itself | only when you ask | only when you ask |
+| Independent review | often started by itself | only when you ask | when you ask, or once after large, consequential work |
 
 **The principle behind it:** a capable model already plans, codes, debugs and tests. A rule belongs here only if it prevents a costly mistake we saw the model make, or protects a decision that only you can take.
 
@@ -55,7 +55,7 @@ So we kept what had earned its place. Version 0.3 finishes that: the optional pa
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/flow-dark.svg">
-  <img src="docs/assets/flow-light.svg" width="660" alt="Flow: you ask; the model decides whether a listed risk is really in the change. If not, nothing is loaded. If so, one matching skill is loaded before editing. The agent builds it its own way, checks follow the risk, an independent review runs only when you ask, and the result says what was verified and what is unproven.">
+  <img src="docs/assets/flow-light.svg" width="660" alt="Flow: you ask; the model decides whether a listed risk is really in the change. If not, nothing is loaded. If so, the matching skills are loaded before editing. The agent builds it its own way, checks follow the risk, an independent review runs when you ask or once after large, consequential work, and the result says what was verified and what is unproven.">
 </picture>
 </p>
 
@@ -63,19 +63,21 @@ There is no command to learn. A short block in your `CLAUDE.md` and one line per
 
 ## The five skills
 
-| Skill | The mistake it is there to prevent |
+| Skill | The mistake it reminds the model to check for |
 |---|---|
-| **`security`** | One route checks who owns the record; the export or the error message gives it away<br><sub>**Clear gain** on refusals, with `money-and-state`</sub> |
-| **`money-and-state`** | A repeated request pays twice; an approval survives a change to what was approved<br><sub>**Clear gain** on refusals; the other rules were not tested alone</sub> |
+| **`security`** | One route checks who owns the record; the export or the error message gives it away<br><sub>**Clear gain** on refusals, with `business-rules-and-transactions`</sub> |
+| **`business-rules-and-transactions`** | A repeated request pays twice; an approval survives a change to what was approved<br><sub>**Clear gain** on refusals; the other rules were not tested alone</sub> |
 | **`database-change`** | A new constraint meets old duplicates; nobody wrote down the way back<br><sub>**Gain** on one task</sub> |
-| **`intelligence-native-engineering`** | The assistant invents a total, or the page breaks when the AI service does<br><sub>**Clear gain** for AI features; none shown for metrics</sub> |
+| **`ai-and-analytics`** | The assistant invents a total, or the page breaks when the AI service does<br><sub>**Clear gain** for AI features; none shown for metrics</sub> |
 | **`discover-requirements`** | A tidy system built on a business rule nobody confirmed<br><sub>**Likely gain**, few runs</sub> |
 
-Two more parts run only when you call them: **`setup`** reports conflicts with what you already have and installs the short block, and the **`qa-reviewer`** agent tests finished work independently: good, bad, breaking and boundary cases, starting from your business rules.
+Two more parts: **`setup`**, which you type once, reports conflicts with what you already have and installs the short block. The **`qa-reviewer`** agent tests finished work independently: good, bad, breaking and boundary cases, starting from your business rules. It starts when you ask, or once after a large change with serious consequences.
+
+All of this is guidance. Only your tests, database constraints and permissions enforce a rule.
 
 ## The evidence
 
-We ran the same tasks with plain Claude, with version 0.1 and with version 0.2, and scored them with checks the model could not see. **Version 0.3 was not run again.** Its five skills are the same text as in 0.2, plus one corrected rule about database migrations.
+We ran the same tasks with plain Claude, with version 0.1 and with version 0.2, and scored them with checks the model could not see. **Version 0.3 was not run again.** Its five skills are close to the 0.2 text: two have clearer names and descriptions, and a few rules were added or corrected. The short block has changed more.
 
 <p align="center">
 <picture>
@@ -99,7 +101,7 @@ Measured on 0.2:
 
 <sub>Average cost per run at list prices, used as a yardstick, not a bill. The large workflow ran on an earlier 0.2 draft, and its quality was not compared.</sub>
 
-Do not install it to save money. It adds about **860 tokens** of text to every session (0.2: about 1,030, counted the same way). A skill's own text is added only when it loads.
+Do not install it to save money. It adds about **1,200 tokens** of text to every session (an estimate; 0.2: about 1,030). A skill's own text is added only when it loads.
 
 <details>
 <summary><b>How we tested, and how far to trust it</b></summary>
@@ -173,7 +175,7 @@ More, including existing applications and requirement documents: [docs/USAGE.md]
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/anatomy-dark.svg">
-  <img src="docs/assets/anatomy-light.svg" width="720" alt="Layers: your project comes first; then Claude Code, the agent; then the Engineering Fabric core with a short block, five skills, setup and an on-request review; then your other plugins, MCP servers and permissions, which are not changed.">
+  <img src="docs/assets/anatomy-light.svg" width="720" alt="Layers: your project comes first; then Claude Code, the agent; then the Engineering Fabric core with a short block, five skills, setup and a QA reviewer; then your other plugins, MCP servers and permissions, which are not changed.">
 </picture>
 </p>
 

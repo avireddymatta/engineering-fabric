@@ -1,4 +1,4 @@
-# Sources: intelligence-native-engineering
+# Sources: ai-and-analytics
 
 The methodology (modes, contextual lens, decision map to metric contract to opportunity to boundaries to proof, maturity per capability, hard lines) is original to this library, from the user's specification. Nothing is copied verbatim from the repositories below; their ideas are restated in new text. Sources were chosen after reading their actual skill files (2026-12-20, shallow clones, files opened by a reader and spot-checked by the lead); about 90% of the 1,000+ skills in these repositories were judged not relevant or generic and were not used.
 
@@ -21,3 +21,5 @@ The methodology (modes, contextual lens, decision map to metric contract to oppo
 0.2.0: `SKILL.md` was rewritten as a short original text; the earlier text moved unchanged to `references/full-guide.md`, and the sources above apply to it.
 
 0.3.0: the longer guides no longer point to skills that left the project. Rows above that name such a skill are history.
+
+`references/improve-by-experiment.md` is original text. The idea of a fixed measure, a fixed budget, one change and keep-or-revert is also the method of karpathy/autoresearch (read at 228791f). That project has no licence file, so nothing was copied.
