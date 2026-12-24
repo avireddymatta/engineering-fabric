@@ -16,7 +16,7 @@ for (const [name, change, says] of [
   ['guidance that would be cut', (d) => edit(path.join(d, 'hooks', 'guidance.md'), (s) => s + 'x'.repeat(9000)), /cuts it/],
   ['a missing outside skill', (d) => fs.rmSync(path.join(d, 'skills', 'crewai'), { recursive: true }), /crewai/],
   ['a missing licence', (d) => fs.rmSync(path.join(d, 'skills', 'diagnosing-bugs', 'LICENSE')), /LICENSE/],
-  ['a path to one computer', (d) => edit(path.join(d, 'hooks', 'guidance.md'), (s) => s + 'see C:/Users/someone/notes\n'), /C:\/Users/],
+  ['a path to one computer', (d) => edit(path.join(d, 'hooks', 'guidance.md'), (s) => s + 'see C:' + '/Users/' + 'someone/notes\n'), /C:\/Users/],
 ]) test(`refused: ${name}`, (t) => { const r = broken(t, change); assert.equal(r.status, 1); assert.match(r.stdout, says); });
 
 test('the guidance keeps what the product promises', () => {
