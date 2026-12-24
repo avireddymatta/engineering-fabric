@@ -23,6 +23,7 @@ results.push(run('probe self-test', ['tools/probes/selftest/run-selftest.mjs']))
 results.push(run('metric and forecast script self-test', ['core/skills/ai-and-analytics/scripts/selftest.mjs']));
 results.push(run('self-contained plugin', ['tools/check-package.mjs']));
 results.push(run('no dangling skill references', ['tools/check-references.mjs']));
+results.push(run('documents agree with the source', ['tools/check-docs.mjs']));
 results.push(run('provenance parses', ['tools/build-provenance.mjs']));
 results.push(run('privacy scan (generic)', ['tools/scan-private.mjs', '--allow', 'tools/scan-allow.txt']));
 if (ti >= 0) {

@@ -3,11 +3,10 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { REMOVED } from './retired-names.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..'), core = join(root, 'core');
 const names = readdirSync(join(core, 'skills')).filter((s) => statSync(join(core, 'skills', s)).isDirectory());
 const skills = names.map((s) => join(core, 'skills', s));
-// Parts of earlier versions. A pointer to one of them would send the model to something it cannot load.
-const REMOVED = ['testing', 'ui-engineering', 'engineering-workflow', 'implement-change', 'question-policy', 'verify-and-report', 'spec-and-plan', 'root-cause-debugging', 'api-and-integration', 'performance', 'refactor-and-design', 'release-and-operations', 'code-exploration', 'docs-and-decisions', 'finish-and-integrate', 'delegate-and-gate', 'worker-contract', 'skill-authoring', 'research-and-sources', 'review', 'design-studio', 'business-docs'];
 const BUILT_IN = ['claude-api', 'code-review', 'simplify'];
 const gone = new RegExp('`(?:engineering-fabric(?:-[a-z]+)?:)?(' + REMOVED.join('|') + ')`|specialists pack|optional pack|FABRIC_GATE|FABRIC_WORKER_GUARD');
 let bad = 0, checked = 0;

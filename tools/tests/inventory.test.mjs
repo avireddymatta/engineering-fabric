@@ -19,7 +19,3 @@ test('README graphics are current and the README names the released version', ()
   const r = spawnSync(process.execPath, [path.join(root, 'tools/build-readme-assets.mjs'), '--check'], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stdout);
   const v = JSON.parse(read('core/.claude-plugin/plugin.json')).version; assert.ok(read('README.md').includes(v), v);
 });
-test('relative links in the product documents resolve', () => {
-  const docs = ['README.md', 'SECURITY.md', 'CONTRIBUTING.md', 'core/README.md', 'tools/probes/README.md', 'THIRD_PARTY_NOTICES.md', ...fs.readdirSync(path.join(root, 'docs')).filter(f => f.endsWith('.md')).map(f => 'docs/' + f)];
-  for (const d of docs) for (const m of read(d).matchAll(/(?:\]\(|(?:src|srcset|href)=")(?!https?:|#|mailto:)([^)#\s"]+)/g)) assert.ok(fs.existsSync(path.join(root, path.dirname(d), m[1])), d + ' -> ' + m[1]);
-});
