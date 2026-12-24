@@ -5,7 +5,7 @@ Install one plugin, open any repository, say what you want. No setup command, no
 ## What changed since 0.2
 
 - **Complete by itself.** The plugin gives Claude its guidance at session start. Before, someone had to run setup so that it was written into a `CLAUDE.md`.
-- **Eight skills from other projects** are inside, adapted, with their licences: hard bugs, review findings, performance, APIs, accessibility, monitoring, CrewAI and Claude API examples. [Who made them](CAPABILITIES.md#special-work-skills-adapted-from-other-projects).
+- **Eight skills from other projects** are inside, adapted, with their licences: hard bugs, review findings, performance, APIs, accessibility, monitoring, CrewAI and Claude API examples. [Who made them](CAPABILITIES.md#skills-for-special-work).
 - **A wrong rule is fixed.** Retiring a required database column: make it nullable, or give it a default, before the code stops writing it. The old text led to failing inserts.
 - **`security`** also names logins, sessions, uploads and personal data.
 - **Two clearer names:** `money-and-state` is now `business-rules-and-transactions`; `intelligence-native-engineering` is now `ai-and-analytics`.

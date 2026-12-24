@@ -1,6 +1,6 @@
 # Upgrade and go back
 
-For Claude Code. New installations need nothing from this page.
+For Claude Code. New installations need nothing from this page. In GitHub Copilot a normal [update](INSTALL.md#check-update-switch-off-remove-in-vs-code) is enough.
 
 **Why it needs care:** 0.1 and 0.2 put a block in your `CLAUDE.md`. It names skills that are gone. Since 0.3 the plugin gives its guidance itself, so the block should go.
 
@@ -16,7 +16,7 @@ Project `CLAUDE.md` files may hold an old block too: run setup there with `proje
 
 ## Upgrade from 0.3.0-rc.2
 
-The normal [update](INSTALL.md#update) is enough. In Claude Code only the version changes; the new parts are for GitHub Copilot.
+The normal [update](INSTALL.md#check-update-switch-off-remove) is enough. In Claude Code only the version changes; the new parts are for GitHub Copilot.
 
 ## Upgrade from a local folder or an earlier 0.3
 
@@ -68,4 +68,4 @@ If your own notes or a project's `CLAUDE.md` use an old name, change it there.
 
 ## Remove completely
 
-See [INSTALL.md](INSTALL.md#uninstall-and-roll-back). Your own text stays exactly as it was.
+See [INSTALL.md](INSTALL.md#check-update-switch-off-remove). Your own text stays exactly as it was.

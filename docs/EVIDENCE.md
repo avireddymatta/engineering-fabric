@@ -2,7 +2,7 @@
 
 What we tested, what came out, and what it does not show. Tests ran from 21 to 23 December 2026, all in **Claude Code with Claude models**, except [one session in GitHub Copilot](#github-copilot-one-session) on 24 December. **Plain** is Claude Code with nothing added.
 
-**In short:** Engineering Fabric closed a few specific, costly gaps that plain Claude left open. It did not make Claude better at ordinary development. Samples are small, and the author of Fabric ran the tests.
+**In short:** Engineering Fabric closed a few specific, costly gaps that plain Claude left open. It did not make Claude better at ordinary development. Samples are small, and the author of Fabric ran the tests. What is proven today, level by level from "installed" to "better software": [Status](STATUS.md#five-different-questions).
 
 ## What this says about 0.3
 

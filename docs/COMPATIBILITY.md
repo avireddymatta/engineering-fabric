@@ -28,9 +28,10 @@ The tests for Claude Code and Copilot can be repeated without an account or cost
 | The model picks a fitting skill by itself | yes, used | sees all descriptions, tested | yes, used | **no**, names only by default; tested |
 | `setup` only when you type it | yes, used | yes, tested | yes, read in code | **no**, listed like the others; tested |
 | Guidance arrives | yes, used | yes, tested | yes, used | after you approve the hook, tested |
-| `qa-reviewer` agent, when you ask | yes, used | yes, tested | yes, used |
+| `qa-reviewer` agent, when you ask | yes, used | yes, tested | yes, used | **no**, [see below](#openai-codex) |
 | `qa-reviewer` starts by itself after large, risky work | yes, used once | not seen | not seen | **no**, tested |
-| Update, switch off, uninstall | yes, used | yes, tested | yes, documented | not checked |
+| Update, switch off, uninstall | yes, used | yes, tested | yes, tested as commands | not checked |
+| On or off per repository | yes, tested | yes, tested in a trusted folder | yes, tested in a trusted folder | not checked |
 
 **Copilot coding agent on github.com:** GitHub documents that it takes plugins from a file in the repository, `.github/copilot/settings.json`. Which parts of a plugin it uses is not documented, and we have not tried it.
 
@@ -38,38 +39,15 @@ The tests for Claude Code and Copilot can be repeated without an account or cost
 
 ## GitHub Copilot
 
-**Copilot CLI**
-
-```
-copilot plugin marketplace add avireddymatta/engineering-fabric
-copilot plugin install engineering-fabric@engineering-fabric
-```
-
-To stay on one version, add its tag to the first command, for example `avireddymatta/engineering-fabric#v0.3.0-rc.3`.
-
-**VS Code.** Type in a chat with the **Copilot** agent, one after the other, then start a new chat:
-
-```
-/plugin marketplace add avireddymatta/engineering-fabric
-/plugin install engineering-fabric@engineering-fabric
-```
-
-This is the same program as Copilot CLI, and there these two steps are tested. **Do not use "Install Plugin from Source"** for this repository. Copilot then looks for `plugin.json` at the top of the repository, but the plugin is in the folder `core`, so it stops with "No plugin.json found in repository". GitHub is also phasing out that way of installing. A copy on your computer works with the same two commands: give the folder instead of `avireddymatta/engineering-fabric`.
-
-VS Code also finds plugins that you installed with Copilot CLI.
+Installing, enabling per repository and removing: [GitHub Copilot in VS Code](INSTALL.md#github-copilot-in-vs-code) and [Copilot CLI](INSTALL.md#github-copilot-cli).
 
 **One text, two ways in.** Copilot ignores what our start-up hook prints, but reads rules from a plugin. So the plugin holds the same guidance as `core/hooks/guidance.md` and as `core/rules/engineering-fabric.mdc`. Each tool uses one. The second is made from the first by `tools/sync-guidance.mjs`, and `tools/check-package.mjs` fails when they differ.
-
-To check it, ask in a new session: *"What does your Engineering Fabric guidance say comes first?"* It should name quality, reliability and correctness. If not, update Copilot, or copy the text of [`core/hooks/guidance.md`](../core/hooks/guidance.md) into the project's `AGENTS.md`.
-
-To see whether a skill was used, look for a line such as **Read skill security** in the VS Code chat. In a new session, type `/` to list the skills or start one yourself.
 
 Good to know:
 
 - **Open a Git repository.** In a folder without Git, Copilot also reads the skills of every parent folder, up to your home folder (tested).
 - **Many other skills can push ours out.** Copilot gives all skill descriptions together 15,000 characters and drops the rest, plugins last (tested). Ours need about 4,600. VS Code allows 30,000 (read in code). If skills are missing, remove personal ones you do not use, or raise the limit: the variable `SKILL_CHAR_BUDGET` for the CLI (tested), the setting `chat.copilot.skillCharBudget` in VS Code (read in code).
 - **A skill of the same name in your project replaces ours.** If both `.agents/skills` and `.claude/skills` hold one, Copilot takes the one in `.agents/skills`. Watch for old copies there.
-- **Copilot CLI does not update Fabric by itself.** Use `copilot plugin update engineering-fabric@engineering-fabric`.
 - **The reviewer does not get the guidance,** only its own instructions. That is on purpose and the same in Claude Code: it should judge the work by the request and the rules, and the guidance is written for the agent that builds.
 - **`setup` is for Claude Code.** It looks only at Claude Code's files.
 - **A company can restrict plugins and hooks** for its members through managed settings.

@@ -2,12 +2,16 @@
 
 For people who want to understand or change Fabric. What it offers to users: [Capabilities](CAPABILITIES.md).
 
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/anatomy-dark.svg">
-  <img src="assets/anatomy-light.svg" width="720" alt="Layers: your project comes first; then your coding agent; then Engineering Fabric with its guidance, thirteen skills and a QA reviewer; then your other plugins, MCP servers and permissions, which are not changed.">
-</picture>
-</p>
+```mermaid
+flowchart TD
+    M[core/hooks/guidance.md<br>the only source of the guidance]
+    M --> H[Start-up hook<br>prints it] --> C[Claude Code]
+    M --> U[core/rules<br>checked copy] --> V[GitHub Copilot]
+    C --> S[core/skills, core/agents<br>14 skills, 1 reviewer]
+    V --> S
+```
+
+One plugin serves both tools. Only the way in differs for the guidance.
 
 **The principle.** Engineering Fabric complements and amplifies the model's own intelligence. It must not needlessly constrain its reasoning, creativity, autonomy or speed. A strong model already plans, codes, debugs and tests well, so a rule belongs here only when it prevents a costly mistake the model was seen to make, or protects something only the owner can decide.
 

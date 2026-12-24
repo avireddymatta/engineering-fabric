@@ -2,10 +2,11 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..'), read = f => fs.readFileSync(path.join(root, f), 'utf8'), doc = read('docs/CAPABILITIES.md');
 const plugins = JSON.parse(read('.claude-plugin/marketplace.json')).plugins.map(p => { const dir = p.source.replace(/^\.\//, ''), names = fs.readdirSync(path.join(root, dir, 'skills')); return { name: p.name, dir, names, byName: names.filter(n => /^disable-model-invocation:\s*true/m.test(read(`${dir}/skills/${n}/SKILL.md`))) }; });
-test('every skill is listed and the counts per plugin are right', () => {
-  for (const p of plugins) { const row = doc.split('\n').find(l => l.startsWith('|') && l.includes('`' + p.name + '`') && l.includes('`' + p.dir + '`')); assert.ok(row, p.name); assert.deepEqual(row.split('|').slice(3, 6).map(x => Number(x)), [p.names.length, p.names.length - p.byName.length, p.byName.length], p.name); for (const n of p.names) assert.ok(doc.includes('`' + n + '`'), n); }
-  assert.ok(doc.includes(`${plugins.reduce((s, p) => s + p.names.length, 0)} skills`));
-  assert.deepEqual(plugins.map((p) => p.dir), ['core']);
+test('the counts in the overview table are right', () => { // tools/check-docs.mjs checks the entry of each skill
+  const [p] = plugins, count = (start) => Number(doc.split('\n').find((l) => l.startsWith('| [' + start))?.split('|')[2]);
+  const adapted = p.names.filter((n) => fs.existsSync(path.join(root, p.dir, 'skills', n, 'LICENSE'))).length;
+  assert.deepEqual([count('Skills for risks'), count('Skills for special work'), count('Reviewer'), count('Setup')], [p.names.length - adapted - p.byName.length, adapted, 1, p.byName.length]);
+  assert.deepEqual(plugins.map((x) => x.dir), ['core']);
 });
 test('one agent that carries its own method', () => {
   assert.deepEqual(fs.readdirSync(path.join(root, 'core/agents')), ['qa-reviewer.md']);

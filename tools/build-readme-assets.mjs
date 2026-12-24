@@ -39,33 +39,6 @@ function hero() {
   return svg(W, H, 'Engineering Fabric', 'The name beside a woven pattern: many plain threads, with five coloured threads woven in at a few places.', b);
 }
 
-function flow(c) {
-  const b = [], x = 40, tx = 84;
-  const node = (y, title, sub, o = {}) => [`<circle cx="${x}" cy="${y}" r="11" fill="${o.open ? c.bg : c.ink}" stroke="${c.ink}" stroke-width="3" ${o.open ? 'stroke-dasharray="5 4"' : ''}/>`, text(tx, y + 1, title, { size: 24, weight: 600, fill: c.ink }), text(tx, y + 30, sub, { size: 19, fill: c.mute })];
-  b.push(`<path d="M${x} 40V${742}" stroke="${c.ink}" stroke-width="4" fill="none"/>`);
-  b.push(`<path d="M${x} 140 C${x} 205 150 190 226 212" stroke="${c.accent}" stroke-width="5" fill="none"/>`, `<path d="M226 372 C150 392 ${x} 380 ${x} 440" stroke="${c.accent}" stroke-width="5" fill="none"/>`);
-  b.push(`<rect x="226" y="192" width="552" height="200" rx="12" fill="${c.soft}" stroke="${c.accent}" stroke-width="2"/>`, text(250, 230, 'Yes: load what fits, before editing', { size: 22, weight: 600, fill: c.accent }));
-  ['Access and permissions', 'Stored data', 'Business rules, approvals', 'Metrics and AI features', 'Unfamiliar business rules', 'Hard bugs, speed, APIs'].forEach((s, i) => { const cx = 250 + (i % 2) * 280, cy = 270 + Math.floor(i / 2) * 42; b.push(`<rect x="${cx}" y="${cy - 14}" width="8" height="16" rx="3" fill="${c.accent}"/>`, text(cx + 18, cy, s, { size: 19, fill: c.ink })); });
-  ['No, for most', 'work: nothing', 'is loaded'].forEach((s, i) => b.push(text(64, 272 + i * 25, s, { size: 19, fill: c.ink, weight: 600 })));
-  b.push(node(40, 'You ask, in your own words', 'Your project’s own rules come first'));
-  b.push(node(140, 'Is there a risk, or a need for special knowledge?', 'The model decides, from one line per skill'));
-  b.push(node(450, 'The agent builds it, its own way', 'No coordinator, no scoring step, no required report'));
-  b.push(node(547, 'Checks in proportion to the risk', 'The refused case, the repeat, the limit, the way back'));
-  b.push(node(644, 'Independent review: on request or for big risks', 'A second agent starts from the business rules and tries to break it', { open: true }));
-  b.push(node(741, 'A result you can judge', 'What was verified, and what is still unproven'));
-  return svg(800, 790, 'How Engineering Fabric works', 'A request goes to the agent. If the work carries no listed risk and needs no special knowledge, nothing is loaded and the agent simply builds it. Otherwise the matching skills are loaded first. Checks follow the risk, an independent review runs on request or once after large, consequential work, and the result says what was verified.', b);
-}
-
-function anatomy(c) {
-  const b = [], row = (y, h, title, sub, o = {}) => [`<rect x="1" y="${y}" width="798" height="${h}" rx="12" fill="${o.fill || c.panel}" stroke="${o.stroke || c.line}" stroke-width="2" ${o.dash ? 'stroke-dasharray="7 5"' : ''}/>`, text(24, y + 35, title, { size: 22, weight: 600, fill: o.color || c.ink }), sub ? text(24, y + 64, sub, { size: 19, fill: c.mute }) : ''];
-  const chips = (y, list, w, o = {}) => list.map((s, i) => [`<rect x="${24 + i * (w + 10)}" y="${y}" width="${w}" height="40" rx="8" fill="${c.bg}" stroke="${o.stroke || c.line}" stroke-width="1.5" ${o.dash ? 'stroke-dasharray="5 4"' : ''}/>`, text(24 + i * (w + 10) + w / 2, y + 26, s, { size: 18, fill: c.ink, anchor: 'middle' })]);
-  b.push(row(1, 84, 'Your project', 'Its instructions, skills and tests. It comes first'));
-  b.push(row(97, 84, 'Your coding agent', 'Plans, writes, debugs and tests with its own judgement'));
-  b.push(row(193, 116, 'Engineering Fabric core', '', { fill: c.soft, stroke: c.accent, color: c.accent }), chips(250, ['Guidance', '13 skills', 'QA reviewer', 'Setup, optional'], 180, { stroke: c.accent }));
-  b.push(row(321, 84, 'Your other plugins, MCP servers and permissions', 'Not changed. Fabric connects to nothing'));
-  return svg(800, 406, 'What Engineering Fabric adds', 'Layers from top to bottom: your project, which comes first; your coding agent; the Engineering Fabric core with its guidance, thirteen skills and a QA reviewer; and your other tools, which are not changed.', b);
-}
-
 function outcomes(c) {
   const b = [], X = [372, 494, 616], H = 74, top = 78;
   b.push(text(0, 26, 'Each dot is one run', { size: 19, fill: c.mute }));
@@ -79,7 +52,7 @@ function outcomes(c) {
 }
 
 const files = { 'hero.svg': hero() };
-for (const [t, c] of Object.entries(THEMES)) for (const [n, f] of Object.entries({ flow, anatomy, outcomes })) files[`${n}-${t}.svg`] = f(c);
+for (const [t, c] of Object.entries(THEMES)) for (const [n, f] of Object.entries({ outcomes })) files[`${n}-${t}.svg`] = f(c);
 let stale = 0;
 for (const [f, s] of Object.entries(files)) { const p = path.join(out, f); if (check) { if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== s) { console.log('stale: ' + f); stale++; } } else { fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(p, s); } }
 if (stale) process.exit(1);

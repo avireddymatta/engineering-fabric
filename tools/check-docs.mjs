@@ -48,7 +48,15 @@ const sayCounts = (f, t) => { for (const m of t.matchAll(/\b(\d+|[a-z]+)\s+((?:o
 } };
 for (const f of pages) if (!history(f)) sayCounts(f, read(f));
 sayCounts('plugin.json', plugin.description); sayCounts('marketplace.json', JSON.stringify(market));
-for (const f of ['README.md', 'docs/CAPABILITIES.md']) for (const s of chosen) need(read(f).includes('| `' + s + '` |'), `${f}: no table row for ${s}`);
+for (const s of chosen) need(read('README.md').includes('| `' + s + '` |'), `README.md: no table row for ${s}`);
+// every skill and agent has its own entry, with the same five facts
+const agents = readdirSync(join(root, 'core/agents')).map((f) => f.replace(/\.md$/, '')), parts = read('docs/CAPABILITIES.md').split(/^(?=#{2,3} )/m);
+for (const s of [...skills, ...agents]) {
+  const entry = parts.find((p) => p.split('\n')[0].endsWith('\u00b7 `' + s + '`'));
+  need(entry, `docs/CAPABILITIES.md: no entry for ${s}`);
+  if (entry) for (const fact of ['Say, for example', 'Starts', 'From', 'Needs', 'Limits']) need(entry.includes(`- **${fact}:** `), `docs/CAPABILITIES.md: ${s} has no "${fact}"`);
+}
+for (const f of readdirSync(join(root, 'docs/assets'))) need(linked.has(`docs/assets/${f}`), `docs/assets/${f}: not used by any page`);
 for (const f of pages) for (const m of read(f).matchAll(/\/engineering-fabric:([a-z-]+)/g)) need(skills.includes(m[1]) || history(f), `${f}: ${m[0]} does not exist`);
 
 // 3. retired names
@@ -65,6 +73,25 @@ for (const f of pages) if (!/RELEASE-NOTES|CHANGELOG/.test(f)) for (const m of r
 }
 need(commands > 0, 'no install command found, so none was checked');
 for (const c of [`claude plugin install ${plugin.name} --marketplace ${repo}`, `copilot plugin install ${id}`, `/plugin marketplace add ${repo}\n/plugin install ${id}`]) need(read('README.md').includes(c), `README.md: "${c}" is missing`);
+
+// a table row with a missing cell shifts what it says
+for (const f of pages) {
+  let width = 0, code = false;
+  read(f).split('\n').forEach((l, i) => {
+    if (l.startsWith('```')) code = !code;
+    if (code || !l.startsWith('|')) { width = 0; return; }
+    const cells = l.replace(/\\\|/g, '').replace(/`[^`]*`/g, '').split('|').length;
+    if (width) need(cells === width, `${f}:${i + 1}: this table row has ${cells - 2} cells, not ${width - 2}`); else width = cells;
+  });
+}
+// settings that people copy: valid JSON with the real names; and one installation section per tool
+for (const f of pages) for (const [, json] of read(f).matchAll(/^```json\n([^]*?)^```/gm)) {
+  let v; try { v = JSON.parse(json); } catch { bad.push(`${f}: a JSON example is not valid`); continue; }
+  for (const k of Object.keys(v.enabledPlugins || {})) need(k === id, `${f}: "${k}" in a settings example is not ${id}`);
+  for (const [k, m] of Object.entries(v.extraKnownMarketplaces || {})) need(k === market.name && m.source?.repo === repo, `${f}: wrong marketplace in a settings example`);
+}
+for (const h of ['Claude Code', 'GitHub Copilot in VS Code', 'GitHub Copilot CLI', 'Computers managed by an organisation']) need(headings(read('docs/INSTALL.md')).some((x) => x.level === 2 && x.text === h), `docs/INSTALL.md: no section "${h}"`);
+if (plugin.version.includes('-')) for (const f of ['README.md', 'docs/INSTALL.md', 'docs/STATUS.md']) need(/release candidate/.test(read(f)), `${f}: does not say that ${plugin.version} is a release candidate`);
 
 // Copilot looks for plugin.json at the top of a repository when it installs "from source"; ours is in core/, so that way must only appear as a warning.
 for (const f of pages) if (!history(f)) for (const line of read(f).split('\n')) if (/Install Plugin from Source/i.test(line)) need(/do not use|does not work/i.test(line), `${f}: "Install Plugin from Source" does not work with this repository`);

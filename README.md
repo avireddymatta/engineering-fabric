@@ -14,12 +14,12 @@ Install it, open any repository, say what you want. The agent picks the expertis
 </p>
 
 <p align="center">
-<a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
+<a href="#quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
 <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
 <a href="#what-is-inside">What is inside</a> &nbsp;·&nbsp;
 <a href="#examples">Examples</a> &nbsp;·&nbsp;
 <a href="#evidence">Evidence</a> &nbsp;·&nbsp;
-<a href="#limits">Limits</a>
+<a href="#documentation">Documentation</a>
 </p>
 
 ---
@@ -32,22 +32,109 @@ That is the kind of mistake this project is about: small, easy to miss in review
 
 ## Why install it
 
-**For developers without a team behind them.** Nobody is there to ask who may approve the payment, what happens when a request arrives twice, or how to undo the migration. Fabric reminds the agent to think of it.
+- **It thinks of what you did not mention.** Who may approve this payment? What if the request arrives twice? How do we undo the migration? Without a team, nobody is there to ask.
+- **You learn no commands.** Ask as usual. The agent chooses the expertise, and small work stays small.
+- **Your project stays in charge.** Your own instructions and skills come first. A normal installation writes nothing into your project.
+- **One plugin instead of a pile of them.** Many skill collections want to lead every task and get in each other's way. Fabric joins five skills of its own with eight adapted from other projects, and has no coordinator.
 
-**It adds to the model and does not steer it.** A capable model already plans, codes, debugs and tests. A rule belongs here only if it prevents a costly mistake, brings expertise the request does not mention, or protects a decision that only you can take.
+It adds to what the model can already do and does not steer how it plans, codes or tests.
 
-**One plugin instead of a pile of them.** Many skill collections want to lead every task, and together they get in each other's way. Fabric combines five skills of its own with eight adapted from other projects, and tells the agent that your project's own rules come first.
+## Quick start
+
+**Claude Code** (2.1.292 or later), in a terminal:
+
+```
+claude plugin install engineering-fabric --marketplace avireddymatta/engineering-fabric
+```
+
+**GitHub Copilot in VS Code**, in a chat with the **Copilot** agent, one after the other:
+
+```
+/plugin marketplace add avireddymatta/engineering-fabric
+/plugin install engineering-fabric@engineering-fabric
+```
+
+Do not use **Install Plugin from Source** there; it ends with ["No plugin.json found"](docs/INSTALL.md#install-in-vs-code-for-all-your-projects).
+
+**GitHub Copilot CLI**, in a terminal:
+
+```
+copilot plugin marketplace add avireddymatta/engineering-fabric
+copilot plugin install engineering-fabric@engineering-fabric
+```
+
+Start a **new** session, open any repository and ask: *"What does your Engineering Fabric guidance say is the objective?"* It should name quality, reliability and correctness. Then work as usual.
+
+One repository only, a whole team, updating, removing, company computers: [installation guide](docs/INSTALL.md).
+
+## Where it works
+
+| | Claude Code | Copilot in VS Code | Copilot CLI |
+|---|---|---|---|
+| **State** | **supported** | **new** | **new, not used by us** |
+| Skills chosen by the agent | yes | yes | offered, choice not seen |
+| Guidance | yes | yes | tested |
+| Independent reviewer | yes | yes, when you ask | tested |
+| Tried with real models | yes | one session | no |
+| Windows | yes | yes | tested in part |
+| Linux | yes | not tried | not tried |
+| macOS | not tried | not tried | not tried |
+
+The CLI column rests on tests of the same program inside VS Code, without a real model. OpenAI Codex is not supported, and the Copilot agent on github.com is untested. How we know each of these: [compatibility](docs/COMPATIBILITY.md).
+
+**0.3.0-rc.3 is a release candidate, not a stable release.** It is complete and passed its checks; what is missing is several weeks of real use: [status](docs/STATUS.md).
 
 ## How it works
 
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/flow-dark.svg">
-  <img src="docs/assets/flow-light.svg" width="660" alt="Flow: you ask; the model decides whether the work carries a risk or needs special knowledge. If not, nothing is loaded. If so, the matching skills are loaded before editing. The agent builds it its own way, checks follow the risk, an independent review runs when you ask or once after large, consequential work, and the result says what was verified and what is unproven.">
-</picture>
-</p>
+```mermaid
+flowchart TD
+    A[You ask, in plain words] --> B{{Does the work carry a risk<br>or need special knowledge?}}
+    B -->|no| C[The agent just does it]
+    B -->|yes| D[It loads the matching skills]
+    D --> E[It builds, in its own way]
+    E --> F{{Large and risky,<br>or did you ask?}}
+    F -->|yes| G[An independent reviewer<br>tests the result]
+    F -->|no| H
+    G --> H[You read what was checked<br>and what is still unproven]
+```
 
-There is no command to learn. The agent sees a short guidance text and one line per skill, and **chooses by itself**: one skill per job, several together when they cover different risks, none for small work. More: [how skills are chosen](docs/ORCHESTRATION.md).
+**Choosing.** At the start the agent sees a short guidance text and one line per skill. Before a change that matters it looks at that list and loads what fits: one skill per job, several together when they cover different risks, none for small work. This is the model's judgement, so it can miss one. You can always name a skill.
+
+**Your project first.** Fabric is added beside what you have:
+
+```mermaid
+flowchart TD
+    P[<b>Your project</b><br>its instructions and skills] -->|comes first| A[<b>Your coding agent</b><br>Claude Code or GitHub Copilot]
+    A -->|reads| F
+    subgraph F[Engineering Fabric, one plugin]
+        G[Guidance:<br>what to look out for]
+        S[5 own skills<br>for risks]
+        X[8 adapted skills<br>for special work]
+        R[1 independent<br>reviewer]
+        G --> S
+        G --> X
+        G --> R
+    end
+```
+
+If your project and Fabric both have a skill for the same job, the agent is told to use yours. The adapted skills are copies inside the plugin, so you install nothing else: [how other projects are included](docs/CAPABILITIES.md#how-other-projects-are-included).
+
+**The reviewer** is a second agent that did not write the code:
+
+```mermaid
+sequenceDiagram
+    participant Y as You
+    participant A as Agent
+    participant R as Reviewer
+    Y->>A: "Have this independently tested"
+    A->>R: the request and the rules
+    R->>R: runs its own tests
+    R-->>A: only defects it can show
+    A->>A: checks and fixes them
+    A-->>Y: what was found and what is open
+```
+
+It also starts once by itself after large work that moves money or stock, decides access or approvals, deletes data or lets an AI act. More: [how skills are chosen](docs/ORCHESTRATION.md).
 
 ## What is inside
 
@@ -74,77 +161,33 @@ There is no command to learn. The agent sees a short guidance text and one line 
 | `crewai` | applications built with CrewAI | [CrewAI](https://github.com/crewAIInc/skills) |
 | `claude-cookbooks` | worked examples for the Claude API | [Anthropic](https://github.com/anthropics/claude-cookbooks) |
 
-**An independent reviewer.** The `qa-reviewer` agent tests finished work from your business rules and reports only defects it can show. It starts when you ask, or once after a large change with serious consequences.
-
-It is text, one agent definition and a few check scripts that run only when started. The guidance arrives through one start-up hook in Claude Code and through a rule file in GitHub Copilot. No telemetry, no network connections of its own. Details: [capabilities](docs/CAPABILITIES.md) · [security](SECURITY.md).
-
-## Install
-
-| tool | skills | reviewer | guidance | status |
-|---|---|---|---|---|
-| **Claude Code** | yes | yes | yes | **Supported.** Tested with real models on Windows 11 and Ubuntu |
-| **GitHub Copilot CLI and VS Code** | yes | yes | yes | **New.** Works in tests with Copilot's own program, and in one session with a real model in VS Code on Windows 11 |
-| **Copilot coding agent on github.com** | not tried | not tried | not tried | **Unverified** |
-| **OpenAI Codex** | by name only | no | after you approve the hook | **Not supported**, but it installs |
-
-macOS is untested everywhere. What works, tool by tool, and how we know: [compatibility](docs/COMPATIBILITY.md).
-
-**Claude Code** (2.1.292 or later), in a terminal:
-
-```
-claude plugin install engineering-fabric --marketplace avireddymatta/engineering-fabric
-```
-
-**GitHub Copilot CLI:**
-
-```
-copilot plugin marketplace add avireddymatta/engineering-fabric
-copilot plugin install engineering-fabric@engineering-fabric
-```
-
-**GitHub Copilot in VS Code:** type these in a chat with the **Copilot** agent, one after the other:
-
-```
-/plugin marketplace add avireddymatta/engineering-fabric
-/plugin install engineering-fabric@engineering-fabric
-```
-
-Do not use **Install Plugin from Source** for this repository: it stops with "No plugin.json found".
-
-Start a new session and ask: *"Which Engineering Fabric skills do you have?"* It works with or without a `CLAUDE.md` and never edits yours by itself. This is a release candidate.
-
-**Update, in Claude Code**
-
-```
-claude plugin marketplace update engineering-fabric
-claude plugin update engineering-fabric@engineering-fabric
-```
-
-**Uninstall, in Claude Code**
-
-```
-claude plugin uninstall engineering-fabric@engineering-fabric
-claude plugin marketplace remove engineering-fabric
-```
-
-In Copilot CLI use the same commands with `copilot` instead of `claude`; in VS Code type `/plugin` in the chat to see them. Coming from 0.1 or 0.2, or want an earlier version back? [Upgrade and go back](docs/MIGRATION.md). Something odd? [Troubleshooting](docs/INSTALL.md#troubleshooting).
+**One independent reviewer,** `qa-reviewer`, and `setup`, an optional helper for Claude Code. Each part with its purpose, an example, its origin and its limits: [capabilities](docs/CAPABILITIES.md).
 
 ## Examples
 
-| you type | what should happen | evidence |
+| you type | what should happen | shown by |
 |---|---|---|
-| "Add refunds to the orders API" | A limit across all refunds, one effect for a repeat, and another customer's order looks exactly like a missing one | measured |
-| "Add an assistant that answers stock questions" | Figures come from your code, and a plain message appears when the AI service is down | measured |
-| "Make customer emails unique" | Existing duplicates, locks and the way back are written down before the change | partly measured |
-| "We need permits for welding on site" | A few questions only you can answer, each with a recommendation, before any code | few runs |
-| "Permits are finished. Have them independently tested" | A second agent starts from the rules and returns only defects it can show | illustration |
-| "Make this button blue" | The button turns blue. Nothing is loaded | illustration |
+| "Let customers ask for a refund of part of an order" | A limit across all refunds, nobody approves their own, another customer's order looks like a missing one | tests, and one session in Copilot |
+| "Orders above 5,000 need a second approver" | Asks or states who may not both request and approve; an approval ends when the order changes | tests, partly |
+| "Make the customer email unique" | Existing duplicates, locks and the way back are written down before the change | tests, partly |
+| "Add an assistant that answers questions about stock" | Figures come from your code, and a plain message appears when the AI service is down | tests |
+| "We need permits for welding on site" | A few questions only you can answer, each with a recommendation, before any code | few tests |
+| "Offer our suppliers an API for delivery dates" | Clear errors, safe repeats, room for later changes | intended |
+| "Make this button blue" | The button turns blue. Nothing is loaded | tests of small requests |
 
-<sub>Measured: tested with Claude on version 0.2. Illustration: intended behaviour, not tested on its own.</sub> More: [day-to-day use](docs/USAGE.md).
+"Tests" ran with Claude Code, most of them on version 0.2. More: [day-to-day use](docs/USAGE.md).
 
 ## Evidence
 
-The same tasks, with plain Claude and with Fabric, scored by checks the model could not see. **These results are for version 0.2 with Claude Sonnet 5.6. The comparison was not repeated for 0.3.**
+| question | answer today |
+|---|---|
+| **Does it install?** | Verified in Claude Code on Windows 11 and Ubuntu, and in Copilot's program on Windows 11 |
+| **Does it choose the right skill by itself?** | In Claude Code 10 of 10 real requests, and nothing for 2 of 2 trivial ones, one run each. In Copilot three fitting skills in one session |
+| **Does the agent follow the skill?** | Shown for a few rules, see the picture. Most adapted skills were not measured |
+| **Does the reviewer find real faults?** | Two runs of this reviewer: two real faults in one, none in the other, no false ones |
+| **Is the finished software better overall?** | **Not proven.** Ordinary tasks showed no difference |
+
+**Same tasks, plain Claude and Fabric.** These results are from version 0.2 with Claude Sonnet 5.6 and were not repeated for 0.3:
 
 <p align="center">
 <picture>
@@ -153,28 +196,27 @@ The same tasks, with plain Claude and with Fabric, scored by checks the model co
 </picture>
 </p>
 
-- **Where it helped:** a few specific, costly gaps. **Where it did not:** ordinary tasks, small new features, finding defects in small applications.
-- **0.3** was checked for installation and in 18 short sessions. The right skills loaded in 10 of 10 real requests, and none in 2 of 2 trivial ones. That is one run each, and no gain in finished work was shown.
-- **GitHub Copilot:** one session in VS Code with a real model. It loaded two fitting skills by itself before the first edit, and the refund feature passed 11 of 12 outside checks; the twelfth was [a mistake in our checker](docs/EVIDENCE.md#github-copilot-one-session). There was no comparison without Fabric.
-- **Samples are small, and the author ran the tests.** The refund task was also used to repair 0.2. Read them as strong hints.
+**GitHub Copilot, one session.** A refund feature passed 11 of 12 outside checks. The twelfth was a fault in our checker: it accepted only one reading of an unclear rule. We corrected it but did not run it again on that application, so we do not claim 12 of 12. [The whole story](docs/EVIDENCE.md#github-copilot-one-session).
 
-Every number, the method and the test that failed: [evidence](docs/EVIDENCE.md).
+Samples are small, and the author ran the tests. Method, numbers and the tests that failed: [evidence](docs/EVIDENCE.md).
 
 ## Limits
 
 - **It guarantees nothing.** Skills are instructions, and a model can miss them. Keep your tests, permissions and code review.
-- **It costs tokens:** about 2,300 at the start of every session, plus each skill that loads. On 0.2, ordinary work cost 4% more; one large workflow cost clearly more ([figures](docs/EVIDENCE.md#version-020-rc1)). An independent review is a second agent and adds [its own cost](docs/EVIDENCE.md#what-an-independent-review-costs).
-- **No gain has been measured** for the eight adapted skills, and Fabric was never compared with other skill collections.
-- **It is young.** Whole applications, teams and projects that run for weeks have not been tested.
-- **It leaves the look of screens to your design system,** and planning to your coding agent. [Good tools for that](docs/UPSTREAM.md#good-tools-for-what-fabric-does-not-do).
+- **It costs tokens:** about 2,300 at the start of every session in Claude Code, plus each skill that loads. An independent review is a second agent with [its own cost](docs/EVIDENCE.md#what-an-independent-review-costs).
+- **It is young.** Large teams, long projects and macOS have not been tested, and it was never compared with other skill collections.
+- **Not its job:** the look of screens and general planning. [Good tools for that](docs/UPSTREAM.md#good-tools-for-what-fabric-does-not-do).
+
+It is text, one agent definition and a few check scripts that run only when started. No telemetry, and no network connections of its own: [security](SECURITY.md).
 
 ## Documentation
 
 | to | read |
 |---|---|
-| use it | [Day-to-day use](docs/USAGE.md) · [Capabilities](docs/CAPABILITIES.md) · [How skills are chosen](docs/ORCHESTRATION.md) |
-| install, upgrade, go back | [Install](docs/INSTALL.md) · [Upgrade and go back](docs/MIGRATION.md) · [Compatibility](docs/COMPATIBILITY.md) · [Changelog](CHANGELOG.md) |
-| know its purpose and how far it is | [Product vision](PRODUCT-VISION.md) · [Status](docs/STATUS.md) · [Evidence](docs/EVIDENCE.md) |
+| start | [Install, update, uninstall](docs/INSTALL.md) · [Day-to-day use](docs/USAGE.md) |
+| know every part | [Capabilities](docs/CAPABILITIES.md) · [How skills are chosen](docs/ORCHESTRATION.md) |
+| check your tool or version | [Compatibility](docs/COMPATIBILITY.md) · [Upgrade and go back](docs/MIGRATION.md) · [Changelog](CHANGELOG.md) |
+| judge it | [Status](docs/STATUS.md) · [Evidence](docs/EVIDENCE.md) · [Product vision](PRODUCT-VISION.md) |
 | change it | [Architecture](docs/ARCHITECTURE.md) · [Sources and updates](docs/UPSTREAM.md) · [Contributing](CONTRIBUTING.md) · [Releasing](docs/RELEASING.md) |
 
 ## Contribute

@@ -2,7 +2,7 @@
 
 How far Engineering Fabric is towards its [vision](../PRODUCT-VISION.md), and what the next stable release needs.
 
-State: 0.3.0-rc.3, 24 December 2026. Everything here is about **Claude Code** unless another tool is named; for the others see [Compatibility](COMPATIBILITY.md). Sources: [release notes](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked) for 0.3 and [Evidence](EVIDENCE.md) for earlier versions.
+State: 0.3.0-rc.3, 24 December 2026. Unless another tool is named, the text is about **Claude Code**; see also [Compatibility](COMPATIBILITY.md). Sources: [release notes](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked) for 0.3 and [Evidence](EVIDENCE.md) for earlier versions.
 
 **In one sentence:** Fabric installs cleanly and chooses well in short tests; that it makes finished enterprise software better is a reasonable hope, not yet a fact.
 
@@ -10,13 +10,13 @@ State: 0.3.0-rc.3, 24 December 2026. Everything here is about **Claude Code** un
 
 "It works" can mean five things. Each needs its own proof.
 
-| level | question | state for 0.3 |
-|---|---|---|
-| 1. Available | Is it installed and listed? | **Verified** on Windows 11 and Ubuntu. macOS untested |
-| 2. Starts by itself | Does the right skill load without being named? | **Partially verified**: 10 of 10 real requests, one run each; 2 of 2 trivial requests loaded nothing. Not yet seen over weeks of real work |
-| 3. Carried out correctly | Does the agent follow what the skill says? | **Partially verified**: strong for a few rules in 0.2, one large build in 0.3. Most adapted skills were only read |
-| 4. Works well together | Do several skills, the project's rules and the reviewer cooperate? | **Partially verified**: one large task used three skills and the reviewer; one existing project used its own skill instead of ours |
-| 5. Better software | Are there fewer defects and less rework in finished applications? | **Unverified** for 0.3. In 0.2, a few specific gaps were closed; ordinary work was no better than with plain Claude |
+| level | question | Claude Code | GitHub Copilot |
+|---|---|---|---|
+| 1. Available | Is it installed and listed? | **Verified** on Windows 11 and Ubuntu. macOS untested | **Verified** in the program inside VS Code on Windows 11, not on its screen. Linux, macOS and the stand-alone CLI untried |
+| 2. Starts by itself | Does the right skill load without being named? | **Partially verified**: 10 of 10 real requests, one run each; 2 of 2 trivial requests loaded nothing. Not yet seen over weeks of real work | **Partially verified**: three fitting skills in one session |
+| 3. Carried out correctly | Does the agent follow what the skill says? | **Partially verified**: strong for a few rules in 0.2, one large build in 0.3. Most adapted skills were only read | **Partially verified**: one feature, 11 of 12 outside checks; the twelfth was [our checker's mistake](EVIDENCE.md#github-copilot-one-session), not run again |
+| 4. Works well together | Do several skills, the project's rules and the reviewer cooperate? | **Partially verified**: one large task used three skills and the reviewer; one existing project used its own skill instead of ours. The reviewer reported no false defects in its one run | **Partially verified**: the reviewer, on request, found two real faults and no false ones. Beside a project's own skills: only tested without a real model |
+| 5. Better software | Are there fewer defects and less rework in finished applications? | **Unverified** for 0.3. In 0.2, a few specific gaps were closed; ordinary work was no better than with plain Claude | **Unverified**, never compared |
 
 ## Objective by objective
 

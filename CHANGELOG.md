@@ -9,6 +9,7 @@ All notable changes. Versions follow SemVer. Entries of earlier versions name fi
 - `tools/sync-guidance.mjs` makes that rule from `core/hooks/guidance.md`, the only place where the text is written.
 - `tools/check-agents.mjs` installs the plugin in the real programs of Claude Code and Copilot, with a stand-in model and temporary profiles, and checks installation, skills, guidance and reviewer.
 - `setup` says that it is for Claude Code only.
+- New installation guide for each tool, with every scope tried in the real programs, and one entry per skill in `docs/CAPABILITIES.md`. README and architecture diagrams are now Mermaid.
 - **Fixed:** the installation steps for Copilot in VS Code. The earlier way ended with "No plugin.json found in repository". The document check now refuses it.
 - First session with a real model in GitHub Copilot: `docs/EVIDENCE.md`.
 

@@ -2,6 +2,8 @@
 
 For the maintainer. Versions follow SemVer; before 1.0 a release may change skill names.
 
+A **release candidate** (`-rc.N`) is complete and passed the checks below. It is published as a GitHub pre-release. A **stable release** also needs [what Status asks for](STATUS.md#what-030-needs), above all real use.
+
 1. **Work on a branch** and open a pull request. CI runs the release check on Windows and Ubuntu, and a scan for secrets.
 2. **Version:** raise it in `core/.claude-plugin/plugin.json`. Users see an update only when it changes. Change the README badge and the pages that name the version, add a `CHANGELOG.md` entry and write `docs/RELEASE-NOTES-X.Y.Z.md`.
 3. **Figures:** if a number in a README picture changed, edit `DATA` in `tools/build-readme-assets.mjs`, run it, and update `docs/EVIDENCE.md`.

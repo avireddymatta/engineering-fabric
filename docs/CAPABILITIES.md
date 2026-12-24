@@ -1,68 +1,191 @@
 # Capabilities
 
-What Engineering Fabric 0.3 contains: one plugin with 14 skills, 1 reviewer agent and one small start-up hook. It is mostly plain text that the agent reads at the right moment. Nothing runs in the background.
+Engineering Fabric 0.3 is one plugin with 14 skills, 1 reviewer agent and a short guidance text. A **skill** is a page of expert advice that the agent reads when the work needs it. Nothing runs in the background, and nothing else is downloaded.
 
-One installation is everything: no setup command, no change to your `CLAUDE.md`, no other plugin. It does not download or connect anything else by itself, then or later.
+You ask for work as usual and name no skill. A small change loads nothing; a refund loads `business-rules-and-transactions`; a supplier approval may load three or four. How the choice is made: [How skills are chosen](ORCHESTRATION.md). What works in which tool: [Compatibility](COMPATIBILITY.md).
 
-You ask for work as usual and name no skill. A small change loads nothing; a refund loads `business-rules-and-transactions`; a supplier approval may load three or four skills for different risks. How the choice is made: [How skills are chosen](ORCHESTRATION.md). What works in which tool: [Compatibility](COMPATIBILITY.md).
-
-## What is inside
-
-| plugin | folder | skills | the agent chooses | you type the name |
-|---|---|---|---|---|
-| `engineering-fabric` | `core` | 14 | 13 | 1 |
-
-### Risks: our own skills
-
-| skill | loads when the work touches | say, for example | what it reminds the agent to check |
-|---|---|---|---|
-| `security` | who may see or do something, somebody's record, logins, outside input, personal data | "Let area managers see orders of their depots" | an export, a list or an error message that gives away another person's data |
-| `business-rules-and-transactions` | limits, balances, approvals, status steps, cancellations, repeated requests, in any field | "A changed leave request must be approved again" | doing something twice, passing a limit, approving your own request, an approval that survives a change |
-| `database-change` | tables, migrations, constraints, stored data | "Make the email unique" | breaking existing rows, blocking a live table, no way back |
-| `ai-and-analytics` | a metric or forecast, an AI feature on application data, or making one measurably better | "Add an assistant that answers stock questions" | invented figures, AI acting without a check, a page that fails when the AI service does |
-| `discover-requirements` | a business area with unspoken rules, or a decision only the owner can take | "We need hot work permits" | a tidy system built on a rule nobody confirmed |
-
-### Special work: skills adapted from other projects
-
-| skill | loads for | from |
+| part | how many | who starts it |
 |---|---|---|
-| `diagnosing-bugs` | a bug that comes and goes, returns, or survived a first fix | Matt Pocock, with techniques from Superpowers |
-| `receiving-code-review` | review findings that are about to be acted on | Superpowers, rewritten shorter |
-| `performance-optimization` | something slow, or a speed target | Addy Osmani |
-| `api-and-interface-design` | an API, webhook or integration others depend on | Addy Osmani |
-| `accessibility-engineering` | checking or repairing the accessibility of a screen | Addy Osmani |
-| `observability-and-instrumentation` | logs, metrics, alerts, background jobs | Addy Osmani |
-| `crewai` | building with the CrewAI framework: 15 official guides behind one entry | CrewAI |
-| `claude-cookbooks` | worked examples for AI features on the Claude API: 17 examples | Anthropic |
+| [Skills for risks](#skills-for-risks), written for Fabric | 5 | the agent, or you by name |
+| [Skills for special work](#skills-for-special-work), adapted from other projects | 8 | the agent, or you by name |
+| [Reviewer](#reviewer-and-setup) | 1 | you, or the agent once after large, risky work |
+| [Setup](#reviewer-and-setup), Claude Code only | 1 | only you |
 
-They are copies at a fixed commit, with their licence and a list of what we changed in each skill's `SOURCES.md`. AutoResearch's way of improving by experiment is in `ai-and-analytics`, in our own words.
+To name a skill yourself, say "use the security skill". In Claude Code you can also type `/engineering-fabric:security`; in Copilot type `/` and choose it.
 
-**What does not come with them:** CrewAI itself, Python, a Claude API key, a database or browser tools. A project that uses those brings its own.
+## Skills for risks
 
-### The reviewer and setup
+### Security · `security`
 
-| part | how | what it does |
-|---|---|---|
-| `qa-reviewer` (agent) | "Get an independent review of this", or by itself once after large, consequential work | tests finished work in its own context: good, bad, breaking, boundary and people cases, starting from your request and business rules. It reports only defects it can show |
-| `setup` (skill, optional) | in Claude Code, type `/engineering-fabric:setup` | reports conflicts, and removes the `CLAUDE.md` block of an earlier version after a yes |
+Asks who may see or do what, on every way to the same data. Finds the export, list or error message that gives away another person's record.
 
-The reviewer is told not to change project files, but it has file and shell tools, so this is an instruction and not a lock.
+- **Say, for example:** "Let area managers see the orders of their depots"
+- **Starts:** by itself, or when you name it
+- **From:** Fabric, with ideas from several projects
+- **Needs:** nothing
+- **Limits:** no certification and no replacement for a security review; a clear gain was measured in 0.2 for refusing foreign records
 
-### Left to others
+### Business rules and transactions · `business-rules-and-transactions`
 
-Planning and general code review are built into the coding agents (in Claude Code: plan mode, `/code-review`, `/simplify`). How screens look is decided by your project's design system. Your project's own skills and instructions always win.
+Keeps rules true while records change: limits, balances, stock, hours, seats, approvals. Stops doing something twice, passing a limit or approving your own request.
 
-### Small scripts
+- **Say, for example:** "A changed leave request must be approved again"
+- **Starts:** by itself, or when you name it
+- **From:** Fabric
+- **Needs:** nothing
+- **Limits:** does not replace database constraints and tests; it does not know your rules, so it asks or labels an assumption
 
-They run only when you or the agent start them. The guidance and the skills need none of them.
+### Database change · `database-change`
 
-| where | what | needs |
-|---|---|---|
-| `setup/scripts` | the conflict report and removal of an old block | Node 18 |
-| `ai-and-analytics/scripts` | a check of metric definitions and a forecast backtest | Node 18 |
-| `database-change/scripts` | PostgreSQL examples and health queries | PostgreSQL |
-| `accessibility-engineering/scripts` | automated page checks; downloads two npm tools, so the agent is told to ask first | Bash, npx |
-| `diagnosing-bugs` | a template for steps a person must do, and a finder for tests that spoil each other | Bash |
+Plans a change to tables or stored data so that existing rows survive, a live table is not blocked and the way back is written down.
+
+- **Say, for example:** "Make the customer email unique"
+- **Starts:** by itself, or when you name it
+- **From:** Fabric, two SQL examples by Affaan Mustafa
+- **Needs:** nothing; its optional scripts need PostgreSQL
+- **Limits:** examples are for PostgreSQL; gain measured on one task
+
+### AI and analytics · `ai-and-analytics`
+
+For AI features and figures inside your application: numbers come from code, the model proposes and code checks, and the page still works when the AI service does not.
+
+- **Say, for example:** "Add an assistant that answers questions about stock"
+- **Starts:** by itself, or when you name it
+- **From:** Fabric, with ideas from several projects
+- **Needs:** nothing; two optional checks need Node 18
+- **Limits:** clear gain measured for AI features, none for metrics
+
+### Discover requirements · `discover-requirements`
+
+Learns a business area before building: looks at what exists, walks through one real case, then asks once for what only you can decide.
+
+- **Say, for example:** "We need permits for welding on site"
+- **Starts:** by itself, or when you name it
+- **From:** Fabric, with ideas from Addy Osmani, Matt Pocock and Superpowers
+- **Needs:** nothing
+- **Limits:** it does not know the law or your company's rules; few test runs
+
+## Skills for special work
+
+Adapted from other open-source projects.
+
+### Diagnosing bugs · `diagnosing-bugs`
+
+Finds the cause before changing code: first a reliable way to reproduce the fault, then one tested idea at a time.
+
+- **Say, for example:** "Totals are sometimes wrong after a cancel. Find the cause first"
+- **Starts:** by itself, or when you name it
+- **From:** Matt Pocock, with techniques from Superpowers (Jesse Vincent)
+- **Needs:** nothing; two optional scripts need Bash
+- **Limits:** not for a bug whose cause is plain; no gain measured
+
+### Receiving code review · `receiving-code-review`
+
+Checks each review comment before acting on it, fixes one thing at a time and disagrees with evidence where the comment is wrong.
+
+- **Say, for example:** "Here are the review comments, please deal with them"
+- **Starts:** by itself, or when you name it
+- **From:** Superpowers (Jesse Vincent), rewritten shorter
+- **Needs:** nothing
+- **Limits:** it does not do a review; no gain measured
+
+### Performance optimization · `performance-optimization`
+
+Measures first, then changes the part that is really slow, then measures again.
+
+- **Say, for example:** "The order list takes eight seconds"
+- **Starts:** by itself, or when you name it
+- **From:** Addy Osmani
+- **Needs:** nothing
+- **Limits:** not for tidying code that is fast enough; no gain measured
+
+### API and interface design · `api-and-interface-design`
+
+Designs and changes interfaces that others depend on without breaking them, with clear errors and safe repeats.
+
+- **Say, for example:** "Offer our suppliers an API for delivery dates"
+- **Starts:** by itself, or when you name it
+- **From:** Addy Osmani
+- **Needs:** nothing
+- **Limits:** not for an ordinary internal endpoint; no gain measured
+
+### Accessibility engineering · `accessibility-engineering`
+
+Checks and repairs keyboard use, focus, contrast, labels and screen reader output of a screen.
+
+- **Say, for example:** "Check whether the booking form can be used with the keyboard"
+- **Starts:** by itself, or when you name it
+- **From:** Addy Osmani
+- **Needs:** nothing; its optional script needs Bash and npx and downloads two npm tools
+- **Limits:** does not choose a design; people with assistive tools still have to try it; no gain measured
+
+### Observability and instrumentation · `observability-and-instrumentation`
+
+Adds the logs, metrics and alerts that let you see what a background job or integration did in production.
+
+- **Say, for example:** "Send invoices every night, and tell us when it fails"
+- **Starts:** by itself, or when you name it
+- **From:** Addy Osmani
+- **Needs:** nothing; a monitoring service is your choice
+- **Limits:** not for finding a bug that is happening now; no gain measured
+
+### CrewAI · `crewai`
+
+Leads the agent to the right one of 15 official guides for building with the CrewAI framework.
+
+- **Say, for example:** "Build this research crew with CrewAI"
+- **Starts:** by itself, or when you name it
+- **From:** CrewAI
+- **Needs:** CrewAI, Python and model access in **your** project; none is included
+- **Limits:** only for projects that use CrewAI; no gain measured
+
+### Claude cookbooks · `claude-cookbooks`
+
+Offers 17 worked examples for features on the Claude API: search in documents, tool use, structured answers, tests, cost.
+
+- **Say, for example:** "Classify support mails with the Claude API"
+- **Starts:** by itself, or when you name it
+- **From:** Anthropic
+- **Needs:** access to the Claude API in **your** project; the examples are in Python
+- **Limits:** not for other AI providers or for using Claude Code; the examples were read, not run
+
+## Reviewer and setup
+
+### QA reviewer · `qa-reviewer`
+
+A second agent that did not write the code. It starts from your request and the business rules, runs its own hostile tests and returns only defects it can show.
+
+- **Say, for example:** "Have this independently tested"
+- **Starts:** when you ask, or once by itself after large work that moves money or stock, decides access or approvals, deletes data or lets a model act
+- **From:** Fabric, with ideas from Matt Pocock and Superpowers
+- **Needs:** an agent that can start other agents: Claude Code and GitHub Copilot
+- **Limits:** uses the same kind of model as the builder and [costs extra](EVIDENCE.md#what-an-independent-review-costs). It is told not to change your files, but nothing locks them. Starting by itself was seen in Claude Code, not yet in Copilot
+
+### Setup · `setup`
+
+Looks for conflicts in Claude Code, and removes the `CLAUDE.md` block of version 0.1 or 0.2 after your yes.
+
+- **Say, for example:** `/engineering-fabric:setup`
+- **Starts:** **only when you type it**
+- **From:** Fabric
+- **Needs:** Claude Code and Node 18
+- **Limits:** not useful in other tools; not needed for a new installation
+
+## How other projects are included
+
+**You install Fabric only.** The eight adapted skills are copies inside this plugin, taken at a fixed version. You do not install Superpowers, the CrewAI skills or any other collection.
+
+- **We took single skills, not whole collections.** Many collections bring their own coordinator that wants to lead every task. Several of them compete, so none is included.
+- **We changed them where they conflicted:** narrower descriptions, so that they start only for their own work, and your project's rules come first. Each skill's `SOURCES.md` lists the origin and the changes.
+- **Licences stay with them,** in the skill's folder and in the [notices](../THIRD_PARTY_NOTICES.md).
+- **Improvements are taken over on purpose,** after reading them, never by an automatic download: [Sources and updates](UPSTREAM.md).
+- **The products themselves are not included:** no CrewAI, no Python, no API key, no database.
+
+If you already use one of these collections, both can be installed. The agent then sees two similar descriptions; keep the one you prefer.
+
+## Left to others
+
+Planning and general code review are built into the coding agents. How screens look is decided by your project's design system. Your project's own skills and instructions always win.
 
 ## What the tests showed
 
