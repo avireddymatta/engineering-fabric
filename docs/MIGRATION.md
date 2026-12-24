@@ -12,6 +12,16 @@
 
 Project `CLAUDE.md` files may hold an old block too: run setup there with `project`.
 
+## Upgrade from a local folder or an earlier 0.3
+
+Installing again does not replace an old registration. If `claude plugin marketplace list` shows a folder on your computer instead of GitHub, do steps 1 and 2 above first, then:
+
+```
+claude plugin install engineering-fabric --marketplace avireddymatta/engineering-fabric
+```
+
+Old copies in `~/.claude/plugins/cache/engineering-fabric` are not loaded. If you had put copies of the adapted skills in `~/.claude/skills`, setup reports the same names; compare them with the plugin's, then remove yours.
+
 ## Go back
 
 Uninstall as in step 2, add the marketplace with the tag you had, install, and restore the old block from your backup, or run that version's setup:

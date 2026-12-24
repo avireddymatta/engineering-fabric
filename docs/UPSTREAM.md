@@ -58,6 +58,17 @@ When it is clearly better for a job you have, its licence allows it, you have re
 
 `ai-and-analytics` has a page on improving a prompt, forecast or search by experiment: fixed measure, one change, keep or revert. [karpathy/autoresearch](https://github.com/karpathy/autoresearch) works the same way; it has no licence file, so nothing was copied.
 
+## Where versions, licences and changes are recorded
+
+| what | where |
+|---|---|
+| every source, its exact commit and licence header | `upstream/sources.json`: 12 sources, all covered by the check below |
+| copied file, commit, licence, and each change we made | `SOURCES.md` in the skill's folder |
+| licence texts | `LICENSE` in the folder of each adapted skill; everything else in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) |
+| last check | 24 December 2026: 11 unchanged; `affaan-m/ECC` moved, none of our skills affected |
+
+Sources marked "reference only" were read or cited; nothing was copied from them. The check compares repositories. It does not notice when CrewAI, a model or a library changes while its source here stays the same: check version numbers and model names when you use those skills.
+
 ## Checking for improvements, when you want to
 
 There is no schedule and nothing runs by itself.
@@ -68,6 +79,6 @@ There is no schedule and nothing runs by itself.
 | what an alternative changed | read its release notes or commits on GitHub |
 | accept a reviewed commit for one source | `node tools/upstream-accept.mjs <source-id> --apply` (dry run without `--apply`; changes the pin only) |
 
-Or ask Claude: *"Check the sources in docs/UPSTREAM.md for changes that matter to our skills. Report only."* Read the difference, take what is better, keep the changes listed in `SOURCES.md`, note the new commit there, then move the pin. A changed licence stops the update until it is reviewed. Never merge upstream text automatically.
+Or ask Claude: *"Check the sources in docs/UPSTREAM.md for changes that matter to our skills. Report only."* Read the difference, take what is better, keep the changes listed in `SOURCES.md`, note the new commit there, then move the pin. A changed licence stops the update until it is reviewed. Never merge upstream text automatically. Finish with `node tools/validate-release.mjs` and an entry in the change log. Users receive the change only with a new version number.
 
 Example: the 0.3 correction to the column removal rule was found this way.

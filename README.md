@@ -191,6 +191,7 @@ Tested with Claude Code only. The skills are plain `SKILL.md` folders in the Age
 |---|---|
 | Use it day to day | [Usage](docs/USAGE.md) · [All capabilities](docs/CAPABILITIES.md) |
 | Install, upgrade, go back | [Install](docs/INSTALL.md) · [Upgrade and go back](docs/MIGRATION.md) · [Changelog](CHANGELOG.md) |
+| Know what it is for, and how far it is | [Product vision](PRODUCT-VISION.md) · [What a stable release needs](docs/STABLE-RELEASE-READINESS.md) · [Feedback from real work](docs/FEEDBACK.md) |
 | Check our claims | [Evidence](docs/EVIDENCE.md) · [Security](SECURITY.md) |
 | Understand or change it | [Architecture](docs/ARCHITECTURE.md) · [How skills are chosen](docs/ORCHESTRATION.md) · [Sources and alternatives](docs/UPSTREAM.md) · [Extending](docs/EXTENDING.md) · [Contributing](CONTRIBUTING.md) |
 

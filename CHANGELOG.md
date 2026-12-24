@@ -2,6 +2,15 @@
 
 All notable changes. Versions follow SemVer.
 
+## Unreleased
+
+Documents only; the plugin is unchanged.
+
+- `PRODUCT-VISION.md`: the purpose, and for each objective what is proven and what is not.
+- `docs/FEEDBACK.md`: an optional way to collect lessons from real work.
+- `docs/STABLE-RELEASE-READINESS.md`: what 0.3.0 needs.
+- `docs/UPSTREAM.md` says where versions, licences and changes are recorded. `docs/MIGRATION.md` covers moving from a local folder.
+
 ## 0.3.0-rc.2 (release candidate, 2026-12-24; see docs/RELEASE-NOTES-0.3.0-rc.2.md)
 
 One plugin that is complete by itself: install it and work.
