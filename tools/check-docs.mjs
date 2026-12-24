@@ -64,7 +64,10 @@ for (const f of pages) if (!/RELEASE-NOTES|CHANGELOG/.test(f)) for (const m of r
   commands++; need(allowed.some((a) => m[1].startsWith(a)), `${f}: unexpected command "plugin ${m[1]}"`);
 }
 need(commands > 0, 'no install command found, so none was checked');
-for (const c of [`claude plugin install ${plugin.name} --marketplace ${repo}`, `copilot plugin install ${id}`]) need(read('README.md').includes(c), `README.md: "${c}" is missing`);
+for (const c of [`claude plugin install ${plugin.name} --marketplace ${repo}`, `copilot plugin install ${id}`, `/plugin marketplace add ${repo}\n/plugin install ${id}`]) need(read('README.md').includes(c), `README.md: "${c}" is missing`);
+
+// Copilot looks for plugin.json at the top of a repository when it installs "from source"; ours is in core/, so that way must only appear as a warning.
+for (const f of pages) if (!history(f)) for (const line of read(f).split('\n')) if (/Install Plugin from Source/i.test(line)) need(/do not use|does not work/i.test(line), `${f}: "Install Plugin from Source" does not work with this repository`);
 
 // 5. pages that speak about the present state name the present version
 for (const f of ['README.md', 'docs/STATUS.md', 'docs/COMPATIBILITY.md', 'CHANGELOG.md']) need(existsSync(join(root, f)) && read(f).includes(plugin.version), `${f}: does not name version ${plugin.version}`);

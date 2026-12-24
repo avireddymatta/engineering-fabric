@@ -14,6 +14,10 @@ For Claude Code. New installations need nothing from this page.
 
 Project `CLAUDE.md` files may hold an old block too: run setup there with `project`.
 
+## Upgrade from 0.3.0-rc.2
+
+The normal [update](INSTALL.md#update) is enough. In Claude Code only the version changes; the new parts are for GitHub Copilot.
+
 ## Upgrade from a local folder or an earlier 0.3
 
 Installing again does not replace an old registration. If `claude plugin marketplace list` shows a folder on your computer instead of GitHub, do steps 1 and 2 above first, then:

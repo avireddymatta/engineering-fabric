@@ -1,6 +1,6 @@
 # Evidence and its limits
 
-What we tested, what came out, and what it does not show. Tests ran from 21 to 23 December 2026, all in **Claude Code with Claude models**. Nothing here was measured in GitHub Copilot or Codex. **Plain** is Claude Code with nothing added.
+What we tested, what came out, and what it does not show. Tests ran from 21 to 23 December 2026, all in **Claude Code with Claude models**, except [one session in GitHub Copilot](#github-copilot-one-session) on 24 December. **Plain** is Claude Code with nothing added.
 
 **In short:** Engineering Fabric closed a few specific, costly gaps that plain Claude left open. It did not make Claude better at ordinary development. Samples are small, and the author of Fabric ran the tests.
 
@@ -20,6 +20,25 @@ What was checked on 0.3, including 18 short model sessions: [release notes](RELE
 The 0.3 row comes from Claude Code's own `/context` report in a clean configuration: the lines of the skills and the agent, and the guidance the hook gives, by the difference with the hook removed. In 0.2 the block was counted by its text. The figure of 1,120 for 0.2 further down was taken in another way, so compare only within a table.
 
 **No outside project was ever part of a comparison.** All runs compare Fabric with plain Claude. Nothing here says Fabric is better or worse than another skill collection.
+
+## GitHub Copilot: one session
+
+On 24 December 2026 the build that became 0.3.0-rc.3 was used in VS Code on a second Windows 11 computer, with Copilot's program 1.0.125 and Claude Sonnet 5.6. The application was a small shop with invented data. **One session, no comparison without Fabric:** it shows that the parts work together, not that the result is better because of them.
+
+| question | seen |
+|---|---|
+| Does it choose skills by itself? | Yes. For "let customers ask for a part of a refund", `business-rules-and-transactions` and `security` were loaded before the first edit, and `receiving-code-review` when the review came back. Nobody named a skill. Another chat used none |
+| Were unstated rules handled? | The agent asked two questions that only the owner can answer. It passed 11 of 12 outside checks: all requested behaviour, and six of seven rules that the task did not mention, such as "nobody approves their own refund". The seventh was a mistake in our checker, see below. Two faults that were already in the application were fixed |
+| Did the reviewer help? | It was started on request, ran its own tests and changed no file. It found two real faults on the page, one of them serious, and none that were false |
+| Did it challenge bad rules? | Asked to assess two harmful changes, it advised against both, with examples, and changed nothing. Fabric's part in this is unknown |
+
+**The twelfth check.** It asked for one reading of an unclear sentence in the task (up to 5000 at once *per refund*), but the owner had chosen the other (*per order*). A separate, correct solution for that choice gives exactly the same 11 of 12, and the reviewer's own test showed that the order's limit held. We corrected the checker. It was not run again on the original application.
+
+**Not covered:** the reviewer starting by itself, other skills of the user or the project beside ours, long sessions, other models.
+
+### What an independent review costs
+
+The review above took about 4 minutes and 30 tool calls, and Copilot counted **783,555 tokens**. That figure adds up the whole conversation again for every request to the model, and most of it is normally read from a cache at a small part of the price. On average it is about 25,000 tokens per step, which is ordinary for an agent that runs tests. At the model's list price we estimate less than 2 dollars, probably much less. So it is not a fault, but it is a real cost, and the reason why the reviewer is not meant for small work.
 
 ## How it was tested
 

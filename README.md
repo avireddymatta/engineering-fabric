@@ -9,7 +9,7 @@ Install it, open any repository, say what you want. The agent picks the expertis
 
 <p align="center">
 <a href="https://github.com/avireddymatta/engineering-fabric/actions/workflows/validate.yml"><img src="https://github.com/avireddymatta/engineering-fabric/actions/workflows/validate.yml/badge.svg?branch=main" alt="Release checks on main"></a>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0--rc.2-C2410C" alt="Version 0.3.0-rc.2, a release candidate"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0--rc.3-C2410C" alt="Version 0.3.0-rc.3, a release candidate"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-566375" alt="Licence: Apache 2.0"></a>
 </p>
 
@@ -83,7 +83,7 @@ It is text, one agent definition and a few check scripts that run only when star
 | tool | skills | reviewer | guidance | status |
 |---|---|---|---|---|
 | **Claude Code** | yes | yes | yes | **Supported.** Tested with real models on Windows 11 and Ubuntu |
-| **GitHub Copilot CLI and VS Code** | yes | yes | yes | **New.** Checked with Copilot's own program and a stand-in model; not yet used for real work |
+| **GitHub Copilot CLI and VS Code** | yes | yes | yes | **New.** Works in tests with Copilot's own program, and in one session with a real model in VS Code on Windows 11 |
 | **Copilot coding agent on github.com** | not tried | not tried | not tried | **Unverified** |
 | **OpenAI Codex** | by name only | no | after you approve the hook | **Not supported**, but it installs |
 
@@ -102,7 +102,14 @@ copilot plugin marketplace add avireddymatta/engineering-fabric
 copilot plugin install engineering-fabric@engineering-fabric
 ```
 
-**GitHub Copilot in VS Code:** command palette, **Chat: Install Plugin from Source**, then `avireddymatta/engineering-fabric`.
+**GitHub Copilot in VS Code:** type these in a chat with the **Copilot** agent, one after the other:
+
+```
+/plugin marketplace add avireddymatta/engineering-fabric
+/plugin install engineering-fabric@engineering-fabric
+```
+
+Do not use **Install Plugin from Source** for this repository: it stops with "No plugin.json found".
 
 Start a new session and ask: *"Which Engineering Fabric skills do you have?"* It works with or without a `CLAUDE.md` and never edits yours by itself. This is a release candidate.
 
@@ -120,7 +127,7 @@ claude plugin uninstall engineering-fabric@engineering-fabric
 claude plugin marketplace remove engineering-fabric
 ```
 
-In Copilot CLI use the same commands with `copilot` instead of `claude`; in VS Code use the list of installed plugins. Coming from 0.1 or 0.2, or want an earlier version back? [Upgrade and go back](docs/MIGRATION.md). Something odd? [Troubleshooting](docs/INSTALL.md#troubleshooting).
+In Copilot CLI use the same commands with `copilot` instead of `claude`; in VS Code type `/plugin` in the chat to see them. Coming from 0.1 or 0.2, or want an earlier version back? [Upgrade and go back](docs/MIGRATION.md). Something odd? [Troubleshooting](docs/INSTALL.md#troubleshooting).
 
 ## Examples
 
@@ -148,6 +155,7 @@ The same tasks, with plain Claude and with Fabric, scored by checks the model co
 
 - **Where it helped:** a few specific, costly gaps. **Where it did not:** ordinary tasks, small new features, finding defects in small applications.
 - **0.3** was checked for installation and in 18 short sessions. The right skills loaded in 10 of 10 real requests, and none in 2 of 2 trivial ones. That is one run each, and no gain in finished work was shown.
+- **GitHub Copilot:** one session in VS Code with a real model. It loaded two fitting skills by itself before the first edit, and the refund feature passed 11 of 12 outside checks; the twelfth was [a mistake in our checker](docs/EVIDENCE.md#github-copilot-one-session). There was no comparison without Fabric.
 - **Samples are small, and the author ran the tests.** The refund task was also used to repair 0.2. Read them as strong hints.
 
 Every number, the method and the test that failed: [evidence](docs/EVIDENCE.md).
@@ -155,7 +163,7 @@ Every number, the method and the test that failed: [evidence](docs/EVIDENCE.md).
 ## Limits
 
 - **It guarantees nothing.** Skills are instructions, and a model can miss them. Keep your tests, permissions and code review.
-- **It costs tokens:** about 2,300 at the start of every session, plus each skill that loads. On 0.2, ordinary work cost 4% more; one large workflow cost clearly more ([figures](docs/EVIDENCE.md#version-020-rc1)).
+- **It costs tokens:** about 2,300 at the start of every session, plus each skill that loads. On 0.2, ordinary work cost 4% more; one large workflow cost clearly more ([figures](docs/EVIDENCE.md#version-020-rc1)). An independent review is a second agent and adds [its own cost](docs/EVIDENCE.md#what-an-independent-review-costs).
 - **No gain has been measured** for the eight adapted skills, and Fabric was never compared with other skill collections.
 - **It is young.** Whole applications, teams and projects that run for weeks have not been tested.
 - **It leaves the look of screens to your design system,** and planning to your coding agent. [Good tools for that](docs/UPSTREAM.md#good-tools-for-what-fabric-does-not-do).

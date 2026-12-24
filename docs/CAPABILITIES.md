@@ -74,7 +74,7 @@ Version 0.2 was compared with plain Claude in small tests. **0.3 was not compare
 | `database-change` | gain on one task |
 | `ai-and-analytics` | clear gain for AI features; none shown for metrics |
 | `discover-requirements` | likely gain, few runs |
-| `qa-reviewer` | found real faults on two large builds; no gain shown on small ones. Its 0.3 text has not been tried on a real build |
+| `qa-reviewer` | found real faults on two large builds; no gain shown on small ones. Its 0.3 text was tried twice: no false defects, and two real faults in a small application in Copilot |
 | the eight adapted skills | chosen for their content; **no gain measured** |
 
 Details and limits: [EVIDENCE.md](EVIDENCE.md). What earlier versions had: [Upgrade and go back](MIGRATION.md#what-was-removed-in-03-and-how-to-get-it-back).

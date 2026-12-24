@@ -33,7 +33,7 @@ The project's own instructions (`CLAUDE.md`, `AGENTS.md`) and skills win. Fabric
 ## Did it load?
 
 - `claude plugin list` or `copilot plugin list` shows what is installed.
-- In a Claude Code session, a loaded skill appears as a Skill call, for example `engineering-fabric:security`. Or ask: "Which skills did you load, and what did each change?"
+- In a Claude Code session, a loaded skill appears as a Skill call, for example `engineering-fabric:security`. In Copilot in VS Code it is a line such as **Read skill security**. Or ask: "Which skills did you load, and what did each change?"
 - No Skill call means it was not used. The model's word that it "followed Fabric" is not evidence.
 - Loaded is not the same as followed. Look for the result: the two refusals are identical, the migration has a way back, the test failed before the fix.
 

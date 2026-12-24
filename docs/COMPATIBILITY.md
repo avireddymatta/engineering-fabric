@@ -2,15 +2,15 @@
 
 What works in Claude Code, GitHub Copilot and OpenAI Codex. Checked on 24 December 2026; these tools change quickly.
 
-This page describes the current source. **The release 0.3.0-rc.2 does not yet bring the guidance to Copilot**; the next one will.
+This page describes 0.3.0-rc.3. Earlier versions do not bring the guidance to Copilot.
 
-**In short:** Claude Code is supported. GitHub Copilot gets the guidance, the skills and the reviewer; that is tested, but real work is still to come. Codex is not supported, although the plugin installs there. Real work has been done with Claude Code only.
+**In short:** Claude Code is supported. GitHub Copilot gets the guidance, the skills and the reviewer; that is tested, and one session with a real model in VS Code went well. Longer real work with Copilot is still to come. Codex is not supported, although the plugin installs there.
 
 ## How to read this page
 
 | word | meaning |
 |---|---|
-| **Used** | tested with real models: [evidence](EVIDENCE.md) |
+| **Used** | tested with real models: [evidence](EVIDENCE.md). For Copilot this means [one session](EVIDENCE.md#github-copilot-one-session) |
 | **Tested** | the tool's own program, an empty profile and a stand-in model on the same computer. We read what the program would send. This shows that a part arrives, **not** how well a real model follows it |
 | **Read in code** | found in the program's own code, not tried |
 | **Documented** | the maker's documentation says so, not tried |
@@ -23,12 +23,13 @@ The tests for Claude Code and Copilot can be repeated without an account or cost
 
 | | Claude Code | Copilot CLI | Copilot in VS Code | Codex |
 |---|---|---|---|---|
-| Install from this repository | yes, used | yes, tested | yes, documented | yes, tested |
-| 14 skills found | yes, used | yes, tested | yes, read in code | yes, tested |
-| The model sees each skill's description | yes, used | yes, tested | yes, read in code | **no**, names only by default; tested |
+| Install from this repository | yes, used | yes, tested | yes, tested as commands, not on screen | yes, tested |
+| 14 skills found | yes, used | yes, tested | yes, tested | yes, tested |
+| The model picks a fitting skill by itself | yes, used | sees all descriptions, tested | yes, used | **no**, names only by default; tested |
 | `setup` only when you type it | yes, used | yes, tested | yes, read in code | **no**, listed like the others; tested |
-| Guidance, exactly once | yes, used | yes, tested | yes, read in code | after you approve the hook, tested |
-| `qa-reviewer` agent | yes, used | yes, tested | yes, read in code | **no**, tested |
+| Guidance arrives | yes, used | yes, tested | yes, used | after you approve the hook, tested |
+| `qa-reviewer` agent, when you ask | yes, used | yes, tested | yes, used |
+| `qa-reviewer` starts by itself after large, risky work | yes, used once | not seen | not seen | **no**, tested |
 | Update, switch off, uninstall | yes, used | yes, tested | yes, documented | not checked |
 
 **Copilot coding agent on github.com:** GitHub documents that it takes plugins from a file in the repository, `.github/copilot/settings.json`. Which parts of a plugin it uses is not documented, and we have not tried it.
@@ -44,9 +45,18 @@ copilot plugin marketplace add avireddymatta/engineering-fabric
 copilot plugin install engineering-fabric@engineering-fabric
 ```
 
-To stay on one version, add its tag to the first command, for example `avireddymatta/engineering-fabric#v0.3.0-rc.2`. That version has no guidance for Copilot.
+To stay on one version, add its tag to the first command, for example `avireddymatta/engineering-fabric#v0.3.0-rc.3`.
 
-**VS Code:** command palette, **Chat: Install Plugin from Source**, then `avireddymatta/engineering-fabric` or a local folder. VS Code also finds plugins that you installed with Copilot CLI.
+**VS Code.** Type in a chat with the **Copilot** agent, one after the other, then start a new chat:
+
+```
+/plugin marketplace add avireddymatta/engineering-fabric
+/plugin install engineering-fabric@engineering-fabric
+```
+
+This is the same program as Copilot CLI, and there these two steps are tested. **Do not use "Install Plugin from Source"** for this repository. Copilot then looks for `plugin.json` at the top of the repository, but the plugin is in the folder `core`, so it stops with "No plugin.json found in repository". GitHub is also phasing out that way of installing. A copy on your computer works with the same two commands: give the folder instead of `avireddymatta/engineering-fabric`.
+
+VS Code also finds plugins that you installed with Copilot CLI.
 
 **One text, two ways in.** Copilot ignores what our start-up hook prints, but reads rules from a plugin. So the plugin holds the same guidance as `core/hooks/guidance.md` and as `core/rules/engineering-fabric.mdc`. Each tool uses one. The second is made from the first by `tools/sync-guidance.mjs`, and `tools/check-package.mjs` fails when they differ.
 
@@ -60,6 +70,7 @@ Good to know:
 - **Many other skills can push ours out.** Copilot gives all skill descriptions together 15,000 characters and drops the rest, plugins last (tested). Ours need about 4,600. VS Code allows 30,000 (read in code). If skills are missing, remove personal ones you do not use, or raise the limit: the variable `SKILL_CHAR_BUDGET` for the CLI (tested), the setting `chat.copilot.skillCharBudget` in VS Code (read in code).
 - **A skill of the same name in your project replaces ours.** If both `.agents/skills` and `.claude/skills` hold one, Copilot takes the one in `.agents/skills`. Watch for old copies there.
 - **Copilot CLI does not update Fabric by itself.** Use `copilot plugin update engineering-fabric@engineering-fabric`.
+- **The reviewer does not get the guidance,** only its own instructions. That is on purpose and the same in Claude Code: it should judge the work by the request and the rules, and the guidance is written for the agent that builds.
 - **`setup` is for Claude Code.** It looks only at Claude Code's files.
 - **A company can restrict plugins and hooks** for its members through managed settings.
 

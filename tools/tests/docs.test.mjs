@@ -18,6 +18,7 @@ for (const [name, breakIt, says] of [
   ['a skill missing from the README', (d) => change(d, 'README.md', '| `crewai` |', '| crew |'), /no table row for crewai/],
   ['a retired name', add('docs/USAGE.md', 'Use `money-and-state`.'), /earlier version/],
   ['another install command', add('docs/INSTALL.md', '`claude plugin install fabric@somewhere`'), /unexpected command/],
+  ['the VS Code way that fails', add('docs/USAGE.md', 'In VS Code run **Chat: Install Plugin from Source**.'), /does not work with this repository/],
   ['an old version', (d) => change(d, 'core/.claude-plugin/plugin.json', '"version": "', '"version": "9.'), /does not name version 9\./],
   ['a page nobody links to', (d) => fs.writeFileSync(path.join(d, 'docs', 'LOST.md'), '# Lost\n'), /LOST\.md: no page links/],
   ['two titles', add('docs/USAGE.md', '# Again'), /exactly one title/],

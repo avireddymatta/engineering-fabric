@@ -1,7 +1,7 @@
 {
   "name": "engineering-fabric",
   "description": "The engineering team around your coding agent, in one plugin: working guidance, 13 skills the agent picks by itself (access, business rules, data changes, AI, requirements, hard bugs, performance, APIs, accessibility, monitoring, reviews, CrewAI, Claude API examples) and one independent QA reviewer. No setup needed.",
-  "version": "0.3.0-rc.2",
+  "version": "0.3.0-rc.3",
   "license": "Apache-2.0",
   "keywords": [
     "agent-skills",

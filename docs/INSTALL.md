@@ -56,6 +56,7 @@ That removes everything, guidance included; the installation wrote nothing anywh
 | you see | cause and answer |
 |---|---|
 | The model looks for `engineering-workflow`, `testing` or `ui-engineering` and cannot find it | an older block is still in a `CLAUDE.md`. Run `/engineering-fabric:setup` to remove it; check the project's file too |
+| "No plugin.json found in repository" in VS Code | "Install Plugin from Source" does not work with this repository. Use the [two chat commands](COMPATIBILITY.md#github-copilot) |
 | No skill is ever loaded | often right. On a risky change, check `claude plugin list`, that you started a new session, and that hooks are not switched off (`disableAllHooks`) |
 | A change after install or update is not visible | start a new session, or `/reload-plugins` |
 | "Permission denied" for a `references/` file | see "Reference files and permissions" above |

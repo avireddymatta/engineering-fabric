@@ -2,7 +2,8 @@
 // Installs this plugin in the real programs of Claude Code and GitHub Copilot and checks what they send to the model.
 // The "model" is a small server on this computer, so nothing is signed in, sent out or paid. Home folder, profile and project are
 // temporary: personal settings and other repositories play no part, and yours are not changed.
-//   node tools/check-agents.mjs [claude] [copilot] [--plugin <repository folder>] [--copilot-sdk <folder>]
+//   node tools/check-agents.mjs [claude] [copilot] [--plugin <repository folder>] [--copilot-sdk <folder>] [--from <owner/repository>]
+// --from installs from GitHub instead of from the folder, as a user does, and compares with the folder. Use it after publishing.
 // Not part of validate-release, because CI has neither program. Exit 0: all passed. 1: something failed. 2: a program was not found.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -15,6 +16,7 @@ process.removeAllListeners('warning'); // Node's remarks about the other program
 const argv = process.argv.slice(2), opt = (n) => (argv.includes(n) ? argv[argv.indexOf(n) + 1] : null);
 const only = argv.filter((a) => a === 'claude' || a === 'copilot'), wants = (t) => !only.length || only.includes(t);
 const source = path.resolve(opt('--plugin') || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
+const from = opt('--from');
 const lf = (s) => s.replace(/\r\n/g, '\n'), body = (s) => lf(s).replace(/^---\n[^]*?\n---\n/, '').trim();
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'fabric-agents-')), repo = path.join(work, 'fabric');
 for (const f of ['.claude-plugin', 'core']) fs.cpSync(path.join(source, f), path.join(repo, f), { recursive: true });
@@ -71,13 +73,13 @@ async function copilot() {
   });
   const home = path.join(work, 'copilot-home'), profile = path.join(home, '.copilot'); fs.mkdirSync(profile, { recursive: true });
   const sdk = await import(pathToFileURL(path.join(found, 'copilot-sdk', 'index.js')).href);
-  const client = new sdk.CopilotClient({ mode: 'coding-agent', github: { useLoggedInUser: false }, runtime: sdk.RuntimeConnection.forSpawnedStdio({ path: exe, env: environment(home, { COPILOT_HOME: profile, COPILOT_OFFLINE: 'true' }) }) });
+  const client = new sdk.CopilotClient({ mode: 'coding-agent', github: { useLoggedInUser: false }, runtime: sdk.RuntimeConnection.forSpawnedStdio({ path: exe, env: environment(home, { COPILOT_HOME: profile, ...(from ? {} : { COPILOT_OFFLINE: 'true' }) }) }) });
   await client.start();
   try {
     console.log(`GitHub Copilot, its own program ${(await client.getStatus()).version}`);
     const options = (dir) => ({ model: 'local/fake', inference: { providers: [{ name: 'local', type: 'openai', wireApi: 'completions', baseUrl: model.url + '/v1', apiKey: 'none' }], models: [{ id: 'fake', provider: 'local', maxPromptTokens: 100000, maxOutputTokens: 4000 }] }, workingDirectory: dir, enableConfigDiscovery: true, skills: { enabled: true }, hooks: { enableHostHooks: true }, onPermissionRequest: () => ({ kind: 'approve-once' }) });
     const plugins = client.rpc.plugins, dir = project('copilot-project');
-    await plugins.marketplaces.add({ source: repo });
+    await plugins.marketplaces.add({ source: from || repo });
     const installed = await plugins.install({ source: ID });
     check(installed.plugin?.version === version && installed.skillsInstalled === skills.length, `installed: version ${installed.plugin?.version}, ${installed.skillsInstalled} skills`);
     const session = await client.createSession(options(dir)), say = async (s, prompt) => { const from = model.seen.length; await s.sendAndWait({ prompt }, 30000); return model.seen.slice(from); };
@@ -130,7 +132,7 @@ async function claude() {
     if (v.status !== 0) { missing++; return console.log('Claude Code: command "claude" not found, nothing checked'); }
     console.log(`Claude Code ${v.out.trim()}`);
     const say = async (...args) => { const from = model.seen.length, r = await run('-p', ...args); if (r.status !== 0) console.log('  ' + r.out.slice(0, 400)); return model.seen.slice(from); };
-    await run('plugin', 'marketplace', 'add', repo); const add = await run('plugin', 'install', ID), list = await run('plugin', 'list');
+    await run('plugin', 'marketplace', 'add', from || repo); const add = await run('plugin', 'install', ID), list = await run('plugin', 'list');
     check(add.status === 0 && list.out.includes(version), `installed: version ${version}`);
     const [first] = await say('one'); check(!!first, 'a session starts'); if (!first) return;
     common(first, 'the agent tool');
