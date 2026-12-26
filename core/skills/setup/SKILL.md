@@ -19,6 +19,8 @@ Run `node "<this skill's folder>/scripts/doctor.mjs"` (add `--project <dir>` to 
 - a block from an earlier version in the user or project `CLAUDE.md`, which is now a second copy or names skills that are gone;
 - older Engineering Fabric plugins that no longer exist but are still installed;
 - hooks: whether they are switched off, so that the guidance cannot arrive;
+- with `--project`: whether the project's memory index is too long, has cut lines or links to missing notes, so that saved wishes do not reach the work;
+- with `--project`: whether the project names a crew file, the people who use it;
 - the exact read-only permission rule that lets skills read their own reference files, if it is missing.
 
 Summarise the report in plain words. Do not fix anything yet.
@@ -29,7 +31,11 @@ If the user agrees, run `node "<folder>/scripts/orchestration.mjs" remove --targ
 
 Only where hooks are switched off or forbidden: `add` puts the same guidance into the `CLAUDE.md` instead.
 
-## 3. Never, without a separate yes
+## 3. Offer to prepare the repository
+
+If the report finds no crew file, offer the one-time setup in `../discover-requirements/references/real-users.md`. It adds one page and a few lines to the project's instructions, and keeps everything that is there.
+
+## 4. Never, without a separate yes
 
 - disable, remove or move an existing skill or plugin (the report may suggest it; the user decides);
 - add a permission rule: show the exact line and where it goes, and let the user add it;

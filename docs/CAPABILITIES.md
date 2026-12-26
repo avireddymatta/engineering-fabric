@@ -57,7 +57,7 @@ For AI features and figures inside your application: numbers come from code, the
 
 ### Discover requirements · `discover-requirements`
 
-Learns a business area before building: looks at what exists, walks through one real case, then asks once for what only you can decide.
+Learns a business area before building: looks at what exists, walks through real cases, decides what can be changed later and asks only what cannot be undone. Before work on a screen it writes down once who uses the project (`docs/crew.md`), so that agents can later play these people.
 
 - **Say, for example:** "We need permits for welding on site"
 - **Starts:** by itself, or when you name it
@@ -163,7 +163,7 @@ A second agent that did not write the code. It starts from your request and the 
 
 ### Setup · `setup`
 
-Looks for conflicts in Claude Code, and removes the `CLAUDE.md` block of version 0.1 or 0.2 after your yes.
+Looks for conflicts in Claude Code, shows saved wishes that do not reach the work, offers to prepare a repository, and removes the `CLAUDE.md` block of version 0.1 or 0.2 after your yes.
 
 - **Say, for example:** `/engineering-fabric:setup`
 - **Starts:** **only when you type it**
@@ -197,7 +197,7 @@ Version 0.2 was compared with plain Claude in small tests. **0.3 was not compare
 | `database-change` | gain on one task |
 | `ai-and-analytics` | clear gain for AI features; none shown for metrics |
 | `discover-requirements` | likely gain, few runs |
-| `qa-reviewer` | found real faults on two large builds; no gain shown on small ones. Its 0.3 text was tried twice: no false defects, and two real faults in a small application in Copilot. In 0.3.0-rc.4 old and new wording found the same four planted faults |
+| `qa-reviewer` | found real faults on two large builds; no gain shown on small ones. Its 0.3 text was tried twice: no false defects, and two real faults in a small application in Copilot. In 0.3.0-rc.4 old and new wording found the same four planted faults; in 0.3.0-rc.5 the new wording also found a false message after a lost answer (2 of 2, old 0 of 2) |
 | the eight adapted skills | chosen for their content; **no gain measured** |
 
 Details and limits: [EVIDENCE.md](EVIDENCE.md). What earlier versions had: [Upgrade and go back](MIGRATION.md#what-was-removed-in-03-and-how-to-get-it-back).

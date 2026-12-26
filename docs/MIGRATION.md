@@ -9,7 +9,7 @@ For Claude Code. New installations need nothing from this page. In GitHub Copilo
 1. Back up `~/.claude/settings.json`, `~/.claude/CLAUDE.md`, `~/.claude/plugins/installed_plugins.json` and `~/.claude/plugins/known_marketplaces.json`.
 2. Uninstall every Fabric plugin in `claude plugin list`, packs included: `claude plugin uninstall <name>@engineering-fabric`. Then `claude plugin marketplace remove engineering-fabric`.
 3. `claude plugin marketplace add <source>` (the repository, a tag, or a local release folder), then `claude plugin install engineering-fabric@engineering-fabric`.
-4. In a new session run `/engineering-fabric:setup` and let it remove the old block. It keeps every other line. Until then the new guidance tells the agent that it replaces the old block.
+4. In a new session run `/engineering-fabric:setup` and let it remove the old block. It keeps every other line. Until then the agent reads both texts, and the old one names skills that are gone.
 5. Start a new session. Check with [USAGE.md](USAGE.md#did-it-load).
 
 Project `CLAUDE.md` files may hold an old block too: run setup there with `project`.

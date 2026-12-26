@@ -25,4 +25,4 @@ Then read only the guide that fits:
 
 The guides call each other "skills" by folder name: read that folder's `GUIDE.md`. A reference file that is not in the guide's own folder is in the folder of the guide named beside it.
 
-**What wins over the guides:** the project's rules. Installing packages, deploying, publishing, creating accounts and paid model runs need the user's yes, even where a guide calls a step mandatory. If CrewAI is not chosen yet, first ask whether a fixed workflow or one agent is enough. Who may approve and what an agent may change belong in the application's own code.
+**What wins over the guides:** the project's rules. Installing packages, deploying, publishing, creating accounts and paid model runs need the user's yes, even where a guide calls a step mandatory. CrewAI sends usage data unless `CREWAI_DISABLE_TELEMETRY=true` is set. If CrewAI is not chosen yet, first ask whether a fixed workflow or one agent is enough. Who may approve and what an agent may change belong in the application's own code.

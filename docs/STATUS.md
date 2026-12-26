@@ -2,7 +2,7 @@
 
 How far Engineering Fabric is towards its [vision](../PRODUCT-VISION.md), and what the next stable release needs.
 
-State: 0.3.0-rc.4, 26 December 2026. Unless another tool is named, the text is about **Claude Code**; see also [Compatibility](COMPATIBILITY.md). Sources: [release notes](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked) for 0.3 and [Evidence](EVIDENCE.md) for earlier versions.
+State: 0.3.0-rc.5, 27 December 2026. Unless another tool is named, the text is about **Claude Code**; see also [Compatibility](COMPATIBILITY.md). Sources: [release notes](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked) for 0.3 and [Evidence](EVIDENCE.md) for earlier versions.
 
 **In one sentence:** Fabric installs cleanly and chooses well in short tests; that it makes finished enterprise software better is a reasonable hope, not yet a fact.
 
@@ -37,7 +37,7 @@ State: 0.3.0-rc.4, 26 December 2026. Unless another tool is named, the text is a
 | 8. Fewer defects and less rework | fewer surprises after release | all of the above | 0.2: no general gain on ordinary work | Unverified | the author ran all tests; samples are small | the trend of escaped defects and repeated fixes over several months |
 | 9. Autonomy with human authority | few questions, all of them worth asking | guidance: ask only what needs the owner | seen in single runs | Partially verified | no data on long sessions | unnecessary questions, and decisions wrongly taken without asking |
 | 10. One portable installation | one command, no setup | one plugin; the guidance arrives through a start hook | clean installs and upgrades on two systems | Verified for Claude Code; partially verified for GitHub Copilot | macOS untested; no guidance in Claude Code where hooks are blocked | one macOS installation; longer real work in Copilot |
-| 11. Improve through evidence and others' work | improvements arrive on purpose, not by accident | pinned sources, a read-only check, [feedback notes](FEEDBACK.md) | an upstream correction was adopted in 0.3; the four changes of [0.3.0-rc.4](RELEASE-NOTES-0.3.0-rc.4.md) came from real notes | Partially verified | three notes so far, all by the agents that did the work; a small test showed a difference for two of the four changes | a noted fault that does not come back |
+| 11. Improve through evidence and others' work | improvements arrive on purpose, not by accident | pinned sources, a read-only check, [feedback notes](FEEDBACK.md) | an upstream correction was adopted in 0.3; the four changes of [0.3.0-rc.4](RELEASE-NOTES-0.3.0-rc.4.md) came from real notes, and so did those of [0.3.0-rc.5](RELEASE-NOTES-0.3.0-rc.5.md) | Partially verified | thirteen notes from two applications, all by the agents that did the work; small tests showed a difference for some changes and none for others | a noted fault that does not come back |
 
 A gap in this table is a question to answer, not an order to build something.
 
@@ -48,13 +48,13 @@ What should be true before the release candidate becomes a stable release. **Sta
 | area | ready when | today |
 |---|---|---|
 | **Real use** | used for normal work in at least two different applications over several weeks, including at least one large feature with approvals, stock, money or access rights | started: two applications, only since 24 December 2026, one of them with a large approvals feature |
-| **Reliability** | no session broken by the plugin; the guidance arrives once in long, compacted and cleared sessions; no unresolved serious defect | good in short tests; no broken session in the first three notes, which cover two days |
+| **Reliability** | no session broken by the plugin; the guidance arrives once in long, compacted and cleared sessions; no unresolved serious defect | good in short tests; no broken session in thirteen notes, which cover three days |
 | **Compatibility** | works beside each project's own rules, skills and hooks; every conflict found is solved or documented | two existing applications tried once each |
 | **Other coding agents** | not required for 0.3.0; what is known is written down and nothing more is claimed | [written down](COMPATIBILITY.md): GitHub Copilot gets everything, and one session with a real model went well |
-| **Choice of skills** | the notes show no repeated case of a needed skill staying silent, or of one starting without need | 10 of 10 and 2 of 2, single runs; one noted case where a fitting skill stayed silent |
+| **Choice of skills** | the notes show no repeated case of a needed skill staying silent, or of one starting without need | 10 of 10 and 2 of 2, single runs; four noted cases where a fitting skill stayed silent, two of them corrected |
 | **Working together** | several skills, project skills and the reviewer add to each other without repeating work | one large task |
 | **Engineering results** | the notes hold real examples of rules found, defects prevented and defects escaped; no sign that Fabric makes results worse | first examples of all three, from two applications; too few to judge |
-| **Reviewer** | its findings are mostly real; false or trivial ones do not cost more time than they save | in real work: 8 of 8 findings confirmed in one review, 4 real faults in another. Several faults still reached the owner |
+| **Reviewer** | its findings are mostly real; false or trivial ones do not cost more time than they save | in real work: 8 of 8, 9 of 9 and 5 of 5 findings confirmed in three reviews, 4 real faults in another. Several faults still reached the owner or were found only by agents playing the users |
 | **Overhead** | about 2,300 tokens at the start of a session or fewer, and the developer does not find it slow or intrusive | measured; the experience over time is unknown |
 | **Install and upgrade** | clean install, upgrade and going back work on Windows and Linux; macOS tried once or clearly named as untested | done on Windows and Linux; macOS untested |
 | **Known limits** | the release notes list every open problem in plain words | done for each candidate; repeat for 0.3.0 |

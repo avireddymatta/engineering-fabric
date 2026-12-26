@@ -62,7 +62,31 @@ say(`\norchestration block in user CLAUDE.md: ${blockState(path.join(cfg, 'CLAUD
 if (project) say(`orchestration block in project CLAUDE.md: ${blockState(path.join(project, 'CLAUDE.md'))} (project CLAUDE.md exists: ${fs.existsSync(path.join(project, 'CLAUDE.md'))})`);
 if (project && fs.existsSync(path.join(project, '.claude', 'settings.json'))) say('project has its own .claude/settings.json: its permissions and hooks are untouched and combine with user-level ones.');
 
-// 4. reference-read rule
+// 4. the memory index: Claude Code loads its first 200 lines or 25 KB at session start, and none of the notes behind it
+if (project && !settings.autoMemoryDirectory) {
+  const memory = path.join(cfg, 'projects', project.replace(/[^A-Za-z0-9]/g, '-'), 'memory');
+  const index = path.join(memory, 'MEMORY.md');
+  if (fs.existsSync(index)) {
+    const text = fs.readFileSync(index, 'utf8'); const lines = text.split(/\r?\n/).filter(Boolean);
+    const cut = lines.filter((l) => /(\u2026|\.\.\.)\s*$/.test(l));
+    const dead = [...text.matchAll(/\]\(([^)#:]+\.md)\)/g)].map((m) => m[1]).filter((f) => !fs.existsSync(path.join(memory, f)));
+    const kb = Buffer.byteLength(text) / 1024;
+    say(`\nmemory index of the project: ${lines.length} lines, ${kb.toFixed(1)} KB`);
+    if (lines.length > 180 || kb > 22) say('  close to or over what is loaded (200 lines or 25 KB): what stands below that is not seen. Move finished work to another file.');
+    if (cut.length) say(`  ${cut.length} lines end in "...": the rule itself may be missing. First: ${cut[0].slice(0, 80)}`);
+    if (dead.length) say(`  links to missing notes: ${dead.join(', ')}`);
+    say('  A standing wish is safest as a short line in the user or project CLAUDE.md.');
+  }
+}
+
+// 5. the people who use the project
+if (project) {
+  const own = ['CLAUDE.md', 'AGENTS.md', path.join('.github', 'copilot-instructions.md')].map((f) => path.join(project, f)).filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+  const crew = fs.existsSync(path.join(project, 'docs', 'crew.md'));
+  say(/crew|people-cards/i.test(own) ? '\ncrew file: named in the project instructions' : `\ncrew file: ${crew ? 'docs/crew.md exists, but the project instructions do not name it, so nobody will read it' : 'none found; the first large change writes one (discover-requirements, references/real-users.md)'}`);
+}
+
+// 6. reference-read rule
 const mine = installed && Object.entries(installed.plugins || {}).filter(([k]) => /^engineering-fabric@/.test(k)).map(([, v]) => v[0] && v[0].installPath).filter(Boolean);
 const rules = (settings.permissions && settings.permissions.allow) || [];
 say('\nreference files: skills read their own references/ folder, which lies outside the project, so Claude Code may ask or refuse.');

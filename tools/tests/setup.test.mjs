@@ -124,6 +124,27 @@ test('doctor names older plugins that no longer exist, enabled or only installed
   assert.match(node([doctor, '--config', cfg]).stdout, /still installed or enabled: engineering-fabric-design@engineering-fabric, engineering-fabric-style@engineering-fabric\n/);
 });
 
+test('doctor reports cut lines, dead links and a full memory index, and is quiet about a healthy one', (t) => {
+  const cfg = tmp(t, 'mem'); const project = tmp(t, 'my_app');
+  const memory = path.join(cfg, 'projects', project.replace(/[^A-Za-z0-9]/g, '-'), 'memory');
+  const run = (index) => { write(path.join(memory, 'MEMORY.md'), index); return node([doctor, '--config', cfg, '--project', project]).stdout; };
+  write(path.join(memory, 'a.md'), 'note');
+  const bad = run('- [A](a.md): decide yourself, do not\u2026\n- [B](gone.md): keep answers...\n- [C](https://example.com/x.md): fine\n');
+  assert.match(bad, /2 lines end in/); assert.match(bad, /missing notes: gone\.md\n/);
+  assert.doesNotMatch(run('- [A](a.md): decide yourself\n'), /lines end in|missing notes|close to or over/);
+  assert.match(run('- [A](a.md): x\n'.repeat(201)), /close to or over/);
+});
+
+test('doctor says whether the project names its crew file', (t) => {
+  const cfg = tmp(t, 'crew'); const project = tmp(t, 'app');
+  const run = () => node([doctor, '--config', cfg, '--project', project]).stdout;
+  assert.match(run(), /crew file: none found/);
+  write(path.join(project, 'docs', 'crew.md'), 'people');
+  assert.match(run(), /do not name it/);
+  write(path.join(project, 'AGENTS.md'), '- People: `docs/crew.md`\n');
+  assert.match(run(), /crew file: named/);
+});
+
 test('doctor says the block is needed when hooks are switched off', (t) => {
   const cfg = tmp(t, 'off');
   write(path.join(cfg, 'settings.json'), '{"disableAllHooks":true}');

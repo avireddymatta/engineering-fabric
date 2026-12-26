@@ -2,6 +2,21 @@
 
 All notable changes. Versions follow SemVer. Entries of earlier versions name files and skills that may be gone; each version's own tag still has them.
 
+## 0.3.0-rc.5 (release candidate, 2026-12-27; see docs/RELEASE-NOTES-0.3.0-rc.5.md)
+
+Corrections from thirteen notes of real work in two applications. No new skill, and the guidance is a little shorter.
+
+- **Guidance:** settle open points by following a real person through each answer, and ask only what cannot be undone; lead a large change and run what helpers return; offer once to have agents play the real users, and a better tool, with the cost; a wish that has to be repeated moves to a place where it is read. The sentence about the `CLAUDE.md` block of 0.1 and 0.2 is gone; `setup` still finds that block.
+- `discover-requirements`: decides instead of asking where a choice can be changed later. New `references/real-users.md`: the one-time setup of a repository, new or existing (a page about its people, a few lines in its instructions), how agents play these people, and when to stop. It now also starts before work on a screen when a project names no crew file.
+- `security`: the ways a secret reaches a log, and a marker to prove it is closed; what to do when the log was the only way in; every role before and after a change to a right. Password links are named in its description.
+- `database-change`: a seed or setup step that runs again does not undo what people changed.
+- `ai-and-analytics`: every read tool of an assistant has a test question, and which kinds of question to include.
+- `api-and-interface-design`: 401 means "not signed in" and nothing else.
+- `observability-and-instrumentation`: shorter by about 190 words; test a service as the user it runs as.
+- `qa-reviewer`: takes its people from the project's crew file, tries a save whose answer is lost, and tests repairs once more.
+- `setup`: reports a memory index that is too long, has cut lines or dead links, and a missing crew file; offers to prepare the repository.
+- `crewai`: how to switch off usage data.
+
 ## 0.3.0-rc.4 (release candidate, 2026-12-26; see docs/RELEASE-NOTES-0.3.0-rc.4.md)
 
 Corrections from the first notes of real work in two applications. The guidance is unchanged.

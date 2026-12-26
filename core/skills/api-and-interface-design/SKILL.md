@@ -77,7 +77,8 @@ interface APIError {
 
 // Status code mapping
 // 400 → Client sent invalid data
-// 401 → Not authenticated
+// 401 → Not signed in, and nothing else: clients renew the session or sign the person out on it.
+//       A used link, a wrong code or a mistyped current password is 400 or 409 with its own code
 // 403 → Authenticated but not allowed this action (for a record they may not see: 404, as if missing)
 // 404 → Resource not found
 // 409 → Conflict (duplicate, version mismatch)

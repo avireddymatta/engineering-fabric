@@ -27,3 +27,5 @@ Everything else in this folder (the gate, the uncertainty table, the stop rules,
 0.2.0: `SKILL.md` was rewritten as a short original text; the earlier text moved unchanged to `references/full-guide.md`, and the sources above apply to it.
 
 0.3.0: the longer guides no longer point to skills that left the project. Rows above that name such a skill are history.
+
+0.3.0-rc.5: step 4 now decides open points by walking the case, and asks only what is left. `references/real-users.md` is original; the form role, goal, background and "finished" for a person follows the CrewAI guides `design-agent` and `design-task` in this plugin (MIT), in our own words.

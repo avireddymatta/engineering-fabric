@@ -23,3 +23,5 @@ The methodology (modes, contextual lens, decision map to metric contract to oppo
 0.3.0: the longer guides no longer point to skills that left the project. Rows above that name such a skill are history.
 
 `references/improve-by-experiment.md` is original text. The idea of a fixed measure, a fixed budget, one change and keep-or-revert is also the method of karpathy/autoresearch (read at 228791f). That project has no licence file, so nothing was copied.
+
+0.3.0-rc.5: point 6 names the questions to leave behind. Original, from a note of real work.

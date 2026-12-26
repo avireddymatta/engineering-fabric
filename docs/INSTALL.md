@@ -1,6 +1,6 @@
 # Install, update, uninstall
 
-For version 0.3.0-rc.4, a release candidate. It is ready to try; a stable release waits for more real use ([status](STATUS.md)).
+For version 0.3.0-rc.5, a release candidate. It is ready to try; a stable release waits for more real use ([status](STATUS.md)).
 
 | your tool | go to |
 |---|---|
@@ -49,7 +49,7 @@ claude plugin install engineering-fabric --marketplace avireddymatta/engineering
 
 Inside a session, or with an older version, in two steps: `/plugin marketplace add avireddymatta/engineering-fabric`, then `/plugin install engineering-fabric@engineering-fabric`.
 
-That is all. Start a new session. There is no setup command, and your `CLAUDE.md` is not touched.
+That is all. Start a new session. There is no setup command, and installing does not touch your `CLAUDE.md`. When you later work on a screen, flow or assistant, the agent may add a page about the people who use it (`docs/crew.md`) and a few lines in the project's own `CLAUDE.md`, and says so. `/engineering-fabric:setup project` offers the same.
 
 ### Enable it for some projects only
 
