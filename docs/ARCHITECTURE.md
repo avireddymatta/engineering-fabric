@@ -20,10 +20,11 @@ One plugin serves both tools. Only the way in differs for the guidance.
 | Complete by itself | guidance, skills and reviewer are all in the plugin; no setup, no `CLAUDE.md` | in Claude Code, hooks must be allowed |
 | Selective help | thirteen one-line descriptions name the work they are for; small work loads nothing | loading is the model's judgement |
 | Little always-on text | about 2,300 tokens, measured in Claude Code | |
-| Learning the business first | `discover-requirements`: look, walk one real case, ask once | it does not know your rules or the law; it labels assumptions |
+| Learning the business first | `discover-requirements`: look, walk real cases, decide, ask only what cannot be undone | it does not know your rules or the law; it labels assumptions |
 | Business rules and transactions | `business-rules-and-transactions`: limits, repeats, stale approvals, no partial change | not a replacement for constraints and tests |
 | Access and database safety | `security`, `database-change` | no certification |
 | AI inside applications | figures from code, the model proposes, code checks, a person confirms | |
+| The people who use it | a crew file in the project and `references/real-users.md`: agents play them, two rounds | characters written by an agent, not real users |
 | Independent testing | `qa-reviewer`, when you ask, or once after large, consequential work | no gain on small work |
 | Honest completion | one line in the guidance: claim only what was seen, name what is unproven | not enforced |
 | Progressive disclosure | the decisive rules are in the skill; long guides in `references/` for rare cases | models often do not open references |
@@ -58,7 +59,7 @@ engineering-fabric/
 | skills (`SKILL.md`, `references/`, `templates/`, `scripts/`) | the method, in the Agent Skills format | no; plain markdown and small scripts |
 | agent (`core/agents/qa-reviewer.md`) | the independent tester, with its whole method | Claude Code's agent format, which GitHub Copilot also reads |
 | guidance (`core/hooks/`, `core/rules/`) | principles, how to choose skills, what wins | the text no; the hook is for Claude Code, the rule for GitHub Copilot |
-| `setup` skill, optional | compatibility report, removes the block of earlier versions | uses Claude Code paths |
+| `setup` skill, optional | compatibility report, offers to prepare a repository, removes the block of earlier versions | uses Claude Code paths |
 
 What each tool does with each layer, and how we know: [Compatibility](COMPATIBILITY.md).
 

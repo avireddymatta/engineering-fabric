@@ -161,6 +161,8 @@ It also starts once by itself after large work that moves money or stock, decide
 | `crewai` | applications built with CrewAI | [CrewAI](https://github.com/crewAIInc/skills) |
 | `claude-cookbooks` | worked examples for the Claude API | [Anthropic](https://github.com/anthropics/claude-cookbooks) |
 
+**The people who use your project.** Before work on a screen, the agent writes a page about them (`docs/crew.md`) and adds a line to the project's instructions; when the screen is ready, it offers to let agents play them, with the cost. In small tests a new project got the page 2 of 2 times, an existing one 1 of 2.
+
 **One independent reviewer,** `qa-reviewer`, and `setup`, an optional helper for Claude Code. Each part with its purpose, an example, its origin and its limits: [capabilities](docs/CAPABILITIES.md).
 
 ## Examples
@@ -171,7 +173,7 @@ It also starts once by itself after large work that moves money or stock, decide
 | "Orders above 5,000 need a second approver" | Asks or states who may not both request and approve; an approval ends when the order changes | tests, partly |
 | "Make the customer email unique" | Existing duplicates, locks and the way back are written down before the change | tests, partly |
 | "Add an assistant that answers questions about stock" | Figures come from your code, and a plain message appears when the AI service is down | tests |
-| "We need permits for welding on site" | A few questions only you can answer, each with a recommendation, before any code | few tests |
+| "We need permits for welding on site" | Decisions it made from real cases, and the few questions only you can answer | few tests |
 | "Offer our suppliers an API for delivery dates" | Clear errors, safe repeats, room for later changes | intended |
 | "Make this button blue" | The button turns blue. Nothing is loaded | tests of small requests |
 

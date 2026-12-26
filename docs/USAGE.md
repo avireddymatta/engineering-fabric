@@ -16,12 +16,13 @@
 
 | situation | what to write | what should happen |
 |---|---|---|
-| **New application, rough idea** | "We need an app for tool hire between branches. Ask first." | One short round of questions with recommendations, then the smallest whole path |
+| **New application, rough idea** | "We need an app for tool hire between branches. Ask first." | A page about the people who will use it, the few questions only you can answer, then the smallest whole path |
 | **Application from a BRD** | "Build phase 1 of docs/BRD.md. List contradictions and missing decisions first." | Conflicts and owner's decisions listed before code; work in slices. For a written plan, use plan mode |
 | **Change in a mature application** | "Add a cost centre to purchase orders." | The repository's own rules lead; `database-change` for the column; every reader of it updated |
 | **Approvals and permissions** | "Orders above 5,000 need a second approver." | `security` and `business-rules-and-transactions`; the model asks or states who may not both request and approve |
 | **Database change** | "Make supplier tax numbers unique." | Existing duplicates, locks and the way back are written down; not run on a shared database without a yes |
 | **AI or analytics** | "Add an assistant that answers questions about stock." | Figures come from code, the model only proposes, a time limit and a plain error message |
+| **Try it as your users** | "Let agents play our storekeeper and a careless newcomer on the new screen." | Each plays one real job from the crew page; faults with steps, and opinions kept apart |
 | **Independent test** | "The permit module is finished. Have it independently tested against docs/permits.md." | `qa-reviewer` runs its own cases and returns defects with steps |
 | **Difficult defect** | "Totals are sometimes wrong after a cancel. Find the cause before changing anything." | `diagnosing-bugs`: a way to reproduce it first, then the cause, then the fix |
 | **Screens or documents** | "Build the dispatch screen in our design system." | Works without Fabric: your design system and the project's rules lead |
