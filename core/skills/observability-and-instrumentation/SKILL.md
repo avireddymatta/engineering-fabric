@@ -135,19 +135,7 @@ Track averages never, percentiles always: an average hides the 1% of users havin
 
 ### 5. Distributed tracing
 
-Use OpenTelemetry — it's the vendor-neutral standard, and auto-instrumentation covers HTTP, gRPC, and common DB clients with near-zero code:
-
-```typescript
-// tracing.ts — must be imported before anything else
-import { NodeSDK } from '@opentelemetry/sdk-node';
-import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentations-node';
-
-const sdk = new NodeSDK({
-  serviceName: 'checkout-service',
-  instrumentations: [getNodeAutoInstrumentations()],
-});
-sdk.start();
-```
+Use OpenTelemetry — it's the vendor-neutral standard, and auto-instrumentation covers HTTP, gRPC, and common DB clients with near-zero code (sample: `references/shared/observability-checklist.md`).
 
 Add manual spans only around meaningful internal units of work (e.g., `applyDiscounts`, `chargeProvider`) and attach the attributes on-call will filter by. Propagate context across every async boundary — HTTP headers, queue message metadata — or the trace dies at the gap. Sample head-based at a low rate by default; keep 100% of errors if your backend supports tail sampling.
 
@@ -196,7 +184,7 @@ Instrumentation is code; it can be wrong. Before calling the work done, trigger 
 - Force an error in staging → find it in the logs by `requestId`, confirm fields are structured (not `[object Object]`)
 - Send test traffic → confirm metric series appear with the expected labels and sane values
 - Follow one request across services in the tracing UI → no broken spans
-- Fire each new alert once (lower the threshold temporarily) → confirm it reaches the right channel and the runbook link works
+- Fire each new alert and keep the fault in place through a retry and through giving up → it stays on; repair the fault → it clears; the message arrives and its runbook link works
 
 ## Common Rationalizations
 
@@ -213,14 +201,10 @@ Instrumentation is code; it can be wrong. Before calling the work done, trigger 
 ## Red Flags
 
 - A feature PR with retries, queues, or external calls and zero new telemetry
-- Log lines built by string interpolation instead of structured fields
 - No correlation/request ID — each log line is an orphan
-- One log stream fed by a scheduler, a webhook, and manual runs, with no field naming which one produced the line
 - Metrics labeled with user IDs, raw URLs, or error message text (cardinality bomb)
-- Latency tracked as an average with no percentiles
 - Alerts that fire daily and get acknowledged without action
 - Alerts on causes (CPU, memory) paging humans while user-facing error rate is unmonitored
-- Secrets, tokens, or full request bodies appearing in logs
 - "It works on my machine" as the only evidence a production feature is healthy
 
 ## Verification
@@ -234,7 +218,7 @@ After instrumenting a feature, confirm:
 - [ ] RED metrics exist for every new endpoint and every external dependency, with bounded label sets
 - [ ] Latency is a histogram; p95/p99 are queryable
 - [ ] A single request can be followed end-to-end in the tracing UI without broken spans
-- [ ] Every new alert is symptom-based, has a runbook link, and was test-fired once
+- [ ] Every new alert is symptom-based, has a runbook link, and stayed on until something succeeded
 - [ ] An induced failure in staging was located via telemetry alone, without reading the source
 
 For the at-a-glance version of this list, including the pre-launch instrumentation gate, see `references/shared/observability-checklist.md`.

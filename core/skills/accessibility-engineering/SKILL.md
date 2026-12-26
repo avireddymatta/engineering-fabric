@@ -59,8 +59,8 @@ Automated checks are a smoke test, not proof of conformance. Complete the audit 
 **Keyboard audit:**
 1. Tab through every interactive element — can you see where you are?
 2. Activate buttons and links with Enter/Space
-3. Close modals with Escape
-4. Navigate lists with Arrow keys
+3. Close modals with Escape; move inside menus and tabs with Arrow keys
+4. After each action, ask where focus is. If the pressed button or its row is gone, focus is on the message or the next item, never lost to the page body
 5. Verify no keyboard traps exist
 
 **Screen reader audit (VoiceOver on macOS, NVDA on Windows):**

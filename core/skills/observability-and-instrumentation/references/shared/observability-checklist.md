@@ -53,6 +53,20 @@ Telemetry without a question is noise. Before instrumenting anything:
 - [ ] No secrets or PII as span attributes
 - [ ] Head-based sampling at a low default rate; 100% of errors kept if tail sampling is available
 
+Start-up file:
+
+```typescript
+// tracing.ts — must be imported before anything else
+import { NodeSDK } from '@opentelemetry/sdk-node';
+import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentations-node';
+
+const sdk = new NodeSDK({
+  serviceName: 'checkout-service',
+  instrumentations: [getNodeAutoInstrumentations()],
+});
+sdk.start();
+```
+
 ## Alerting
 
 - [ ] Every alert is symptom-based (error rate, p99 latency, queue age) — causes (CPU, disk, restarts) go to dashboards, not pagers
@@ -60,7 +74,7 @@ Telemetry without a question is noise. Before instrumenting anything:
 - [ ] Every alert links to a runbook — minimum three lines: what it means, first query to run, escalation path
 - [ ] Thresholds and durations justified by an SLO or historical data, not guesses
 - [ ] Two severities only: **page** (user-facing, act now) and **ticket** (degradation, act this week)
-- [ ] Each new alert test-fired once: it reached the right channel and the runbook link works
+- [ ] Each new alert fired, stayed on through a retry and through giving up, and cleared only after a success; it reached the right channel and the runbook link works
 - [ ] No alerts that fire daily and get acknowledged without action
 
 ## Dashboards
