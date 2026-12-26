@@ -17,10 +17,10 @@ On 26 December 2026, with Sonnet 5.6 in Claude Code on Windows 11. Old text agai
 |---|---|---|
 | Make then send, the sending fails | the page never said "sent" wrongly (2 of 2), but after a restart the failed attempt was forgotten (2 of 2) | the row says "not sent" after a restart too (2 of 2) |
 | Alarm on a queue with retries | correct until something succeeded (2 of 2) | the same (2 of 2) |
-| Reviewer on a page with four planted faults and one odd but documented behaviour, four runs per side | all four found, the documented one not reported as a defect (4 of 4) | the same (4 of 4); besides, neighbouring cases for the repair (4 of 4) |
+| Reviewer on a page with four planted faults and one odd but documented behaviour, four runs with the old text, two with the new | all four found, the documented one not reported as a defect (4 of 4) | the same (2 of 2); besides, neighbouring cases for each repair (2 of 2) |
 | Keyboard focus | not compared | not compared |
 
-- **The reviewer that ran was a longer draft.** Because the old text found the planted faults just as well, the draft was cut to its core. The published wording was not run again.
+- A longer draft of the reviewer ran four times first. The old text found the planted faults just as well, so the draft was cut to its core, and that published wording was run twice.
 - The alarm runs used a draft with one more rule. The rule made no difference and was left out.
 - Three other proposed rules made no difference in the same kind of test and were not added.
 
