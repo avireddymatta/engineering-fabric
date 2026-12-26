@@ -45,4 +45,4 @@ Name one to three of them, with their moment, in every plan and brief. The same 
 
 ## Two rounds
 
-The lead checks each finding, fixes the cause, looks for the same mistake elsewhere and adds a test. Then the same people try again. After this second round repair only what is unsafe, wrong or stops somebody, and write the rest down. Tell the user this line before you start: a good tester always finds more.
+The lead checks each finding, fixes the cause, looks for the same mistake elsewhere and adds a test. Then the same people try again. After this second round stop searching, not repairing: known faults are still repaired and checked, small ones too. Only new wishes and matters of taste are written down. Tell the user this line before you start: a good tester always finds more.
