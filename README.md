@@ -9,7 +9,7 @@ Install it, open any repository, say what you want. The agent picks the expertis
 
 <p align="center">
 <a href="https://github.com/avireddymatta/engineering-fabric/actions/workflows/validate.yml"><img src="https://github.com/avireddymatta/engineering-fabric/actions/workflows/validate.yml/badge.svg?branch=main" alt="Release checks on main"></a>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0--rc.3-C2410C" alt="Version 0.3.0-rc.3, a release candidate"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0--rc.4-C2410C" alt="Version 0.3.0-rc.4, a release candidate"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-566375" alt="Licence: Apache 2.0"></a>
 </p>
 
@@ -82,7 +82,7 @@ One repository only, a whole team, updating, removing, company computers: [insta
 
 The CLI column rests on tests of the same program inside VS Code, without a real model. OpenAI Codex is not supported, and the Copilot agent on github.com is untested. How we know each of these: [compatibility](docs/COMPATIBILITY.md).
 
-**0.3.0-rc.3 is a release candidate, not a stable release.** It is complete and passed its checks; what is missing is several weeks of real use: [status](docs/STATUS.md).
+**0.3.0-rc.4 is a release candidate, not a stable release.** It is complete and passed its checks; what is missing is several weeks of real use: [status](docs/STATUS.md).
 
 ## How it works
 

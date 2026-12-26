@@ -153,7 +153,7 @@ Offers 17 worked examples for features on the Claude API: search in documents, t
 
 ### QA reviewer · `qa-reviewer`
 
-A second agent that did not write the code. It starts from your request and the business rules, runs its own hostile tests and returns only defects it can show.
+A second agent that did not write the code. It starts from your request and the business rules, uses the screen like a person, runs its own hostile tests, and returns only defects and missing steps it can show.
 
 - **Say, for example:** "Have this independently tested"
 - **Starts:** when you ask, or once by itself after large work that moves money or stock, decides access or approvals, deletes data or lets a model act
@@ -197,7 +197,7 @@ Version 0.2 was compared with plain Claude in small tests. **0.3 was not compare
 | `database-change` | gain on one task |
 | `ai-and-analytics` | clear gain for AI features; none shown for metrics |
 | `discover-requirements` | likely gain, few runs |
-| `qa-reviewer` | found real faults on two large builds; no gain shown on small ones. Its 0.3 text was tried twice: no false defects, and two real faults in a small application in Copilot |
+| `qa-reviewer` | found real faults on two large builds; no gain shown on small ones. Its 0.3 text was tried twice: no false defects, and two real faults in a small application in Copilot. In 0.3.0-rc.4 old and new wording found the same four planted faults |
 | the eight adapted skills | chosen for their content; **no gain measured** |
 
 Details and limits: [EVIDENCE.md](EVIDENCE.md). What earlier versions had: [Upgrade and go back](MIGRATION.md#what-was-removed-in-03-and-how-to-get-it-back).

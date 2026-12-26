@@ -1,6 +1,6 @@
 # Install, update, uninstall
 
-For version 0.3.0-rc.3, a release candidate. It is ready to try; a stable release waits for more real use ([status](STATUS.md)).
+For version 0.3.0-rc.4, a release candidate. It is ready to try; a stable release waits for more real use ([status](STATUS.md)).
 
 | your tool | go to |
 |---|---|
@@ -83,7 +83,7 @@ Everybody else pulls, trusts the folder when asked, and runs the second command 
 | update | `claude plugin marketplace update engineering-fabric`, then `claude plugin update engineering-fabric@engineering-fabric`, then a new session. It does not update by itself unless you turn that on in the Marketplaces tab of `/plugin` |
 | switch off and on | `claude plugin disable engineering-fabric@engineering-fabric`, and `enable` |
 | uninstall | `claude plugin uninstall engineering-fabric@engineering-fabric`, then `claude plugin marketplace remove engineering-fabric`. For a project installation add `--scope project` to the first |
-| go back to an earlier version | uninstall as above, `claude plugin marketplace add avireddymatta/engineering-fabric#v0.3.0-rc.2`, then install again. You stay on that version until you change it |
+| go back to an earlier version | uninstall as above, `claude plugin marketplace add avireddymatta/engineering-fabric#v0.3.0-rc.3`, then install again. You stay on that version until you change it |
 
 Coming from 0.1 or 0.2? They left a block in your `CLAUDE.md`. Follow [Upgrade and go back](MIGRATION.md).
 
@@ -168,7 +168,7 @@ Commit this as `.github/copilot/settings.json`:
 | update | `/plugin marketplace update engineering-fabric`, then `/plugin update engineering-fabric@engineering-fabric` |
 | switch off and on | `/plugin disable engineering-fabric@engineering-fabric`, and `enable` |
 | uninstall | `/plugin uninstall engineering-fabric@engineering-fabric`, then `/plugin marketplace remove engineering-fabric` |
-| go back to an earlier version | uninstall as above, `/plugin marketplace add avireddymatta/engineering-fabric#v0.3.0-rc.2`, then install again. **Versions before 0.3.0-rc.3 have no guidance for Copilot** |
+| go back to an earlier version | uninstall as above, `/plugin marketplace add avireddymatta/engineering-fabric#v0.3.0-rc.3`, then install again. **Versions before 0.3.0-rc.3 have no guidance for Copilot** |
 
 There is nothing to migrate from earlier versions: they left no files in Copilot.
 

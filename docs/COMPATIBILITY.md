@@ -2,7 +2,7 @@
 
 What works in Claude Code, GitHub Copilot and OpenAI Codex. Checked on 24 December 2026; these tools change quickly.
 
-This page describes 0.3.0-rc.3. Earlier versions do not bring the guidance to Copilot.
+This page describes 0.3.0-rc.4; the results were obtained with 0.3.0-rc.3, and nothing that touches them has changed. Versions before 0.3.0-rc.3 do not bring the guidance to Copilot.
 
 **In short:** Claude Code is supported. GitHub Copilot gets the guidance, the skills and the reviewer; that is tested, and one session with a real model in VS Code went well. Longer real work with Copilot is still to come. Codex is not supported, although the plugin installs there.
 

@@ -2,6 +2,15 @@
 
 All notable changes. Versions follow SemVer. Entries of earlier versions name files and skills that may be gone; each version's own tag still has them.
 
+## 0.3.0-rc.4 (release candidate, 2026-12-26; see docs/RELEASE-NOTES-0.3.0-rc.4.md)
+
+Corrections from the first notes of real work in two applications. The guidance is unchanged.
+
+- `qa-reviewer` uses a screen like a person before it tests the rules, with reload, Back, a second tab, somebody else first and a failing second step. It reports missing steps ("Gaps"), and with each defect the two nearest cases a narrow repair would miss.
+- `business-rules-and-transactions`: the half-done state of a two-step act is stored and shown everywhere.
+- `observability-and-instrumentation`: a new alert is tested through retries and giving up, and clears only after a success. Tracing sample moved to the checklist; repeated red flags removed.
+- `accessibility-engineering`: look for the keyboard focus after each action; arrow keys only inside menus and tabs.
+
 ## 0.3.0-rc.3 (release candidate, 2026-12-24; see docs/RELEASE-NOTES-0.3.0-rc.3.md)
 
 **GitHub Copilot gets the guidance.** `core/rules/engineering-fabric.mdc` holds the same text as the start-up hook, and the release check keeps both equal. In Claude Code nothing changes.
