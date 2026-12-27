@@ -2,6 +2,20 @@
 
 For anyone who uses Fabric on real projects. A light habit, entirely optional. No hook, no telemetry, no background process: nothing happens unless you paste the prompt.
 
+```mermaid
+flowchart TD
+    A[Real work on an application] --> B[A fault or an obstacle]
+    B --> C[Find the cause]
+    C --> D{{Could it happen<br>in any project?}}
+    D -->|no| E[Improve the project:<br>its rules, tests or skills]
+    D -->|yes| F[Improve Fabric:<br>one small change]
+    E --> G[Check that it helps]
+    F --> G
+    G --> A
+```
+
+You decide at every step. Nothing is sent anywhere, and no business information moves between repositories.
+
 ## When
 
 After a task that taught you something: a rule that was missed, a defect that got through, a skill that helped or got in the way. Skip it when there is nothing to say. An ordinary good day needs no note.
