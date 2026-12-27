@@ -26,7 +26,7 @@ One plugin serves both tools. Only the way in differs for the guidance.
 | AI inside applications | figures from code, the model proposes, code checks, a person confirms | |
 | The people who use it | a crew file in the project and `references/real-users.md`: agents play them, two rounds | characters written by an agent, not real users |
 | Independent testing | `qa-reviewer`, when you ask, or once after large, consequential work | no gain on small work |
-| Honest completion | one line in the guidance: claim only what was seen, name what is unproven | not enforced |
+| Honest completion | one line in the guidance: known faults are repaired before "finished", only the owner defers; claim only what was seen, name what is unproven | not enforced |
 | Progressive disclosure | the decisive rules are in the skill; long guides in `references/` for rare cases | models often do not open references |
 | Your project first | the project's instructions and skills win | |
 

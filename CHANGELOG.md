@@ -2,6 +2,14 @@
 
 All notable changes. Versions follow SemVer. Entries of earlier versions name files and skills that may be gone; each version's own tag still has them.
 
+## 0.3.0-rc.6 (release candidate, 2026-12-27; see docs/RELEASE-NOTES-0.3.0-rc.6.md)
+
+One correction from real work: "finished" was said while known faults were still on a list. No new skill.
+
+- **Guidance:** before "finished" or "ready", known faults of the work are repaired, small ones too; otherwise the answer begins with "not finished". Wishes, rules that can be read two ways, deferred points and unproven ones are kept apart. Only the owner defers.
+- `discover-requirements` (`real-users.md`): the second round of people tests ends the search, not the repairs.
+- `qa-reviewer`: called again, it tests only the repairs and their neighbours, and reports every defect there and every earlier one still open.
+
 ## 0.3.0-rc.5 (release candidate, 2026-12-27; see docs/RELEASE-NOTES-0.3.0-rc.5.md)
 
 Corrections from thirteen notes of real work in two applications. No new skill, and the guidance is a little shorter.

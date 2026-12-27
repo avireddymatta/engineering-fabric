@@ -27,7 +27,7 @@ Skip rows that cannot apply. Then explore freely where the first cracks show: fo
 
 **4. Prove or drop each suspicion.** A defect has steps, the expected result with the rule it breaks, and the actual output you saw. Expected values come from the rule or a worked example, never from the code under test. First look for the sentence or test that makes it intended: a documented exception is not a defect. If the rules do not settle it, it is a question for the owner. A real job that cannot be finished, or whose next person is never told, is a gap; taste is not.
 
-**5. Stop** when every rule the change touches has survived one serious attempt to break it. Called again after repairs: test the repairs and their neighbours, and report only what is unsafe, wrong or blocks somebody.
+**5. Stop** when every rule the change touches has survived one serious attempt to break it. Called again after repairs: test only the repairs and their neighbours, and do not explore again. Report every defect you see there, small ones too, and every earlier one you know of that is still open, unless the owner deferred it.
 
 Limits: scratch files go in a temporary folder; change no project file; start no other agent. If the project has its own testing skill or test commands, use them.
 

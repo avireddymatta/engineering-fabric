@@ -2,7 +2,7 @@
 
 How far Engineering Fabric is towards its [vision](../PRODUCT-VISION.md), and what the next stable release needs.
 
-State: 0.3.0-rc.5, 27 December 2026. Unless another tool is named, the text is about **Claude Code**; see also [Compatibility](COMPATIBILITY.md). Sources: [release notes](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked) for 0.3 and [Evidence](EVIDENCE.md) for earlier versions.
+State: 0.3.0-rc.6, 27 December 2026. Unless another tool is named, the text is about **Claude Code**; see also [Compatibility](COMPATIBILITY.md). Sources: [release notes](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked) for 0.3 and [Evidence](EVIDENCE.md) for earlier versions.
 
 **In one sentence:** Fabric installs cleanly and chooses well in short tests; that it makes finished enterprise software better is a reasonable hope, not yet a fact.
 
@@ -37,7 +37,7 @@ State: 0.3.0-rc.5, 27 December 2026. Unless another tool is named, the text is a
 | 8. Fewer defects and less rework | fewer surprises after release | all of the above | 0.2: no general gain on ordinary work | Unverified | the author ran all tests; samples are small | the trend of escaped defects and repeated fixes over several months |
 | 9. Autonomy with human authority | few questions, all of them worth asking | guidance: decide by walking a real case, ask only what cannot be undone | in 0.3.0-rc.5 an open point was decided 2 of 2, by the earlier text 0 of 2 | Partially verified | no data on long sessions | unnecessary questions, and decisions wrongly taken without asking |
 | 10. One portable installation | one command, no setup | one plugin; the guidance arrives through a start hook | clean installs and upgrades on two systems | Verified for Claude Code; partially verified for GitHub Copilot | macOS untested; no guidance in Claude Code where hooks are blocked | one macOS installation; longer real work in Copilot |
-| 11. Improve through evidence and others' work | improvements arrive on purpose, not by accident | pinned sources, a read-only check, [feedback notes](FEEDBACK.md) | an upstream correction was adopted in 0.3; the four changes of [0.3.0-rc.4](RELEASE-NOTES-0.3.0-rc.4.md) came from real notes, and so did those of [0.3.0-rc.5](RELEASE-NOTES-0.3.0-rc.5.md) | Partially verified | thirteen notes from two applications, all by the agents that did the work; small tests showed a difference for some changes and none for others | a noted fault that does not come back |
+| 11. Improve through evidence and others' work | improvements arrive on purpose, not by accident | pinned sources, a read-only check, [feedback notes](FEEDBACK.md) | an upstream correction was adopted in 0.3; the four changes of [0.3.0-rc.4](RELEASE-NOTES-0.3.0-rc.4.md) came from real notes, and so did those of [0.3.0-rc.5](RELEASE-NOTES-0.3.0-rc.5.md) and [0.3.0-rc.6](RELEASE-NOTES-0.3.0-rc.6.md) | Partially verified | thirteen notes from two applications, all by the agents that did the work; small tests showed a difference for some changes and none for others | a noted fault that does not come back |
 
 A gap in this table is a question to answer, not an order to build something.
 
