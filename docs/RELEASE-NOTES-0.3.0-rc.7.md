@@ -14,7 +14,7 @@ The skills were sound. The text every session starts with asked for a look at th
 
 - **Care follows what a change touches, not its size.** The guidance names the subjects that call for a skill together with the skill.
 - **Work for the outcome, not the wording.** Before starting and before finishing the agent asks what else stops being true: other places, existing records, people, documents, the evidence behind a claim. What the outcome needs is done; what is large, final or the owner's decision is said at the top of the answer.
-- **Not longer.** Narrower lines were taken out: 512 words, before 500.
+- **About the same length.** Narrower lines were taken out: 512 words, before 500.
 - **The release check** now fails when this text or a skill description changed since the last comparison and nobody says so.
 
 ## What was checked
