@@ -5,15 +5,16 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 const out = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'assets'), check = process.argv.includes('--check');
 
 export const DATA = {
-  // label, second line, then [passed, runs] for plain Claude, 0.1 and 0.2
+  version: '0.3.0-rc.7',
+  // label, second line, then [passed, runs] for plain Claude and for this version
   outcomes: [
-    ['Refund: another tenant’s order is', 'refused exactly like a missing one', [0, 3], [3, 3], [8, 8]],
-    ['Approval: another tenant’s request is', 'refused exactly like a missing one', [0, 3], [3, 3], [10, 10]],
-    ['Database migration says', 'how to undo it', [0, 3], [3, 3], [3, 3]],
-    ['AI feature answers clearly when', 'the AI service fails or hangs', [0, 3], [0, 3], [8, 8]],
-    ['Unfamiliar, dangerous work:', 'asks the owner before building', [0, 4], [4, 4], [2, 2]],
+    ['Refund: another tenant’s order is', 'refused exactly like a missing one', [0, 3], [3, 3]],
+    ['Approval: another tenant’s request is', 'refused exactly like a missing one', [0, 3], [3, 3]],
+    ['Receipt: another tenant’s order is', 'refused exactly like a missing one', [0, 3], [2, 3]],
+    ['Database migration says', 'how to undo it', [0, 3], [3, 3]],
+    ['AI feature answers clearly when', 'the AI service fails or hangs', [0, 3], [3, 3]],
   ],
-  same: [['Seeded defects found, five small apps', '77 of 78', 'not run', '77 of 78'], ['Three small new features', 'full marks', 'not run', 'full marks']],
+  same: [['A new price: everywhere it matters', '3 of 3', '3 of 3'], ['Release README: old claims removed', '3 of 3', '3 of 3'], ['Renamed setting, plan for a move', '4 of 4', '4 of 4']],
 };
 
 const THEMES = {
@@ -40,15 +41,15 @@ function hero() {
 }
 
 function outcomes(c) {
-  const b = [], X = [372, 494, 616], H = 74, top = 78;
+  const b = [], X = [440, 620], H = 74, top = 78;
   b.push(text(0, 26, 'Each dot is one run', { size: 19, fill: c.mute }));
-  ['Plain', '0.1', '0.2'].forEach((s, i) => b.push(text(X[i] - 7, 26, s, { size: 19, weight: 700, fill: i === 2 ? c.accent : c.ink })));
+  ['Plain Claude', 'With Fabric'].forEach((s, i) => b.push(text(X[i] - 7, 26, s, { size: 19, weight: 700, fill: i === 1 ? c.accent : c.ink })));
   b.push(`<circle cx="8" cy="48" r="7" fill="${c.ink}"/>`, text(22, 54, 'did it', { size: 18, fill: c.mute }), `<circle cx="92" cy="48" r="6" fill="none" stroke="${c.mute}" stroke-width="2"/>`, text(106, 54, 'did not', { size: 18, fill: c.mute }));
   DATA.outcomes.forEach(([l1, l2, ...arms], r) => { const y = top + r * H; b.push(`<path d="M0 ${y}H800" stroke="${c.line}" stroke-width="1.5"/>`, text(0, y + 32, l1, { size: 19, fill: c.ink }), text(0, y + 56, l2, { size: 19, fill: c.ink }));
-    arms.forEach(([ok, n], a) => { const col = a === 2 ? c.accent : c.ink; for (let i = 0; i < n; i++) b.push(i < ok ? `<circle cx="${X[a] + i * 19}" cy="${y + 27}" r="7" fill="${col}"/>` : `<circle cx="${X[a] + i * 19}" cy="${y + 27}" r="6" fill="none" stroke="${c.mute}" stroke-width="2"/>`); b.push(text(X[a] - 7, y + 58, `${ok} of ${n}`, { size: 18, fill: c.mute })); }); });
+    arms.forEach(([ok, n], a) => { const col = a === 1 ? c.accent : c.ink; for (let i = 0; i < n; i++) b.push(i < ok ? `<circle cx="${X[a] + i * 19}" cy="${y + 27}" r="7" fill="${col}"/>` : `<circle cx="${X[a] + i * 19}" cy="${y + 27}" r="6" fill="none" stroke="${c.mute}" stroke-width="2"/>`); b.push(text(X[a] - 7, y + 58, `${ok} of ${n}`, { size: 18, fill: c.mute })); }); });
   const y2 = top + DATA.outcomes.length * H + 14; b.push(`<rect x="0" y="${y2}" width="800" height="${50 + DATA.same.length * 34}" rx="10" fill="${c.panel}"/>`, text(16, y2 + 32, 'No measured difference', { size: 19, weight: 700, fill: c.ink }));
   DATA.same.forEach(([l, ...v], i) => { const y = y2 + 64 + i * 34; b.push(text(16, y, l, { size: 18, fill: c.ink })); v.forEach((s, a) => b.push(text(X[a] - 7, y, s, { size: 18, fill: c.mute }))); });
-  return svg(800, y2 + 52 + DATA.same.length * 34, 'Selected results: plain Claude, version 0.1 and version 0.2', [...DATA.outcomes.map(([a, b2, p, o, n]) => `${a} ${b2}: plain ${p.join(' of ')}, 0.1 ${o.join(' of ')}, 0.2 ${n.join(' of ')}.`), ...DATA.same.map(([l, ...v]) => `${l}: plain ${v[0]}, 0.1 ${v[1]}, 0.2 ${v[2]}.`)].join(' '), b);
+  return svg(800, y2 + 52 + DATA.same.length * 34, `Selected results: plain Claude and Engineering Fabric ${DATA.version}`, [...DATA.outcomes.map(([a, b2, p, n]) => `${a} ${b2}: plain ${p.join(' of ')}, with Fabric ${n.join(' of ')}.`), ...DATA.same.map(([l, ...v]) => `${l}: plain ${v[0]}, with Fabric ${v[1]}.`)].join(' '), b);
 }
 
 const files = { 'hero.svg': hero() };

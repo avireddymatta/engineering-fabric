@@ -25,6 +25,9 @@ for (const [name, breakIt, says] of [
   ['another install command', add('docs/INSTALL.md', '`claude plugin install fabric@somewhere`'), /unexpected command/],
   ['the VS Code way that fails', add('docs/USAGE.md', 'In VS Code run **Chat: Install Plugin from Source**.'), /does not work with this repository/],
   ['an old version', (d) => change(d, 'core/.claude-plugin/plugin.json', '"version": "', '"version": "9.'), /does not name version 9\./],
+  ['a guidance that was changed after the comparison', add('core/hooks/guidance.md', '- One more line.'), /changed since the comparison/],
+  ['a skill description that was changed after it', (d) => change(d, 'core/skills/security/SKILL.md', 'description: Use when', 'description: Use if'), /changed since the comparison/],
+  ['a picture of another version', (d) => change(d, 'README.md', 'Results of 0', 'Results of 9'), /the picture must say/],
   ['a page nobody links to', (d) => fs.writeFileSync(path.join(d, 'docs', 'LOST.md'), '# Lost\n'), /LOST\.md: no page links/],
   ['two titles', add('docs/USAGE.md', '# Again'), /exactly one title/],
 ]) test(`refused: ${name}`, (t) => { const d = copy(t); breakIt(d); const r = node([check, d]); assert.equal(r.status, 1); assert.match(r.stdout, says); });

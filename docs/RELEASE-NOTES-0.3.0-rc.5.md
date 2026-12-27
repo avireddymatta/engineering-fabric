@@ -1,5 +1,7 @@
 # Engineering Fabric 0.3.0-rc.5
 
+> **Known fault, found on 27 December 2026:** small changes often load no skill in this version, so a known security gap can stay open. Use [0.3.0-rc.7](RELEASE-NOTES-0.3.0-rc.7.md) instead.
+
 Corrections from thirteen notes of daily work on two real applications. No new skill, and the text at the start of a session is a little shorter than before.
 
 ## What changed since 0.3.0-rc.4

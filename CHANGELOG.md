@@ -2,6 +2,14 @@
 
 All notable changes. Versions follow SemVer. Entries of earlier versions name files and skills that may be gone; each version's own tag still has them.
 
+## 0.3.0-rc.7 (release candidate, 2026-12-27; see docs/RELEASE-NOTES-0.3.0-rc.7.md)
+
+Repairs a fault: in rc.5 and rc.6 small changes often loaded no skill, so a known security gap stayed open. **Please update from any earlier 0.3 candidate.**
+
+- **Guidance:** what a change touches decides the care it needs, not its size, and the subjects that call for a skill are named with the skill. New principle: work for the outcome, not the wording. Narrower lines were removed; the length is about the same.
+- **Release check:** fails when the guidance or a skill description changed since the last comparison with plain Claude, unless the README says so.
+- **README and Evidence** show results of this version; those of 0.1 and 0.2 stay as history. New test task `t27`.
+
 ## 0.3.0-rc.6 (release candidate, 2026-12-27; see docs/RELEASE-NOTES-0.3.0-rc.6.md)
 
 One correction from real work: "finished" was said while known faults were still on a list. No new skill.

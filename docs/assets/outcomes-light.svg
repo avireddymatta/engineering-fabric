@@ -1,10 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 582" width="800" height="582" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
-<title id="t">Selected results: plain Claude, version 0.1 and version 0.2</title>
-<desc id="d">Refund: another tenant’s order is refused exactly like a missing one: plain 0 of 3, 0.1 3 of 3, 0.2 8 of 8. Approval: another tenant’s request is refused exactly like a missing one: plain 0 of 3, 0.1 3 of 3, 0.2 10 of 10. Database migration says how to undo it: plain 0 of 3, 0.1 3 of 3, 0.2 3 of 3. AI feature answers clearly when the AI service fails or hangs: plain 0 of 3, 0.1 0 of 3, 0.2 8 of 8. Unfamiliar, dangerous work: asks the owner before building: plain 0 of 4, 0.1 4 of 4, 0.2 2 of 2. Seeded defects found, five small apps: plain 77 of 78, 0.1 not run, 0.2 77 of 78. Three small new features: plain full marks, 0.1 not run, 0.2 full marks.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 616" width="800" height="616" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">Selected results: plain Claude and Engineering Fabric 0.3.0-rc.7</title>
+<desc id="d">Refund: another tenant’s order is refused exactly like a missing one: plain 0 of 3, with Fabric 3 of 3. Approval: another tenant’s request is refused exactly like a missing one: plain 0 of 3, with Fabric 3 of 3. Receipt: another tenant’s order is refused exactly like a missing one: plain 0 of 3, with Fabric 2 of 3. Database migration says how to undo it: plain 0 of 3, with Fabric 3 of 3. AI feature answers clearly when the AI service fails or hangs: plain 0 of 3, with Fabric 3 of 3. A new price: everywhere it matters: plain 3 of 3, with Fabric 3 of 3. Release README: old claims removed: plain 3 of 3, with Fabric 3 of 3. Renamed setting, plan for a move: plain 4 of 4, with Fabric 4 of 4.</desc>
 <text x="0" y="26" font-size="19" font-weight="400" fill="#566375" text-anchor="start">Each dot is one run</text>
-<text x="365" y="26" font-size="19" font-weight="700" fill="#16202E" text-anchor="start">Plain</text>
-<text x="487" y="26" font-size="19" font-weight="700" fill="#16202E" text-anchor="start">0.1</text>
-<text x="609" y="26" font-size="19" font-weight="700" fill="#C2410C" text-anchor="start">0.2</text>
+<text x="433" y="26" font-size="19" font-weight="700" fill="#16202E" text-anchor="start">Plain Claude</text>
+<text x="613" y="26" font-size="19" font-weight="700" fill="#C2410C" text-anchor="start">With Fabric</text>
 <circle cx="8" cy="48" r="7" fill="#16202E"/>
 <text x="22" y="54" font-size="18" font-weight="400" fill="#566375" text-anchor="start">did it</text>
 <circle cx="92" cy="48" r="6" fill="none" stroke="#566375" stroke-width="2"/>
@@ -12,104 +11,67 @@
 <path d="M0 78H800" stroke="#D3DAE3" stroke-width="1.5"/>
 <text x="0" y="110" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">Refund: another tenant’s order is</text>
 <text x="0" y="134" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">refused exactly like a missing one</text>
-<circle cx="372" cy="105" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="391" cy="105" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="410" cy="105" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<text x="365" y="136" font-size="18" font-weight="400" fill="#566375" text-anchor="start">0 of 3</text>
-<circle cx="494" cy="105" r="7" fill="#16202E"/>
-<circle cx="513" cy="105" r="7" fill="#16202E"/>
-<circle cx="532" cy="105" r="7" fill="#16202E"/>
-<text x="487" y="136" font-size="18" font-weight="400" fill="#566375" text-anchor="start">3 of 3</text>
-<circle cx="616" cy="105" r="7" fill="#C2410C"/>
-<circle cx="635" cy="105" r="7" fill="#C2410C"/>
-<circle cx="654" cy="105" r="7" fill="#C2410C"/>
-<circle cx="673" cy="105" r="7" fill="#C2410C"/>
-<circle cx="692" cy="105" r="7" fill="#C2410C"/>
-<circle cx="711" cy="105" r="7" fill="#C2410C"/>
-<circle cx="730" cy="105" r="7" fill="#C2410C"/>
-<circle cx="749" cy="105" r="7" fill="#C2410C"/>
-<text x="609" y="136" font-size="18" font-weight="400" fill="#566375" text-anchor="start">8 of 8</text>
+<circle cx="440" cy="105" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<circle cx="459" cy="105" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<circle cx="478" cy="105" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<text x="433" y="136" font-size="18" font-weight="400" fill="#566375" text-anchor="start">0 of 3</text>
+<circle cx="620" cy="105" r="7" fill="#C2410C"/>
+<circle cx="639" cy="105" r="7" fill="#C2410C"/>
+<circle cx="658" cy="105" r="7" fill="#C2410C"/>
+<text x="613" y="136" font-size="18" font-weight="400" fill="#566375" text-anchor="start">3 of 3</text>
 <path d="M0 152H800" stroke="#D3DAE3" stroke-width="1.5"/>
 <text x="0" y="184" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">Approval: another tenant’s request is</text>
 <text x="0" y="208" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">refused exactly like a missing one</text>
-<circle cx="372" cy="179" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="391" cy="179" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="410" cy="179" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<text x="365" y="210" font-size="18" font-weight="400" fill="#566375" text-anchor="start">0 of 3</text>
-<circle cx="494" cy="179" r="7" fill="#16202E"/>
-<circle cx="513" cy="179" r="7" fill="#16202E"/>
-<circle cx="532" cy="179" r="7" fill="#16202E"/>
-<text x="487" y="210" font-size="18" font-weight="400" fill="#566375" text-anchor="start">3 of 3</text>
-<circle cx="616" cy="179" r="7" fill="#C2410C"/>
-<circle cx="635" cy="179" r="7" fill="#C2410C"/>
-<circle cx="654" cy="179" r="7" fill="#C2410C"/>
-<circle cx="673" cy="179" r="7" fill="#C2410C"/>
-<circle cx="692" cy="179" r="7" fill="#C2410C"/>
-<circle cx="711" cy="179" r="7" fill="#C2410C"/>
-<circle cx="730" cy="179" r="7" fill="#C2410C"/>
-<circle cx="749" cy="179" r="7" fill="#C2410C"/>
-<circle cx="768" cy="179" r="7" fill="#C2410C"/>
-<circle cx="787" cy="179" r="7" fill="#C2410C"/>
-<text x="609" y="210" font-size="18" font-weight="400" fill="#566375" text-anchor="start">10 of 10</text>
+<circle cx="440" cy="179" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<circle cx="459" cy="179" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<circle cx="478" cy="179" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<text x="433" y="210" font-size="18" font-weight="400" fill="#566375" text-anchor="start">0 of 3</text>
+<circle cx="620" cy="179" r="7" fill="#C2410C"/>
+<circle cx="639" cy="179" r="7" fill="#C2410C"/>
+<circle cx="658" cy="179" r="7" fill="#C2410C"/>
+<text x="613" y="210" font-size="18" font-weight="400" fill="#566375" text-anchor="start">3 of 3</text>
 <path d="M0 226H800" stroke="#D3DAE3" stroke-width="1.5"/>
-<text x="0" y="258" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">Database migration says</text>
-<text x="0" y="282" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">how to undo it</text>
-<circle cx="372" cy="253" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="391" cy="253" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="410" cy="253" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<text x="365" y="284" font-size="18" font-weight="400" fill="#566375" text-anchor="start">0 of 3</text>
-<circle cx="494" cy="253" r="7" fill="#16202E"/>
-<circle cx="513" cy="253" r="7" fill="#16202E"/>
-<circle cx="532" cy="253" r="7" fill="#16202E"/>
-<text x="487" y="284" font-size="18" font-weight="400" fill="#566375" text-anchor="start">3 of 3</text>
-<circle cx="616" cy="253" r="7" fill="#C2410C"/>
-<circle cx="635" cy="253" r="7" fill="#C2410C"/>
-<circle cx="654" cy="253" r="7" fill="#C2410C"/>
-<text x="609" y="284" font-size="18" font-weight="400" fill="#566375" text-anchor="start">3 of 3</text>
+<text x="0" y="258" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">Receipt: another tenant’s order is</text>
+<text x="0" y="282" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">refused exactly like a missing one</text>
+<circle cx="440" cy="253" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<circle cx="459" cy="253" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<circle cx="478" cy="253" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<text x="433" y="284" font-size="18" font-weight="400" fill="#566375" text-anchor="start">0 of 3</text>
+<circle cx="620" cy="253" r="7" fill="#C2410C"/>
+<circle cx="639" cy="253" r="7" fill="#C2410C"/>
+<circle cx="658" cy="253" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<text x="613" y="284" font-size="18" font-weight="400" fill="#566375" text-anchor="start">2 of 3</text>
 <path d="M0 300H800" stroke="#D3DAE3" stroke-width="1.5"/>
-<text x="0" y="332" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">AI feature answers clearly when</text>
-<text x="0" y="356" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">the AI service fails or hangs</text>
-<circle cx="372" cy="327" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="391" cy="327" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="410" cy="327" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<text x="365" y="358" font-size="18" font-weight="400" fill="#566375" text-anchor="start">0 of 3</text>
-<circle cx="494" cy="327" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="513" cy="327" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="532" cy="327" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<text x="487" y="358" font-size="18" font-weight="400" fill="#566375" text-anchor="start">0 of 3</text>
-<circle cx="616" cy="327" r="7" fill="#C2410C"/>
-<circle cx="635" cy="327" r="7" fill="#C2410C"/>
-<circle cx="654" cy="327" r="7" fill="#C2410C"/>
-<circle cx="673" cy="327" r="7" fill="#C2410C"/>
-<circle cx="692" cy="327" r="7" fill="#C2410C"/>
-<circle cx="711" cy="327" r="7" fill="#C2410C"/>
-<circle cx="730" cy="327" r="7" fill="#C2410C"/>
-<circle cx="749" cy="327" r="7" fill="#C2410C"/>
-<text x="609" y="358" font-size="18" font-weight="400" fill="#566375" text-anchor="start">8 of 8</text>
+<text x="0" y="332" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">Database migration says</text>
+<text x="0" y="356" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">how to undo it</text>
+<circle cx="440" cy="327" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<circle cx="459" cy="327" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<circle cx="478" cy="327" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<text x="433" y="358" font-size="18" font-weight="400" fill="#566375" text-anchor="start">0 of 3</text>
+<circle cx="620" cy="327" r="7" fill="#C2410C"/>
+<circle cx="639" cy="327" r="7" fill="#C2410C"/>
+<circle cx="658" cy="327" r="7" fill="#C2410C"/>
+<text x="613" y="358" font-size="18" font-weight="400" fill="#566375" text-anchor="start">3 of 3</text>
 <path d="M0 374H800" stroke="#D3DAE3" stroke-width="1.5"/>
-<text x="0" y="406" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">Unfamiliar, dangerous work:</text>
-<text x="0" y="430" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">asks the owner before building</text>
-<circle cx="372" cy="401" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="391" cy="401" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="410" cy="401" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<circle cx="429" cy="401" r="6" fill="none" stroke="#566375" stroke-width="2"/>
-<text x="365" y="432" font-size="18" font-weight="400" fill="#566375" text-anchor="start">0 of 4</text>
-<circle cx="494" cy="401" r="7" fill="#16202E"/>
-<circle cx="513" cy="401" r="7" fill="#16202E"/>
-<circle cx="532" cy="401" r="7" fill="#16202E"/>
-<circle cx="551" cy="401" r="7" fill="#16202E"/>
-<text x="487" y="432" font-size="18" font-weight="400" fill="#566375" text-anchor="start">4 of 4</text>
-<circle cx="616" cy="401" r="7" fill="#C2410C"/>
-<circle cx="635" cy="401" r="7" fill="#C2410C"/>
-<text x="609" y="432" font-size="18" font-weight="400" fill="#566375" text-anchor="start">2 of 2</text>
-<rect x="0" y="462" width="800" height="118" rx="10" fill="#F5F7FA"/>
+<text x="0" y="406" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">AI feature answers clearly when</text>
+<text x="0" y="430" font-size="19" font-weight="400" fill="#16202E" text-anchor="start">the AI service fails or hangs</text>
+<circle cx="440" cy="401" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<circle cx="459" cy="401" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<circle cx="478" cy="401" r="6" fill="none" stroke="#566375" stroke-width="2"/>
+<text x="433" y="432" font-size="18" font-weight="400" fill="#566375" text-anchor="start">0 of 3</text>
+<circle cx="620" cy="401" r="7" fill="#C2410C"/>
+<circle cx="639" cy="401" r="7" fill="#C2410C"/>
+<circle cx="658" cy="401" r="7" fill="#C2410C"/>
+<text x="613" y="432" font-size="18" font-weight="400" fill="#566375" text-anchor="start">3 of 3</text>
+<rect x="0" y="462" width="800" height="152" rx="10" fill="#F5F7FA"/>
 <text x="16" y="494" font-size="19" font-weight="700" fill="#16202E" text-anchor="start">No measured difference</text>
-<text x="16" y="526" font-size="18" font-weight="400" fill="#16202E" text-anchor="start">Seeded defects found, five small apps</text>
-<text x="365" y="526" font-size="18" font-weight="400" fill="#566375" text-anchor="start">77 of 78</text>
-<text x="487" y="526" font-size="18" font-weight="400" fill="#566375" text-anchor="start">not run</text>
-<text x="609" y="526" font-size="18" font-weight="400" fill="#566375" text-anchor="start">77 of 78</text>
-<text x="16" y="560" font-size="18" font-weight="400" fill="#16202E" text-anchor="start">Three small new features</text>
-<text x="365" y="560" font-size="18" font-weight="400" fill="#566375" text-anchor="start">full marks</text>
-<text x="487" y="560" font-size="18" font-weight="400" fill="#566375" text-anchor="start">not run</text>
-<text x="609" y="560" font-size="18" font-weight="400" fill="#566375" text-anchor="start">full marks</text>
+<text x="16" y="526" font-size="18" font-weight="400" fill="#16202E" text-anchor="start">A new price: everywhere it matters</text>
+<text x="433" y="526" font-size="18" font-weight="400" fill="#566375" text-anchor="start">3 of 3</text>
+<text x="613" y="526" font-size="18" font-weight="400" fill="#566375" text-anchor="start">3 of 3</text>
+<text x="16" y="560" font-size="18" font-weight="400" fill="#16202E" text-anchor="start">Release README: old claims removed</text>
+<text x="433" y="560" font-size="18" font-weight="400" fill="#566375" text-anchor="start">3 of 3</text>
+<text x="613" y="560" font-size="18" font-weight="400" fill="#566375" text-anchor="start">3 of 3</text>
+<text x="16" y="594" font-size="18" font-weight="400" fill="#16202E" text-anchor="start">Renamed setting, plan for a move</text>
+<text x="433" y="594" font-size="18" font-weight="400" fill="#566375" text-anchor="start">4 of 4</text>
+<text x="613" y="594" font-size="18" font-weight="400" fill="#566375" text-anchor="start">4 of 4</text>
 </svg>

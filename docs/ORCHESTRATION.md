@@ -2,7 +2,7 @@
 
 You do not pick skills; the model does, using two pieces. Both come with the plugin.
 
-1. **The guidance** (`core/hooks/guidance.md`, about 1,000 tokens). It puts quality first, tells the model to look at the whole skill list before a change that matters, and to take one skill per job: the project's own first, several together when they cover different risks. For a feature that many people or records depend on, it asks the model to think like a whole team first.
+1. **The guidance** (`core/hooks/guidance.md`, about 1,000 tokens). It puts quality first and asks the model to work for the outcome, not the wording of the request: what else stops being true through this change? It names the subjects that call for a skill, however small the change is, and tells the model to take one skill per job, the project's own first.
 2. **One line per skill.** Thirteen skills the agent may choose, each naming the work it is for. The text of a skill is read only when it is loaded.
 
 The model starts **one `qa-reviewer` agent** when you ask for an independent test, or once after a large change that moves money or stock, decides access or approvals, deletes data or lets a model act; then once more on the repairs. When a new screen, flow or assistant is ready to try, it offers once to have agents play its real users, and says what that costs. In testing it found real faults on two large builds and nothing extra on small ones, so small work never starts it.

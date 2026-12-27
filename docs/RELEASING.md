@@ -19,7 +19,7 @@ A **release candidate** (`-rc.N`) is complete and passed the checks below. It is
    The two files hold your private terms and exceptions. Keep them outside this repository.
 
    Then, on a computer with Claude Code and VS Code: `node tools/check-agents.mjs`. It installs the plugin in both programs, in temporary profiles and with a stand-in model, so it needs no account and costs nothing. CI cannot run it. **After publishing**, run it again with `--from avireddymatta/engineering-fabric`: it then installs the published version and fails if that differs from yours. After a change to `core/hooks/guidance.md`, run `node tools/sync-guidance.mjs` first.
-5. **Targeted runs:** use `examples/validation/run-scenario.mjs` only for the skills you changed.
+5. **Targeted runs:** use `examples/validation/run-scenario.mjs` only for the skills you changed. **After any change to the guidance or to a skill's description,** compare with plain Claude again: `t4`, `t5` and `t27`, three new sessions each, and `t18` (does the migration say how to undo it?). Put the results into `DATA`, the README and `docs/EVIDENCE.md`, then run `node tools/check-docs.mjs --record`. The release check fails until this is done, or until the README says "not repeated for X.Y.Z". 0.3.0-rc.5 is [the reason](EVIDENCE.md#a-fault-in-rc5-and-rc6).
 6. **Look at it:** open the README and changed pages as GitHub shows them, in light and dark. Read [Status](STATUS.md) before you call a release stable.
 7. **Publish:** merge, tag `vX.Y.Z`, push the tag, and publish the GitHub release from the release notes.
 

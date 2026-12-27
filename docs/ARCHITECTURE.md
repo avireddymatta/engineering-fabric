@@ -19,7 +19,7 @@ One plugin serves both tools. Only the way in differs for the guidance.
 |---|---|---|
 | Complete by itself | guidance, skills and reviewer are all in the plugin; no setup, no `CLAUDE.md` | in Claude Code, hooks must be allowed |
 | Selective help | thirteen one-line descriptions name the work they are for; small work loads nothing | loading is the model's judgement |
-| Little always-on text | about 2,300 tokens, measured in Claude Code; 0.3.0-rc.6 added about 70 words | |
+| Little always-on text | 2,318 tokens, measured in Claude Code with 0.3.0-rc.7 | |
 | Learning the business first | `discover-requirements`: look, walk real cases, decide, ask only what cannot be undone | it does not know your rules or the law; it labels assumptions |
 | Business rules and transactions | `business-rules-and-transactions`: limits, repeats, stale approvals, no partial change | not a replacement for constraints and tests |
 | Access and database safety | `security`, `database-change` | no certification |

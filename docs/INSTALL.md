@@ -1,6 +1,6 @@
 # Install, update, uninstall
 
-For version 0.3.0-rc.6, a release candidate. It is ready to try; a stable release waits for more real use ([status](STATUS.md)).
+For version 0.3.0-rc.7, a release candidate. It is ready to try; a stable release waits for more real use ([status](STATUS.md)).
 
 | your tool | go to |
 |---|---|

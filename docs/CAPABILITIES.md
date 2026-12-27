@@ -23,7 +23,7 @@ Asks who may see or do what, on every way to the same data. Finds the export, li
 - **Starts:** by itself, or when you name it
 - **From:** Fabric, with ideas from several projects
 - **Needs:** nothing
-- **Limits:** no certification and no replacement for a security review; a clear gain was measured in 0.2 for refusing foreign records
+- **Limits:** no certification and no replacement for a security review; a clear gain was measured for refusing foreign records, in 0.2 and 0.3.0-rc.7
 
 ### Business rules and transactions · `business-rules-and-transactions`
 
@@ -189,14 +189,14 @@ Planning and general code review are built into the coding agents. How screens l
 
 ## What the tests showed
 
-Version 0.2 was compared with plain Claude in small tests. **0.3 was not compared again.**
+Versions 0.2 and 0.3.0-rc.7 were compared with plain Claude in small tests.
 
 | part | result |
 |---|---|
-| `security`, `business-rules-and-transactions` | clear gain in refusing what must be refused; the other rules were not tested alone |
-| `database-change` | gain on one task |
-| `ai-and-analytics` | clear gain for AI features; none shown for metrics |
-| `discover-requirements` | likely gain, few runs |
+| `security`, `business-rules-and-transactions` | clear gain in refusing what must be refused (0.3.0-rc.7: 8 of 9, plain 0 of 9); the other rules were not tested alone |
+| `database-change` | gain on one task, in both versions |
+| `ai-and-analytics` | clear gain for AI features, in both versions; none shown for metrics |
+| `discover-requirements` | likely gain in 0.2, few runs; not repeated |
 | `qa-reviewer` | found real faults on two large builds; no gain shown on small ones. Its 0.3 text was tried twice: no false defects, and two real faults in a small application in Copilot. In 0.3.0-rc.4 old and new wording found the same four planted faults; in 0.3.0-rc.5 the new wording also found a false message after a lost answer (2 of 2, old 0 of 2). In 0.3.0-rc.6 its second look at repairs also reports small and still open defects; not tested |
 | the eight adapted skills | chosen for their content; **no gain measured** |
 

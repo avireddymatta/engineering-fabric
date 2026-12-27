@@ -1,5 +1,7 @@
 # Engineering Fabric 0.3.0-rc.6
 
+> **Known fault, found on 27 December 2026:** small changes often load no skill in this version, so a known security gap can stay open. Use [0.3.0-rc.7](RELEASE-NOTES-0.3.0-rc.7.md) instead.
+
 One correction from daily work: "finished" was said while known faults were still on a list. No new skill, agent, checklist or report.
 
 ## What changed since 0.3.0-rc.5

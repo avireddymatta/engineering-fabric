@@ -9,7 +9,7 @@ One plugin for Claude Code and GitHub Copilot. Install it, open any repository a
 
 <p align="center">
 <a href="https://github.com/avireddymatta/engineering-fabric/actions/workflows/validate.yml"><img src="https://github.com/avireddymatta/engineering-fabric/actions/workflows/validate.yml/badge.svg?branch=main" alt="Release checks on main"></a>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0--rc.6-C2410C" alt="Version 0.3.0-rc.6, a release candidate"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0--rc.7-C2410C" alt="Version 0.3.0-rc.7, a release candidate"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-566375" alt="Licence: Apache 2.0"></a>
 </p>
 
@@ -28,7 +28,7 @@ One plugin for Claude Code and GitHub Copilot. Install it, open any repository a
 
 You ask for a refund endpoint. The agent writes clean code, the tests pass, and it ships.
 
-But it answers one way for an order that does not exist and another way for an order that belongs to someone else. Anyone can now find out which order numbers are real. In our tests plain Claude left that gap in 3 of 3 refund runs. With Engineering Fabric 0.2 it was closed in 8 of 8.
+But it answers one way for an order that does not exist and another way for an order that belongs to someone else. Anyone can now find out which order numbers are real. In our tests a small shop application already had an order lookup with this fault. Plain Claude built the new refund on it and left the gap open in 3 of 3 runs. With Engineering Fabric 0.3.0-rc.7 it was closed in 3 of 3. We know this task well; on a similar one that Fabric had never seen, it was closed in 2 of 3, and in 0 of 3 with plain Claude.
 
 Coding agents do what the request says. The expensive mistakes come from what it does not say: who may approve this payment, what happens when the request arrives twice, how to undo the migration. In an experienced team somebody asks. Fabric helps the agent to ask.
 
@@ -79,7 +79,7 @@ Mostly nothing you can see. A small request is simply done. When a change touche
 | "Make the customer email unique" | Existing duplicates, locks and the way back are written down before the change | tests, partly |
 | "Offer our suppliers an API for delivery dates" | Clear errors, safe repeats, room for later changes | intended |
 
-"Tests" ran with Claude Code, most of them on version 0.2. More requests to try: [day-to-day use](docs/USAGE.md).
+"Tests" ran with Claude Code, some of them on version 0.2. More requests to try: [day-to-day use](docs/USAGE.md).
 
 ## How it works
 
@@ -223,27 +223,28 @@ The author ran all these tests. Samples are small, and nobody outside has confir
 | question | answer today |
 |---|---|
 | **Does it install and arrive?** | Verified in Claude Code on Windows 11 and Ubuntu, and in Copilot's program on Windows 11 |
-| **Does it choose the right skill by itself?** | In Claude Code 10 of 10 real requests, and nothing for 2 of 2 trivial ones, one run each. In Copilot three fitting skills in one session |
+| **Does it choose the right skill by itself?** | Mostly. With this version in 14 of 15 runs of five risky tasks, and never in 4 runs of two trivial ones. Versions 0.3.0-rc.5 and rc.6 missed it often: [what happened](docs/EVIDENCE.md#a-fault-in-rc5-and-rc6) |
 | **Does the agent then behave differently?** | For a few rules, clearly: see the picture. Most adapted skills were not measured |
+| **Does it find work you did not mention?** | Yes, but so did plain Claude: **no difference** in four small tasks made for this question. Large projects were not tested |
 | **Does "finished" mean finished?** | Perhaps more often, but not always. In one small task 5 of 6 runs with 0.3.0-rc.5 said "you can show it" and named a broken rule; with 0.3.0-rc.6 it was [2 of 4](docs/RELEASE-NOTES-0.3.0-rc.6.md#what-was-checked) |
 | **What about real applications?** | In daily work on two, all 22 findings of three reviews were confirmed. Several faults still reached the owner: [status](docs/STATUS.md) |
 | **Is the finished software better overall?** | **Not proven.** Ordinary tasks showed no difference |
 
-**Same tasks, plain Claude and Fabric.** These results are from version 0.2 with Claude Sonnet 5.6 and were not repeated for 0.3:
+**Same tasks, plain Claude and Fabric.** Results of 0.3.0-rc.7, Claude Sonnet 5.6, 27 December 2026, two or three runs per task and side:
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/outcomes-dark.svg">
-  <img src="docs/assets/outcomes-light.svg" width="100%" alt="Dot chart of single runs. Refund refusals: plain 0 of 3, version 0.1 3 of 3, version 0.2 8 of 8. Approval refusals: 0 of 3, 3 of 3, 10 of 10. Migration says how to undo it: 0 of 3, 3 of 3, 3 of 3. AI feature survives a failing AI service: 0 of 3, 0 of 3, 8 of 8. Asks before building in unfamiliar work: 0 of 4, 4 of 4, 2 of 2. No measured difference in seeded defects found, 77 of 78 each, or in three small new features.">
+  <img src="docs/assets/outcomes-light.svg" width="100%" alt="Dot chart of single runs, plain Claude and with Fabric. Refund refusals: 0 of 3 and 3 of 3. Approval refusals: 0 of 3 and 3 of 3. Receipt refusals: 0 of 3 and 2 of 3. Migration says how to undo it: 0 of 3 and 3 of 3. AI feature survives a failing AI service: 0 of 3 and 3 of 3. No measured difference: a new price carried everywhere, 3 of 3 each; old claims removed from a release README, 3 of 3 each; a renamed setting and a plan for a move, 4 of 4 each.">
 </picture>
 </p>
 
-Method, numbers, costs and the tests that failed: [evidence](docs/EVIDENCE.md).
+Method, all numbers, earlier versions and the tests that failed: [evidence](docs/EVIDENCE.md).
 
 ## Limits
 
 - **It guarantees nothing.** Skills are instructions, and a model can miss them. Results differ between models and between runs. Keep your tests, permissions and code review.
-- **It costs tokens:** roughly 2,400 at the start of every session in Claude Code, plus each skill that loads. An independent review is a second agent with [its own cost](docs/EVIDENCE.md#what-an-independent-review-costs).
+- **It costs tokens:** about 2,300 at the start of every session in Claude Code, plus each skill that loads. In the small tasks above a run cost about half as much again as with plain Claude; the AI feature cost 2.3 times as much and took three times as long. An independent review is a second agent with [its own cost](docs/EVIDENCE.md#what-an-independent-review-costs).
 - **It is young.** Large teams, long projects and macOS have not been tested, and it was never compared with other skill collections.
 - **Agents that play users are not users.** Let real people try what matters.
 - **Not its job:** the look of screens and general planning.
@@ -265,7 +266,7 @@ It is text, one agent definition and a few check scripts that run only when star
 
 The CLI column rests on tests of the same program inside VS Code, without a real model. OpenAI Codex is not supported, and the Copilot agent on github.com is untested. How we know each of these: [compatibility](docs/COMPATIBILITY.md).
 
-**0.3.0-rc.6 is a release candidate, not a stable release.** It is complete and passed its checks; what is missing is several weeks of real use: [status](docs/STATUS.md).
+**0.3.0-rc.7 is a release candidate, not a stable release.** It is complete and passed its checks; what is missing is several weeks of real use: [status](docs/STATUS.md).
 
 ## Documentation
 

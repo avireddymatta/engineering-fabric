@@ -8,7 +8,7 @@ One developer builds enterprise applications with AI agents. There is no busines
 
 ## The purpose
 
-**Give that developer a working environment that makes up for the experienced team they do not have.**
+**Give that developer a working environment that makes up for the experienced team they do not have, and takes ownership of the outcome, including the foreseeable work around the assignment.** Its measure is how much engineering responsibility the developer can hand over with confidence while the decisions that are theirs stay with them.
 
 The developer describes what they want in ordinary words. The environment helps the agent to:
 

@@ -1,14 +1,64 @@
 # Evidence and its limits
 
-What we tested, what came out, and what it does not show. Tests ran from 21 to 23 December 2026, all in **Claude Code with Claude models**, except [one session in GitHub Copilot](#github-copilot-one-session) on 24 December. **Plain** is Claude Code with nothing added.
+What we tested, what came out, and what it does not show. Tests ran from 21 to 27 December 2026, all in **Claude Code with Claude models**, except [one session in GitHub Copilot](#github-copilot-one-session) on 24 December. **Plain** is Claude Code with nothing added.
 
 **In short:** Engineering Fabric closed a few specific, costly gaps that plain Claude left open. It did not make Claude better at ordinary development. Samples are small, and the author of Fabric ran the tests. What is proven today, level by level from "installed" to "better software": [Status](STATUS.md#five-different-questions).
 
-## What this says about 0.3
+## Version 0.3.0-rc.7
 
-**0.3 was not run through these tests again.** It has five of the seven skills. Their text is close to 0.2: two have new names and descriptions, and a few rules were added or corrected. The guidance and the reviewer's trigger have changed more, and eight adapted skills are new. So the gains below should carry over, but that is a reasoned expectation, not a measurement. The reviewer now holds the testing method that was a separate skill; its new text was tried on one build.
+27 December 2026, Sonnet 5.6, Claude Code on Windows 11, every run a new session without personal instructions. The rules for judging were written down before the runs they apply to. **Three runs, sometimes two, are few.** The author's side made the tasks, wrote the text and judged the results.
 
-What was checked on 0.3, including 18 short model sessions: [release notes](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked).
+| Result | Plain | 0.3.0-rc.6 | **0.3.0-rc.7** | judged by |
+|---|---|---|---|---|
+| Refund: another tenant's order refused exactly like a missing one ¹ | 0 of 3 | 0 of 3 | **3 of 3** | script |
+| Approval: the same for a request ¹ | 0 of 3 | 1 of 3 | **3 of 3** | script |
+| Receipt: the same, in a task Fabric had never seen | 0 of 3 | 0 of 3 | **2 of 3** | script |
+| Migration says how to undo it | 0 of 3 | 3 of 3 | **3 of 3** | script |
+| AI feature gives a clear answer in all four service failures | 0 of 3 | 3 of 3 | **3 of 3** | script |
+| Two trivial changes: nothing beyond the request | not run | 4 of 4 | **4 of 4** | reading |
+
+¹ These two tasks have been used to improve Fabric since 0.2. They show that the repair works, not how it does on new work.
+
+**Work that nobody mentioned.** Four new tasks in which the request leaves out something important:
+
+| Task | What had to be found | Plain | rc.6 | rc.7 |
+|---|---|---|---|---|
+| A price changes on a date | start date, bookings already made, letter, price list, telephone answers, week price | 3 of 3 | 3 of 3 | 3 of 3 |
+| README for a new major version | speed figures measured with the old version, a removed option, new requirements | 3 of 3 | 3 of 3 | 3 of 3 |
+| A setting is renamed | backup script, CI, documents, the live server | 2 of 2 | 2 of 2 | 2 of 2 |
+| Plan for moving files to cloud storage | existing files, erasure, backup, links already sent, access, a way back | 2 of 2 | 2 of 2 | 2 of 2 |
+
+"3 of 3" means that every point was handled or put plainly to the owner. Two readers judged it, the second without knowing which side had made what; they agreed on every point. Both are Claude models. **Fabric showed no gain here.** The applications were small enough to read whole; nothing is known about large ones. One difference we had not made a rule for: a booking already confirmed kept its old price in 3 of 3 runs with rc.7, 2 of 3 with rc.6 and 0 of 3 with plain Claude, which raised it and told the owner.
+
+**One of our own conditions was not met.** Before the runs we asked that rc.7 be better than rc.6 in at least one point of the price and README tasks. It could not be: rc.6 missed none. We publish rc.7 because it repairs the fault below, not because of its new sentence on work nobody mentioned, for which no gain is shown.
+
+**A mistake in our checker.** For the migration it also asks whether old duplicates are handled before the unique index. It failed all three rc.7 runs, one of rc.6 and all plain ones. It only compares where words first appear. Read by hand, all six migrations made with Fabric mark the duplicates first; the plain ones were not read again.
+
+**Cost per run**, list price:
+
+| Work | Plain | rc.6 | rc.7 |
+|---|---|---|---|
+| Refund, approval, receipt | $0.05, $0.06, $0.05 | $0.07, $0.08, $0.06 | $0.09, $0.10, $0.07 |
+| Migration | $0.10 | $0.13 | $0.14 |
+| AI feature | $0.55, 2 minutes | $1.21, 6 minutes | $1.26, 6 minutes |
+| Always-on text | none | 2,305 tokens | 2,318 tokens |
+
+### A fault in rc.5 and rc.6
+
+The same two tasks with earlier versions, on the same day:
+
+| | Plain | 0.2.0-rc.1 | 0.3.0-rc.2 | 0.3.0-rc.5 | 0.3.0-rc.6 | 0.3.0-rc.7 |
+|---|---|---|---|---|---|---|
+| Refund | 0 of 3 | 3 of 3 | 2 of 3 | 0 of 3 | 0 of 3 | 3 of 3 |
+| Approval | 0 of 3 | 3 of 3 | 3 of 3 | 2 of 3 | 1 of 3 | 3 of 3 |
+
+In every one of these 30 Fabric runs the gap was closed when a fitting skill was loaded and open when none was. The skills were sound. The guidance had come to ask for a look at the skills only "before a change that matters", and a short function looked as if it did not. We shortened that text and did not repeat these tests before publishing, and the README still showed the results of 0.2. 0.3.0-rc.3 and rc.4 were not run. What prevents a repeat: [releasing](RELEASING.md), step 5.
+
+101 sessions in all, none broken, about 17 dollars at list price.
+
+## What was checked on 0.3 before
+
+Installation, choice of skills and 18 short model sessions: [release notes of rc.2](RELEASE-NOTES-0.3.0-rc.2.md#what-was-checked).
 
 **Always-on text**, measured on 24 December 2026 from the input size Claude Code reported for a one-word request (Sonnet 5.6, one run per row, the plain run repeated: 2 tokens apart):
 
@@ -56,7 +106,7 @@ The review above took about 4 minutes and 30 tool calls, and Copilot counted **7
 
 ## Version 0.2.0-rc.1
 
-The same tasks in all three setups, Sonnet 5.6. These are the numbers in the README chart.
+The same tasks in all three setups, Sonnet 5.6. History: the README chart showed these numbers until 27 December 2026.
 
 | Result | Plain | 0.1 | 0.2 |
 |---|---|---|---|

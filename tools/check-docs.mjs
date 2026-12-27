@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // The documents must agree with the source. Fails on dead links and headings, wrong skill counts or names, install commands
 // that differ from the real ones, retired names, a missing version, and pages nobody links to. Usage: node tools/check-docs.mjs [repository folder]
-import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { REMOVED, RENAMED, PACKS } from './retired-names.mjs';
-const root = resolve(process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), '..'));
+const root = resolve(process.argv.slice(2).find((a) => !a.startsWith('--')) || join(dirname(fileURLToPath(import.meta.url)), '..'));
 const read = (f) => readFileSync(join(root, f), 'utf8').replace(/\r\n/g, '\n');
 const bad = []; const need = (ok, what) => { if (!ok) bad.push(what); };
 const md = (d) => (existsSync(join(root, d)) ? readdirSync(join(root, d)).filter((f) => f.endsWith('.md')).map((f) => (d === '.' ? f : `${d}/${f}`)) : []);
@@ -98,6 +99,15 @@ for (const f of pages) if (!history(f)) for (const line of read(f).split('\n')) 
 
 // 5. pages that speak about the present state name the present version
 for (const f of ['README.md', 'docs/STATUS.md', 'docs/COMPATIBILITY.md', 'CHANGELOG.md']) need(existsSync(join(root, f)) && read(f).includes(plugin.version), `${f}: does not name version ${plugin.version}`);
+
+// 6. results belong to a text: what decides which skill is loaded (guidance and descriptions) is the text that was compared with plain Claude,
+// or the README says openly that it was not. After a new comparison: --record writes the fingerprint.
+const chooses = read('core/hooks/guidance.md') + skills.map((s) => read(`core/skills/${s}/SKILL.md`).match(/^description:.*$/m)?.[0]).join('\n');
+const print = createHash('sha256').update(chooses).digest('hex').slice(0, 16), record = 'examples/validation/compared.json';
+if (process.argv.includes('--record')) writeFileSync(join(root, record), JSON.stringify({ version: plugin.version, text: print }) + '\n');
+const compared = existsSync(join(root, record)) ? JSON.parse(read(record)) : {};
+need(compared.text === print || read('README.md').includes(`not repeated for ${plugin.version}`), `the guidance or a skill description changed since the comparison with ${compared.version || 'nothing'}: repeat it (docs/RELEASING.md), or say in the README that it was "not repeated for ${plugin.version}"`);
+need(compared.text !== print || read('README.md').includes(`Results of ${compared.version}`), `README.md: the picture must say "Results of ${compared.version}"`);
 
 for (const b of bad) console.log('PROBLEM ' + b);
 console.log(`checked ${pages.length} pages, ${commands} commands, ${counts.total} skills; problems ${bad.length}`);
